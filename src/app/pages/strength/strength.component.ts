@@ -86,7 +86,7 @@ export class StrengthComponent {
   protected readonly activeProgressionTab = signal<'primary' | 'secondary'>('primary');
 
   // Zippy open/close states
-  protected readonly isMesocyclesOpen = signal(true);
+  protected readonly isMesocyclesOpen = signal(false);
   protected readonly isScheduleOpen = signal(true);
   protected readonly secondaryMuscleWeight = signal<0.5 | 1>(0.5);
 

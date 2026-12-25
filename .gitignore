@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Vim undo, swap, and backup files
+*.un~
+*.swp
+*.swo
+*~
