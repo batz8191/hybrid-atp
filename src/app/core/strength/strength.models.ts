@@ -1,5 +1,10 @@
 export type ExerciseType = 'core' | 'pull' | 'push' | 'upper' | 'lower' | (string & {});
 
+import {
+  DEFAULT_STRENGTH_FATIGUE_DECAY,
+  StrengthFatigueDecayPercents,
+} from '../settings/training-settings.models';
+
 export interface ExerciseDefinition {
   name: string;
   equipment: string;
@@ -212,16 +217,48 @@ export function formatSetPercentages(specs: readonly MesocycleSetSpec[]): string
 }
 
 /**
- * Pre-fills a single 4-week mesocycle using Inverse Epley:
- *   Week 1 -> RPE 6.5
- *   Week 2 -> RPE 7.5
- *   Week 3 -> RPE 8
- *   Week 4 -> AMRAP at RPE 9.5 (+) followed by 2 backoff sets at RPE 6
+ * Returns the per-set fatigue decay percentage (δ) for a given rep target:
+ *   1–3 reps -> reps1To3 (default 0.5%)
+ *   4–7 reps -> reps4To7 (default 1.5%)
+ *   8+  reps -> reps8Plus (default 2.25%)
+ */
+export function getFatigueDecayPercentForReps(
+  reps: number,
+  decay: StrengthFatigueDecayPercents = DEFAULT_STRENGTH_FATIGUE_DECAY,
+): number {
+  if (reps <= 3) return Math.max(0, Number(decay.reps1To3) || 0);
+  if (reps <= 7) return Math.max(0, Number(decay.reps4To7) || 0);
+  return Math.max(0, Number(decay.reps8Plus) || 0);
+}
+
+/**
+ * Multi-set straight-set intensity formula so the FINAL set lands at `targetFinalSetRpe`:
+ *   %1RM = (1 - δ)^(setCount - 1) × inverseEpleyPercent(reps, targetFinalSetRpe)
+ */
+export function calculateMultiSetPercent(
+  reps: number,
+  targetFinalSetRpe: number,
+  setCount: number,
+  decay: StrengthFatigueDecayPercents = DEFAULT_STRENGTH_FATIGUE_DECAY,
+): number {
+  const basePct = inverseEpleyPercent(reps, targetFinalSetRpe);
+  const sets = Math.max(1, Math.round(setCount));
+  const delta = Math.min(20, getFatigueDecayPercentForReps(reps, decay)) / 100;
+  return round1(basePct * Math.pow(1 - delta, sets - 1));
+}
+
+/**
+ * Pre-fills a single 4-week mesocycle using Inverse Epley with multi-set fatigue decay:
+ *   Week 1 -> RPE 6.5 (decayed by (1 - δ)^(sets - 1) so final set hits RPE 6.5)
+ *   Week 2 -> RPE 7.5 (decayed by (1 - δ)^(sets - 1) so final set hits RPE 7.5)
+ *   Week 3 -> RPE 8   (decayed by (1 - δ)^(sets - 1) so final set hits RPE 8)
+ *   Week 4 -> AMRAP at RPE 9.5 (+) (no decay) followed by 2 backoff sets at RPE 6 (no decay)
  */
 export function buildMesocycleFromReps(
   mesocycleNumber: number,
   reps: number,
   defaultSets = 3,
+  fatigueDecay: StrengthFatigueDecayPercents = DEFAULT_STRENGTH_FATIGUE_DECAY,
 ): MesocycleConfig {
   const clampedReps = Math.max(1, Math.round(reps));
   const setCount = Math.min(12, Math.max(1, Math.round(defaultSets)));
@@ -232,7 +269,7 @@ export function buildMesocycleFromReps(
   ];
 
   const weeks: MesocycleWeekConfig[] = buildRpes.map(([wk, rpe]) => {
-    const pct = inverseEpleyPercent(clampedReps, rpe);
+    const pct = calculateMultiSetPercent(clampedReps, rpe, setCount, fatigueDecay);
     const setSpecs: MesocycleSetSpec[] = Array.from({ length: setCount }, () => ({
       percent: pct,
       isAmrap: false,
@@ -265,13 +302,14 @@ export function buildMesocycleFromReps(
 
 /**
  * Generates K mesocycles stepping linearly from startReps down to endReps,
- * pre-filling Weeks 1–4 via Inverse Epley (6.5 / 7.5 / 8 / 9.5+ with 2×RPE 6 backoffs).
+ * pre-filling Weeks 1–4 via Inverse Epley (6.5 / 7.5 / 8 with multi-set decay, W4 9.5+ & 2×6).
  */
 export function buildTierMesocycles(
   mesocycleCount: number,
   startReps: number,
   endReps: number,
   defaultSets = 3,
+  fatigueDecay: StrengthFatigueDecayPercents = DEFAULT_STRENGTH_FATIGUE_DECAY,
 ): MesocycleConfig[] {
   const count = Math.max(1, Math.round(mesocycleCount));
   const start = Math.max(1, Math.round(startReps));
@@ -280,7 +318,7 @@ export function buildTierMesocycles(
   return Array.from({ length: count }, (_, idx) => {
     const t = count === 1 ? 0 : idx / (count - 1);
     const reps = Math.max(1, Math.round(start + (end - start) * t));
-    return buildMesocycleFromReps(idx + 1, reps, defaultSets);
+    return buildMesocycleFromReps(idx + 1, reps, defaultSets, fatigueDecay);
   });
 }
 

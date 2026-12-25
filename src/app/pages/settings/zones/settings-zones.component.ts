@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import {
   IntervalDurationsMinutes,
   IntervalRecoveryMinutes,
+  StrengthFatigueDecayPercents,
   WORKOUT_CAP_DEFINITIONS,
   WorkoutSlotId,
   ZoneDistributionPercents,
@@ -182,6 +183,53 @@ import { TrainingSettingsService } from '../../../core/settings/training-setting
       </div>
 
       <div class="group-card">
+        <div>
+          <h3>Strength Set Fatigue Decay (δ% per Set)</h3>
+          <p class="group-sub">
+            Scales default straight-set percentages on Weeks 1–3 by
+            <code>(1 − δ)<sup>sets − 1</sup> × Epley %</code> so the final set lands on target RPE
+            (Week 4 AMRAP and backoffs are un-decayed).
+          </p>
+        </div>
+        <div class="decay-table-wrap">
+          <table class="decay-table">
+            <thead>
+              <tr>
+                <th>Rep Range</th>
+                <th>Delta (δ %)</th>
+                <th>3 Sets Multiplier</th>
+                <th>4 Sets Multiplier</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of fatigueDecayRows; track row.key) {
+                <tr>
+                  <td><strong>{{ row.label }}</strong></td>
+                  <td>
+                    <input
+                      type="number"
+                      class="input input--sm decay-input"
+                      min="0"
+                      max="15"
+                      step="0.25"
+                      [ngModel]="settings().strengthFatigueDecay[row.key]"
+                      (ngModelChange)="updateFatigueDecay(row.key, +$event)"
+                    />
+                  </td>
+                  <td class="mult-cell">
+                    {{ formatMultiplier(settings().strengthFatigueDecay[row.key], 3) }}
+                  </td>
+                  <td class="mult-cell">
+                    {{ formatMultiplier(settings().strengthFatigueDecay[row.key], 4) }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="group-card">
         <h3>Maximum Workout Lengths (min)</h3>
         <div class="caps-grid">
           @for (cap of workoutCapDefs; track cap.id) {
@@ -252,6 +300,60 @@ import { TrainingSettingsService } from '../../../core/settings/training-setting
           grid-template-columns: repeat(4, minmax(0, 1fr));
         }
       }
+
+      .group-sub {
+        margin-top: 3px;
+        font-size: 0.72rem;
+        color: var(--text-secondary);
+        line-height: 1.4;
+
+        code {
+          padding: 1px 5px;
+          border-radius: 4px;
+          background: var(--bg-app);
+          color: var(--accent-primary);
+          font-size: 0.7rem;
+        }
+      }
+
+      .decay-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .decay-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+        font-variant-numeric: tabular-nums;
+
+        th,
+        td {
+          padding: 7px 8px;
+          text-align: left;
+          border-bottom: 1px solid var(--border-subtle);
+        }
+
+        th {
+          font-size: 0.68rem;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--text-muted);
+        }
+
+        tbody tr:last-child td {
+          border-bottom: none;
+        }
+      }
+
+      .decay-input {
+        width: 96px;
+      }
+
+      .mult-cell {
+        color: var(--text-secondary);
+        font-weight: 600;
+      }
     `,
   ],
 })
@@ -260,6 +362,27 @@ export class SettingsZonesComponent {
 
   protected readonly settings = this.settingsService.settings;
   protected readonly workoutCapDefs = WORKOUT_CAP_DEFINITIONS;
+  protected readonly fatigueDecayRows: readonly {
+    key: keyof StrengthFatigueDecayPercents;
+    label: string;
+  }[] = [
+    { key: 'reps1To3', label: '1–3 reps' },
+    { key: 'reps4To7', label: '4–7 reps' },
+    { key: 'reps8Plus', label: '8+ reps' },
+  ];
+
+  protected updateFatigueDecay(key: keyof StrengthFatigueDecayPercents, value: number): void {
+    if (Number.isFinite(value) && value >= 0 && value <= 15) {
+      const clean = Math.round(value * 100) / 100;
+      this.settingsService.updateStrengthFatigueDecay({ [key]: clean });
+    }
+  }
+
+  protected formatMultiplier(deltaPercent: number, sets: number): string {
+    const d = Math.max(0, Math.min(20, Number(deltaPercent) || 0)) / 100;
+    const mult = Math.pow(1 - d, Math.max(0, sets - 1));
+    return `×${mult.toFixed(4)} (${(mult * 100).toFixed(1)}%)`;
+  }
 
   protected updateZoneIntensity(key: keyof ZoneIntensityPercents, value: number): void {
     if (Number.isFinite(value) && value >= 40 && value <= 150) {

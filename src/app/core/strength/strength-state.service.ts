@@ -1,6 +1,8 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { AtpStateService } from '../atp/atp-state.service';
 import { ExerciseCatalogService } from '../settings/exercise-catalog.service';
+import { StrengthFatigueDecayPercents } from '../settings/training-settings.models';
+import { TrainingSettingsService } from '../settings/training-settings.service';
 import {
   ExerciseDefinition,
   MesocycleConfig,
@@ -173,11 +175,18 @@ function loadOneRepMaxes(): OneRepMaxMap {
 function resizeTierMesocycles(
   tier: TierProgressionConfig,
   targetCount: number,
+  fatigueDecay?: StrengthFatigueDecayPercents,
 ): TierProgressionConfig {
   if (tier.mesocycles.length === targetCount) {
     return tier;
   }
-  const generated = buildTierMesocycles(targetCount, tier.startReps, tier.endReps, tier.defaultSets);
+  const generated = buildTierMesocycles(
+    targetCount,
+    tier.startReps,
+    tier.endReps,
+    tier.defaultSets,
+    fatigueDecay,
+  );
   const merged: MesocycleConfig[] = generated.map((gen, idx) =>
     idx < tier.mesocycles.length ? { ...tier.mesocycles[idx], mesocycleNumber: idx + 1 } : gen,
   );
@@ -190,6 +199,7 @@ function resizeTierMesocycles(
 export class StrengthStateService {
   private readonly atpState = inject(AtpStateService);
   private readonly exerciseCatalog = inject(ExerciseCatalogService);
+  private readonly trainingSettings = inject(TrainingSettingsService);
 
   readonly exercises = this.exerciseCatalog.exercises;
 
@@ -206,10 +216,11 @@ export class StrengthStateService {
         current.primaryProgression.mesocycles.length !== targetCount ||
         current.secondaryProgression.mesocycles.length !== targetCount
       ) {
+        const decay = this.trainingSettings.strengthFatigueDecay();
         this.program.update((prog) => ({
           ...prog,
-          primaryProgression: resizeTierMesocycles(prog.primaryProgression, targetCount),
-          secondaryProgression: resizeTierMesocycles(prog.secondaryProgression, targetCount),
+          primaryProgression: resizeTierMesocycles(prog.primaryProgression, targetCount, decay),
+          secondaryProgression: resizeTierMesocycles(prog.secondaryProgression, targetCount, decay),
         }));
       }
     });
@@ -374,20 +385,22 @@ export class StrengthStateService {
   }
 
   refillTierDefaults(tierKey: 'primary' | 'secondary'): void {
+    const decay = this.trainingSettings.strengthFatigueDecay();
     this.updateTier(tierKey, (tier) => ({
       ...tier,
       mesocycles: tier.mesocycles.map((meso) =>
-        buildMesocycleFromReps(meso.mesocycleNumber, meso.reps, tier.defaultSets),
+        buildMesocycleFromReps(meso.mesocycleNumber, meso.reps, tier.defaultSets, decay),
       ),
     }));
   }
 
   refillMesocycleDefaults(tierKey: 'primary' | 'secondary', mesocycleNumber: number): void {
+    const decay = this.trainingSettings.strengthFatigueDecay();
     this.updateTier(tierKey, (tier) => ({
       ...tier,
       mesocycles: tier.mesocycles.map((meso) =>
         meso.mesocycleNumber === mesocycleNumber
-          ? buildMesocycleFromReps(meso.mesocycleNumber, meso.reps, tier.defaultSets)
+          ? buildMesocycleFromReps(meso.mesocycleNumber, meso.reps, tier.defaultSets, decay)
           : meso,
       ),
     }));
@@ -432,7 +445,23 @@ export class StrengthStateService {
   }
 
   resetSampleProgram(): void {
-    this.program.set(createDefaultProgram(this.atpMesocycleCount()));
+    const count = this.atpMesocycleCount();
+    const decay = this.trainingSettings.strengthFatigueDecay();
+    this.program.set({
+      days: createDefaultDays(),
+      primaryProgression: {
+        startReps: 8,
+        endReps: 2,
+        defaultSets: 3,
+        mesocycles: buildTierMesocycles(count, 8, 2, 3, decay),
+      },
+      secondaryProgression: {
+        startReps: 10,
+        endReps: 4,
+        defaultSets: 3,
+        mesocycles: buildTierMesocycles(count, 10, 4, 3, decay),
+      },
+    });
   }
 
   reloadFromStorage(): void {

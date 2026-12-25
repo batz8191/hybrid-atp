@@ -1,10 +1,12 @@
 import {
   buildTierMesocycles,
   calculateEpley1Rm,
+  calculateMultiSetPercent,
   calculateWeightFromPercent,
   computeWeeklyVolumeSummary,
   estimateWeightFromRpe,
   formatSetPercentages,
+  getFatigueDecayPercentForReps,
   inverseEpleyPercent,
   parseSetPercentages,
   resolveExerciseSetRows,
@@ -19,21 +21,35 @@ describe('Strength Models, Epley & Mesocycle Progression', () => {
     expect(calculateEpley1Rm(200, 0)).toBe(0);
   });
 
-  it('computes inverse Epley percentages and builds default 6.5 / 7.5 / 8 / 9.5+ (2x6) mesocycles', () => {
+  it('computes inverse Epley percentages with multi-set fatigue decay (W1-W3 decayed, W4 AMRAP/backoffs un-decayed)', () => {
     expect(inverseEpleyPercent(8, 6)).toBe(71.4);
     expect(inverseEpleyPercent(8, 6.5)).toBe(72.3);
     expect(inverseEpleyPercent(8, 7.5)).toBe(74.1);
     expect(inverseEpleyPercent(8, 8)).toBe(75);
     expect(inverseEpleyPercent(8, 9.5)).toBe(77.9);
 
+    // Default decay buckets: 1-3 -> 0.5%, 4-7 -> 1.5%, 8+ -> 2.25%
+    expect(getFatigueDecayPercentForReps(2)).toBe(0.5);
+    expect(getFatigueDecayPercentForReps(5)).toBe(1.5);
+    expect(getFatigueDecayPercentForReps(8)).toBe(2.25);
+
+    // 3 sets of 8 with default 2.25% decay: (1 - 0.0225)^2 = 0.95550625
+    // W1: 72.3 * 0.95550625 = 69.1, W2: 74.1 * 0.95550625 = 70.8, W3: 75.0 * 0.95550625 = 71.7
+    expect(calculateMultiSetPercent(8, 8, 3)).toBe(71.7);
+    // 4 sets of 8 with custom 2% decay: 75.0 * 0.98^3 = 70.6
+    expect(
+      calculateMultiSetPercent(8, 8, 4, { reps1To3: 0.5, reps4To7: 1.5, reps8Plus: 2 }),
+    ).toBe(70.6);
+
     const [m1] = buildTierMesocycles(4, 8, 2, 3);
     expect(m1.weeks[0].setSpecs).toEqual([
-      { percent: 72.3, isAmrap: false },
-      { percent: 72.3, isAmrap: false },
-      { percent: 72.3, isAmrap: false },
+      { percent: 69.1, isAmrap: false },
+      { percent: 69.1, isAmrap: false },
+      { percent: 69.1, isAmrap: false },
     ]);
-    expect(m1.weeks[1].setSpecs.every((s) => s.percent === 74.1 && !s.isAmrap)).toBeTrue();
-    expect(m1.weeks[2].setSpecs.every((s) => s.percent === 75 && !s.isAmrap)).toBeTrue();
+    expect(m1.weeks[1].setSpecs.every((s) => s.percent === 70.8 && !s.isAmrap)).toBeTrue();
+    expect(m1.weeks[2].setSpecs.every((s) => s.percent === 71.7 && !s.isAmrap)).toBeTrue();
+    // Week 4 AMRAP (9.5+) and 2 backoff sets (RPE 6) remain un-decayed
     expect(m1.weeks[3].setSpecs).toEqual([
       { percent: 77.9, isAmrap: true },
       { percent: 71.4, isAmrap: false },

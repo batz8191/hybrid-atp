@@ -69,6 +69,15 @@ export interface ZoneDistributionPercents {
   vo2max: number; // default 3%
 }
 
+export interface StrengthFatigueDecayPercents {
+  /** Per-set fatigue decay % for 1–3 reps (default 0.5%) */
+  reps1To3: number;
+  /** Per-set fatigue decay % for 4–7 reps (default 1.5%) */
+  reps4To7: number;
+  /** Per-set fatigue decay % for 8+ reps (default 2.25%) */
+  reps8Plus: number;
+}
+
 export type WeightUnit = 'lb' | 'kg';
 export type DistanceUnit = 'mi' | 'km';
 export type AthleteSex = 'male' | 'female';
@@ -100,6 +109,7 @@ export interface TrainingSettings {
   intervalRecovery: IntervalRecoveryMinutes;
   warmupMinutes: number;
   zoneDistribution: ZoneDistributionPercents;
+  strengthFatigueDecay: StrengthFatigueDecayPercents;
 }
 
 export const DEFAULT_ZONE_INTENSITIES: ZoneIntensityPercents = {
@@ -128,6 +138,12 @@ export const DEFAULT_ZONE_DISTRIBUTION: ZoneDistributionPercents = {
   tempo: 13,
   threshold: 4,
   vo2max: 3,
+};
+
+export const DEFAULT_STRENGTH_FATIGUE_DECAY: StrengthFatigueDecayPercents = {
+  reps1To3: 0.5,
+  reps4To7: 1.5,
+  reps8Plus: 2.25,
 };
 
 export function createDefaultWorkoutMaxLengths(): WorkoutMaxLengths {
@@ -162,6 +178,7 @@ export function createDefaultTrainingSettings(): TrainingSettings {
     intervalRecovery: { ...DEFAULT_INTERVAL_RECOVERY },
     warmupMinutes: DEFAULT_WARMUP_MINUTES,
     zoneDistribution: { ...DEFAULT_ZONE_DISTRIBUTION },
+    strengthFatigueDecay: { ...DEFAULT_STRENGTH_FATIGUE_DECAY },
   };
 }
 

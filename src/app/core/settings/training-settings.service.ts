@@ -6,6 +6,7 @@ import {
   EnduranceMaxes,
   IntervalDurationsMinutes,
   IntervalRecoveryMinutes,
+  StrengthFatigueDecayPercents,
   TrainingSettings,
   WeightUnit,
   WorkoutSlotId,
@@ -33,6 +34,10 @@ function loadTrainingSettings(): TrainingSettings {
       intervalRecovery: { ...defaults.intervalRecovery, ...(parsed.intervalRecovery ?? {}) },
       warmupMinutes: parsed.warmupMinutes ?? defaults.warmupMinutes,
       zoneDistribution: { ...defaults.zoneDistribution, ...(parsed.zoneDistribution ?? {}) },
+      strengthFatigueDecay: {
+        ...defaults.strengthFatigueDecay,
+        ...(parsed.strengthFatigueDecay ?? {}),
+      },
     };
   } catch {
     return defaults;
@@ -54,6 +59,7 @@ export class TrainingSettingsService {
   readonly intervalDurations = computed(() => this.settings().intervalDurations);
   readonly intervalRecovery = computed(() => this.settings().intervalRecovery);
   readonly zoneDistribution = computed(() => this.settings().zoneDistribution);
+  readonly strengthFatigueDecay = computed(() => this.settings().strengthFatigueDecay);
 
   constructor() {
     effect(() => {
@@ -131,6 +137,13 @@ export class TrainingSettingsService {
     this.settings.update((curr) => ({
       ...curr,
       zoneDistribution: { ...curr.zoneDistribution, ...patch },
+    }));
+  }
+
+  updateStrengthFatigueDecay(patch: Partial<StrengthFatigueDecayPercents>): void {
+    this.settings.update((curr) => ({
+      ...curr,
+      strengthFatigueDecay: { ...curr.strengthFatigueDecay, ...patch },
     }));
   }
 
