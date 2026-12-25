@@ -7,6 +7,7 @@ import {
 } from '../../../core/settings/training-settings.models';
 import { TrainingSettingsService } from '../../../core/settings/training-settings.service';
 import { StrengthStateService } from '../../../core/strength/strength-state.service';
+import { classifyFtpWPerKg, classifyVdot } from '../../../core/tools/tools-calculators';
 
 @Component({
   selector: 'app-settings-training-maxes',
@@ -116,6 +117,24 @@ import { StrengthStateService } from '../../../core/strength/strength-state.serv
               />
             </label>
 
+            @let ftpStat = ftpRating();
+            <div class="rating-strip">
+              <div class="rating-metric">
+                <span>Power-to-Weight</span>
+                <strong>{{ ftpStat.score.toFixed(2) }} W/kg</strong>
+              </div>
+              <span
+                class="rating-badge"
+                [class.rating-badge--primary]="ftpStat.color === 'primary'"
+                [class.rating-badge--endurance]="ftpStat.color === 'endurance'"
+                [class.rating-badge--strength]="ftpStat.color === 'strength'"
+                [class.rating-badge--violet]="ftpStat.color === 'violet'"
+                [title]="athleteProfile().sex + ' range: ' + ftpStat.tierRange + ' W/kg'"
+              >
+                {{ ftpStat.tierLabel }}
+              </span>
+            </div>
+
             <div class="zone-strip">
               @for (z of bikeZones(); track z.label) {
                 <div class="zone-pill">
@@ -154,6 +173,24 @@ import { StrengthStateService } from '../../../core/strength/strength-state.serv
                   <span>sec</span>
                 </div>
               </div>
+            </div>
+
+            @let runStat = vdotRating();
+            <div class="rating-strip">
+              <div class="rating-metric">
+                <span>VDOT Score</span>
+                <strong>{{ runStat.score.toFixed(1) }}</strong>
+              </div>
+              <span
+                class="rating-badge"
+                [class.rating-badge--primary]="runStat.color === 'primary'"
+                [class.rating-badge--endurance]="runStat.color === 'endurance'"
+                [class.rating-badge--strength]="runStat.color === 'strength'"
+                [class.rating-badge--violet]="runStat.color === 'violet'"
+                [title]="'VDOT range: ' + runStat.tierRange"
+              >
+                {{ runStat.tierLabel }}
+              </span>
             </div>
 
             <div class="zone-strip">
@@ -317,6 +354,65 @@ import { StrengthStateService } from '../../../core/strength/strength-state.serv
         color: var(--text-muted);
       }
 
+      .rating-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+      }
+
+      .rating-metric {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        font-variant-numeric: tabular-nums;
+
+        span {
+          font-size: 0.7rem;
+          color: var(--text-secondary);
+        }
+
+        strong {
+          font-size: 0.92rem;
+          font-weight: 800;
+          color: var(--text-primary);
+        }
+      }
+
+      .rating-badge {
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        background: rgba(148, 163, 184, 0.16);
+        color: var(--text-secondary);
+
+        &--primary {
+          background: var(--accent-primary-soft);
+          color: var(--accent-primary);
+        }
+
+        &--endurance {
+          background: var(--accent-endurance-soft);
+          color: var(--accent-endurance);
+        }
+
+        &--strength {
+          background: var(--accent-strength-soft);
+          color: var(--accent-strength);
+        }
+
+        &--violet {
+          background: rgba(168, 85, 247, 0.18);
+          color: #c084fc;
+        }
+      }
+
       .zone-strip {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -437,6 +533,19 @@ export class SettingsTrainingMaxesComponent {
   );
   protected readonly paceSeconds = computed(() =>
     Math.round(this.enduranceMaxes().thresholdPaceSeconds % 60),
+  );
+
+  protected readonly ftpRating = computed(() =>
+    classifyFtpWPerKg(
+      this.enduranceMaxes().ftpWatts,
+      this.athleteProfile().bodyweight,
+      this.weightUnit(),
+      this.athleteProfile().sex,
+    ),
+  );
+
+  protected readonly vdotRating = computed(() =>
+    classifyVdot(this.enduranceMaxes().thresholdPaceSeconds, this.distanceUnit()),
   );
 
   protected readonly bikeZones = computed(() => {

@@ -1,5 +1,6 @@
 import {
   AthleteSex,
+  DistanceUnit,
   WeightUnit,
   ZoneIntensityPercents,
   formatPaceSeconds,
@@ -503,6 +504,139 @@ export function buildFullSixZones(
       hrRange: hr(106, null),
     },
   ];
+}
+
+export interface EnduranceBenchmarkRating {
+  score: number;
+  tierLabel: string;
+  tierRange: string;
+  color: 'muted' | 'primary' | 'endurance' | 'strength' | 'violet';
+}
+
+interface FtpTierDef {
+  label: string;
+  maleMax: number | null; // inclusive upper bound, null = unbounded
+  femaleMax: number | null;
+  maleRange: string;
+  femaleRange: string;
+  color: EnduranceBenchmarkRating['color'];
+}
+
+const FTP_WKG_TIERS: readonly FtpTierDef[] = [
+  { label: 'Untrained / Novice 1', maleMax: 1.92, femaleMax: 1.59, maleRange: '< 1.93', femaleRange: '< 1.60', color: 'muted' },
+  { label: 'Beginner / Novice 2', maleMax: 2.5, femaleMax: 2.1, maleRange: '1.93 – 2.50', femaleRange: '1.60 – 2.10', color: 'muted' },
+  { label: 'Fair / Recreational', maleMax: 3.07, femaleMax: 2.6, maleRange: '2.51 – 3.07', femaleRange: '2.11 – 2.60', color: 'primary' },
+  { label: 'Moderate / Enthusiast', maleMax: 3.64, femaleMax: 3.1, maleRange: '3.08 – 3.64', femaleRange: '2.61 – 3.10', color: 'primary' },
+  { label: 'Good / Competitive Amateur', maleMax: 4.21, femaleMax: 3.6, maleRange: '3.65 – 4.21', femaleRange: '3.11 – 3.60', color: 'endurance' },
+  { label: 'Very Good / Strong Amateur', maleMax: 4.78, femaleMax: 4.1, maleRange: '4.22 – 4.78', femaleRange: '3.61 – 4.10', color: 'endurance' },
+  { label: 'Excellent / Elite Amateur', maleMax: 5.35, femaleMax: 4.6, maleRange: '4.79 – 5.35', femaleRange: '4.11 – 4.60', color: 'strength' },
+  { label: 'Exceptional / Domestic Pro', maleMax: 5.93, femaleMax: 5.1, maleRange: '5.36 – 5.93', femaleRange: '4.61 – 5.10', color: 'violet' },
+  { label: 'World Class / WorldTour', maleMax: null, femaleMax: null, maleRange: '> 5.93', femaleRange: '> 5.10', color: 'violet' },
+];
+
+/**
+ * Computes Cycling FTP in W/kg (rounded to 2 decimals) and classifies it by sex.
+ */
+export function calculateFtpWPerKg(
+  ftpWatts: number,
+  bodyweight: number,
+  unit: WeightUnit,
+): number {
+  const bwKg = toKg(bodyweight, unit);
+  if (!Number.isFinite(ftpWatts) || ftpWatts <= 0 || !Number.isFinite(bwKg) || bwKg <= 0) {
+    return 0;
+  }
+  return Math.round((ftpWatts / bwKg) * 100) / 100;
+}
+
+export function classifyFtpWPerKg(
+  ftpWatts: number,
+  bodyweight: number,
+  unit: WeightUnit,
+  sex: AthleteSex,
+): EnduranceBenchmarkRating {
+  const wPerKg = calculateFtpWPerKg(ftpWatts, bodyweight, unit);
+  for (const tier of FTP_WKG_TIERS) {
+    const max = sex === 'male' ? tier.maleMax : tier.femaleMax;
+    if (max === null || wPerKg <= max + 1e-9) {
+      return {
+        score: wPerKg,
+        tierLabel: tier.label,
+        tierRange: sex === 'male' ? tier.maleRange : tier.femaleRange,
+        color: tier.color,
+      };
+    }
+  }
+  const last = FTP_WKG_TIERS[FTP_WKG_TIERS.length - 1];
+  return {
+    score: wPerKg,
+    tierLabel: last.label,
+    tierRange: sex === 'male' ? last.maleRange : last.femaleRange,
+    color: last.color,
+  };
+}
+
+const VDOT_TIERS: readonly {
+  label: string;
+  maxVdot: number | null;
+  range: string;
+  color: EnduranceBenchmarkRating['color'];
+}[] = [
+  { label: 'Untrained / Novice', maxVdot: 29, range: '< 30', color: 'muted' },
+  { label: 'Beginner', maxVdot: 35, range: '30 – 35', color: 'muted' },
+  { label: 'Recreational', maxVdot: 42, range: '36 – 42', color: 'primary' },
+  { label: 'Intermediate', maxVdot: 50, range: '43 – 50', color: 'primary' },
+  { label: 'Advanced / Serious Amateur', maxVdot: 58, range: '51 – 58', color: 'endurance' },
+  { label: 'Competitive / Sub-Elite', maxVdot: 65, range: '59 – 65', color: 'strength' },
+  { label: 'Elite', maxVdot: 75, range: '66 – 75', color: 'violet' },
+  { label: 'World Class', maxVdot: null, range: '76+', color: 'violet' },
+];
+
+/**
+ * Estimates Jack Daniels VDOT from 60-minute Threshold (T) pace using the Daniels & Gilbert (1979)
+ * oxygen-cost curve where T-pace corresponds to ~88.8% of VO2max.
+ */
+export function calculateVdotFromThresholdPace(
+  thresholdPaceSeconds: number,
+  distanceUnit: DistanceUnit,
+): number {
+  if (!Number.isFinite(thresholdPaceSeconds) || thresholdPaceSeconds <= 0) return 0;
+  const metersPerUnit = distanceUnit === 'km' ? 1000 : 1609.344;
+  const velocityMetersPerMin = (metersPerUnit / thresholdPaceSeconds) * 60;
+  const vo2 =
+    -4.6 +
+    0.182258 * velocityMetersPerMin +
+    0.000104 * velocityMetersPerMin * velocityMetersPerMin;
+  // Daniels & Gilbert fractional VO2max at t = 60 min (threshold pace)
+  const pctVo2MaxAt60Min =
+    0.8 + 0.1894393 * Math.exp(-0.012778 * 60) + 0.2989558 * Math.exp(-0.1932605 * 60);
+  if (vo2 <= 0) return 0;
+  return round1(vo2 / pctVo2MaxAt60Min);
+}
+
+export function classifyVdot(
+  thresholdPaceSeconds: number,
+  distanceUnit: DistanceUnit,
+): EnduranceBenchmarkRating {
+  const vdot = calculateVdotFromThresholdPace(thresholdPaceSeconds, distanceUnit);
+  const rounded = Math.round(vdot);
+  for (const tier of VDOT_TIERS) {
+    if (tier.maxVdot === null || rounded <= tier.maxVdot) {
+      return {
+        score: vdot,
+        tierLabel: tier.label,
+        tierRange: tier.range,
+        color: tier.color,
+      };
+    }
+  }
+  const last = VDOT_TIERS[VDOT_TIERS.length - 1];
+  return {
+    score: vdot,
+    tierLabel: last.label,
+    tierRange: last.range,
+    color: last.color,
+  };
 }
 
 function round1(value: number): number {

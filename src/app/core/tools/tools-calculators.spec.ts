@@ -1,8 +1,12 @@
 import { createSampleFitBuffer, parseFitFile } from './fit-parser';
 import {
   calculateDots,
+  calculateFtpWPerKg,
+  calculateVdotFromThresholdPace,
   calculateWilks,
+  classifyFtpWPerKg,
   classifyStrengthScore,
+  classifyVdot,
   convertWeightForNewReps,
   estimateFtpFromIntervals,
   estimateFtpFromRampTest,
@@ -76,5 +80,19 @@ describe('Tools Calculators & FIT Parser', () => {
     expect(res.intensityFactor!).toBeGreaterThan(0.75);
     expect(res.tss!).toBeGreaterThan(40);
     expect(res.calories).toBe(585);
+  });
+
+  it('computes cycling FTP W/kg and Jack Daniels VDOT tiers accurately', () => {
+    expect(calculateFtpWPerKg(260, 185, 'lb')).toBe(3.1);
+    expect(classifyFtpWPerKg(260, 185, 'lb', 'male').tierLabel).toBe('Moderate / Enthusiast');
+    expect(classifyFtpWPerKg(150, 80, 'kg', 'male').tierLabel).toBe('Untrained / Novice 1');
+    expect(classifyFtpWPerKg(360, 60, 'kg', 'male').tierLabel).toBe('World Class / WorldTour');
+    expect(classifyFtpWPerKg(240, 60, 'kg', 'female').tierLabel).toBe('Very Good / Strong Amateur');
+
+    const vdot700 = calculateVdotFromThresholdPace(420, 'mi');
+    expect(vdot700).toBeCloseTo(48.2, 0);
+    expect(classifyVdot(420, 'mi').tierLabel).toBe('Intermediate');
+    expect(classifyVdot(360, 'mi').tierLabel).toBe('Advanced / Serious Amateur');
+    expect(classifyVdot(300, 'mi').tierLabel).toBe('Elite');
   });
 });
