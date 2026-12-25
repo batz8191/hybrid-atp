@@ -1,0 +1,928 @@
+<div class="strength-page">
+  @if (lastUpdateBanner(); as msg) {
+    <div class="flash-banner" role="status">
+      <span>{{ msg }}</span>
+      <button type="button" class="flash-close" (click)="lastUpdateBanner.set(null)">×</button>
+    </div>
+  }
+
+  <!-- 1. TOP ZIPPY: Mesocycle Progression Builder -->
+  <section class="panel panel--zippy">
+    <div class="zippy-header">
+      <button
+        type="button"
+        class="zippy-toggle"
+        (click)="toggleMesocyclesZippy()"
+        [attr.aria-expanded]="isMesocyclesOpen()"
+      >
+        <span class="zippy-chevron" [class.zippy-chevron--open]="isMesocyclesOpen()">▸</span>
+        <div class="zippy-titles">
+          <h2 class="panel__title">Mesocycle Progression ({{ atpMesocycleCount() }} ATP Cycles)</h2>
+          <p class="panel__subtitle">
+            Primary {{ program().primaryProgression.startReps }}→{{ program().primaryProgression.endReps }} reps ·
+            Secondary {{ program().secondaryProgression.startReps }}→{{ program().secondaryProgression.endReps }} reps ·
+            Add <code>+</code> after any % for AMRAP (e.g. <code>75+, 60, 60</code>)
+          </p>
+        </div>
+      </button>
+
+      @if (isMesocyclesOpen()) {
+        <div class="pill-group" role="tablist" aria-label="Progression tier">
+          <button
+            type="button"
+            role="tab"
+            class="seg-btn"
+            [class.seg-btn--active]="activeProgressionTab() === 'primary'"
+            (click)="selectProgressionTab('primary')"
+          >
+            Primary
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="seg-btn seg-btn--secondary"
+            [class.seg-btn--active]="activeProgressionTab() === 'secondary'"
+            (click)="selectProgressionTab('secondary')"
+          >
+            Secondary
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (isMesocyclesOpen()) {
+      <div class="zippy-body">
+        @let tierCfg = activeTierProgression();
+        <div class="tier-controls">
+          <label class="mini-field">
+            <span>Start Reps</span>
+            <input
+              type="number"
+              class="input input--sm"
+              min="1"
+              max="30"
+              [ngModel]="tierCfg.startReps"
+              (ngModelChange)="onTierBoundChange('startReps', +$event)"
+            />
+          </label>
+
+          <label class="mini-field">
+            <span>End Reps</span>
+            <input
+              type="number"
+              class="input input--sm"
+              min="1"
+              max="30"
+              [ngModel]="tierCfg.endReps"
+              (ngModelChange)="onTierBoundChange('endReps', +$event)"
+            />
+          </label>
+
+          <label class="mini-field">
+            <span>Default Sets</span>
+            <input
+              type="number"
+              class="input input--sm"
+              min="1"
+              max="12"
+              [ngModel]="tierCfg.defaultSets"
+              (ngModelChange)="onTierBoundChange('defaultSets', +$event)"
+            />
+          </label>
+
+          <div class="tier-controls__btn">
+            <button
+              type="button"
+              class="btn btn--ghost btn--sm"
+              (click)="refillActiveTierInverseEpley()"
+            >
+              Default % (6.5 / 7.5 / 8 / 9.5+)
+            </button>
+          </div>
+        </div>
+
+        <div class="meso-grid">
+          @for (meso of tierCfg.mesocycles; track meso.mesocycleNumber) {
+            <article
+              class="meso-card"
+              [class.meso-card--selected]="selectedMesocycle() === meso.mesocycleNumber"
+            >
+              <header class="meso-card__header">
+                <button
+                  type="button"
+                  class="meso-title-btn"
+                  (click)="selectMesocycle(meso.mesocycleNumber)"
+                >
+                  <strong>Meso {{ meso.mesocycleNumber }}</strong>
+                  <span>
+                    ATP Wks {{ (meso.mesocycleNumber - 1) * 4 + 1 }}–{{ meso.mesocycleNumber * 4 }}
+                  </span>
+                </button>
+
+                <div class="meso-card__controls">
+                  <label class="meso-reps-field">
+                    <span>Reps</span>
+                    <input
+                      type="number"
+                      class="input input--sm meso-reps-input"
+                      min="1"
+                      max="30"
+                      [ngModel]="meso.reps"
+                      (ngModelChange)="onMesocycleRepsChange(meso.mesocycleNumber, +$event)"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    class="btn btn--ghost btn--sm"
+                    title="Fill this mesocycle with RPE 6.5, 7.5, 8, and W4 9.5+ (2×6)"
+                    (click)="refillSingleMesocycle(meso.mesocycleNumber)"
+                  >
+                    Default %
+                  </button>
+                </div>
+              </header>
+
+              <div class="meso-table-wrap">
+                <table class="meso-table">
+                  <thead>
+                    <tr>
+                      <th>Wk</th>
+                      <th>Sets</th>
+                      <th>Set % (append + for AMRAP)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (wk of meso.weeks; track wk.weekNumber) {
+                      <tr>
+                        <td class="wk-label">
+                          <strong>W{{ wk.weekNumber }}</strong>
+                          <span>{{ getWeekHint(wk.weekNumber) }}</span>
+                        </td>
+                        <td class="sets-count-cell">
+                          <span class="sets-count">{{ wk.setSpecs.length }}</span>
+                        </td>
+                        <td>
+                          <input
+                            type="text"
+                            class="input cell-input cell-input--pcts"
+                            placeholder="e.g. 75+, 60, 60"
+                            [ngModel]="formatWeekSetSpecs(wk)"
+                            (change)="
+                              onWeekSetSpecsInput(
+                                meso.mesocycleNumber,
+                                wk.weekNumber,
+                                $any($event.target).value
+                              )
+                            "
+                          />
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- 2. BOTTOM ZIPPY: Weekly 4-Day Strength Schedule -->
+  <section class="panel panel--zippy">
+    <div class="zippy-header">
+      <button
+        type="button"
+        class="zippy-toggle"
+        (click)="toggleScheduleZippy()"
+        [attr.aria-expanded]="isScheduleOpen()"
+      >
+        <span class="zippy-chevron" [class.zippy-chevron--open]="isScheduleOpen()">▸</span>
+        <div class="zippy-titles">
+          <h2 class="panel__title">Weekly Strength Schedule</h2>
+          <p class="panel__subtitle">
+            Meso {{ selectedMesocycle() }} · W{{ selectedWeekInMeso() }} (ATP Week
+            {{ atpWeekNumber() }}) · 4 Days
+          </p>
+        </div>
+      </button>
+
+      @if (isScheduleOpen()) {
+        <div class="toolbar__actions">
+          <button
+            type="button"
+            class="btn btn--ghost btn--sm"
+            (click)="toggleOneRmDrawer()"
+            [attr.aria-expanded]="showOneRmDrawer()"
+          >
+            {{ showOneRmDrawer() ? 'Hide 1RMs' : '1RMs (' + oneRepMaxList().length + ')' }}
+          </button>
+
+          <button type="button" class="btn btn--ghost btn--sm" (click)="resetSampleProgram()">
+            Reset Sample
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (isScheduleOpen()) {
+      <div class="zippy-body">
+        <!-- Meso / Week Cursor Bar -->
+        <div class="cursor-groups">
+          <div class="pill-group" role="tablist" aria-label="Select mesocycle">
+            @for (m of mesocycleNumbers(); track m) {
+              <button
+                type="button"
+                role="tab"
+                class="seg-btn"
+                [class.seg-btn--active]="selectedMesocycle() === m"
+                (click)="selectMesocycle(m)"
+              >
+                Meso {{ m }}
+              </button>
+            }
+          </div>
+
+          <div class="pill-group" role="tablist" aria-label="Select week in mesocycle">
+            @for (wk of weekInMesoNumbers; track wk) {
+              <button
+                type="button"
+                role="tab"
+                class="seg-btn seg-btn--week"
+                [class.seg-btn--active]="selectedWeekInMeso() === wk"
+                (click)="selectWeekInMeso(wk)"
+              >
+                W{{ wk }}{{ wk === 4 ? ' Deload' : '' }}
+              </button>
+            }
+          </div>
+
+          <span class="atp-wk-pill">ATP Week {{ atpWeekNumber() }}</span>
+        </div>
+
+        <!-- Stored 1RM Manager Drawer -->
+        @if (showOneRmDrawer()) {
+          <div class="onerm-drawer">
+            <div>
+              <h3>Stored 1RMs (localStorage)</h3>
+              <p>
+                Used to compute working weights across all mesocycles and updated via Epley on AMRAP
+                sets.
+              </p>
+            </div>
+
+            <div class="onerm-add-row">
+              <select
+                class="input input--sm"
+                [ngModel]="newOneRmExercise()"
+                (ngModelChange)="newOneRmExercise.set($event)"
+              >
+                @for (ex of exercises(); track ex.name) {
+                  <option [value]="ex.name">{{ ex.name }}</option>
+                }
+              </select>
+              <input
+                type="number"
+                class="input input--sm onerm-weight-input"
+                min="1"
+                step="2.5"
+                placeholder="1RM"
+                [ngModel]="newOneRmWeight()"
+                (ngModelChange)="newOneRmWeight.set(+$event)"
+              />
+              <button
+                type="button"
+                class="btn btn--primary btn--sm"
+                (click)="addOrUpdateManual1Rm()"
+              >
+                Set 1RM
+              </button>
+            </div>
+
+            @if (oneRepMaxList().length > 0) {
+              <div class="onerm-grid">
+                @for (rec of oneRepMaxList(); track rec.exerciseName) {
+                  <div class="onerm-card">
+                    <div class="onerm-card__top">
+                      <strong>{{ rec.exerciseName }}</strong>
+                      <button
+                        type="button"
+                        class="icon-x"
+                        title="Remove 1RM"
+                        (click)="removeStored1Rm(rec.exerciseName)"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <div class="onerm-card__body">
+                      <input
+                        type="number"
+                        class="input input--sm onerm-inline-input"
+                        min="1"
+                        step="2.5"
+                        [ngModel]="rec.oneRepMax"
+                        (ngModelChange)="updateStored1Rm(rec.exerciseName, +$event)"
+                      />
+                      @if (rec.source === 'amrap' && rec.lastAmrap) {
+                        <span class="source-pill source-pill--amrap">
+                          Epley ({{ rec.lastAmrap.weight }}×{{ rec.lastAmrap.reps }})
+                        </span>
+                      } @else {
+                        <span class="source-pill">Manual</span>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Two-Column Weekly Layout: 4-Day Board (Left) + Type & Muscle Counts (Right) -->
+        <div class="schedule-layout">
+          <div class="days-grid" aria-label="4-day strength workouts">
+            @for (day of program().days; track day.dayNumber) {
+              <article class="day-card">
+                <header class="day-card__header">
+                  <div>
+                    <h3>{{ day.label }}</h3>
+                    <span class="day-card__count">
+                      M{{ selectedMesocycle() }} · W{{ selectedWeekInMeso() }}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn--primary btn--sm"
+                    (click)="openAddExercise(day.dayNumber)"
+                  >
+                    + Add
+                  </button>
+                </header>
+
+                <div class="day-card__body">
+                  @if (day.exercises.length === 0) {
+                    <div class="empty-day">No exercises programmed for Day {{ day.dayNumber }}.</div>
+                  } @else {
+                    @for (entry of day.exercises; track entry.id; let idx = $index; let isFirst = $first; let isLast = $last) {
+                      @let resolvedRows = getResolvedRows(entry);
+                      <div
+                        class="ex-card"
+                        draggable="true"
+                        [class.ex-card--primary]="entry.tier === 'primary'"
+                        [class.ex-card--secondary]="entry.tier === 'secondary'"
+                        [class.ex-card--accessory]="entry.tier === 'accessory'"
+                        [class.ex-card--dragging]="
+                          draggingExercise()?.dayNumber === day.dayNumber &&
+                          draggingExercise()?.index === idx
+                        "
+                        [class.ex-card--drag-over]="
+                          dragOverExercise()?.dayNumber === day.dayNumber &&
+                          dragOverExercise()?.index === idx &&
+                          draggingExercise()?.index !== idx
+                        "
+                        (dragstart)="onExerciseDragStart(day.dayNumber, idx, $event)"
+                        (dragover)="onExerciseDragOver(day.dayNumber, idx, $event)"
+                        (drop)="onExerciseDrop(day.dayNumber, idx, $event)"
+                        (dragend)="onExerciseDragEnd()"
+                      >
+                        <div class="ex-card__top">
+                          <div class="ex-card__heading">
+                            <span class="drag-handle" title="Drag to reorder" aria-hidden="true">
+                              ⋮⋮
+                            </span>
+                            <strong class="ex-card__name">{{ entry.exerciseName }}</strong>
+                            <span
+                              class="tier-tag"
+                              [class.tier-tag--primary]="entry.tier === 'primary'"
+                              [class.tier-tag--secondary]="entry.tier === 'secondary'"
+                              [class.tier-tag--accessory]="entry.tier === 'accessory'"
+                            >
+                              {{ entry.tier }}
+                            </span>
+                            @if (formatModifierBadge(entry); as modBadge) {
+                              <span class="mod-tag" title="Non-AMRAP working set modifier">
+                                {{ modBadge }}
+                              </span>
+                            }
+                          </div>
+                          <div class="ex-card__btns">
+                            <button
+                              type="button"
+                              class="mini-btn"
+                              title="Move up"
+                              aria-label="Move exercise up"
+                              [disabled]="isFirst"
+                              (click)="moveExercise(day.dayNumber, idx, idx - 1)"
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              class="mini-btn"
+                              title="Move down"
+                              aria-label="Move exercise down"
+                              [disabled]="isLast"
+                              (click)="moveExercise(day.dayNumber, idx, idx + 1)"
+                            >
+                              ↓
+                            </button>
+                            <button
+                              type="button"
+                              class="mini-btn"
+                              (click)="openEditExercise(day.dayNumber, entry)"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              class="mini-btn mini-btn--danger"
+                              (click)="removeExercise(day.dayNumber, entry.id)"
+                            >
+                              ×
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="rx-list">
+                          @for (row of resolvedRows; track row.id) {
+                            <div class="rx-line">
+                              <span class="rx-sets">
+                                @if (row.maxReps && row.maxReps > row.reps) {
+                                  {{ row.setCount }}×{{ row.reps }}–{{ row.maxReps }}
+                                } @else {
+                                  {{ row.setCount }}×{{ row.reps }}{{ row.isAmrap ? '+' : '' }}
+                                }
+                              </span>
+                              <span
+                                class="rx-intensity"
+                                [class.rx-intensity--rpe]="row.intensityMode === 'rpe'"
+                              >
+                                @if (row.intensityMode === 'percentage') {
+                                  {{ row.intensityValue }}%{{ row.isAmrap ? '+' : '' }}
+                                } @else {
+                                  RPE {{ row.intensityValue }}
+                                }
+                              </span>
+                              @if (getRowWeight(entry.exerciseName, row); as wt) {
+                                <span class="rx-weight">
+                                  {{ row.intensityMode === 'rpe' ? '~' : '' }}{{ wt }}
+                                </span>
+                              }
+                              @if (row.isAmrap) {
+                                <button
+                                  type="button"
+                                  class="amrap-log-btn"
+                                  (click)="openAmrapLogger(entry, row)"
+                                >
+                                  {{
+                                    amrapLogger()?.entryId === entry.id &&
+                                    amrapLogger()?.rowId === row.id
+                                      ? 'Close'
+                                      : 'AMRAP → 1RM'
+                                  }}
+                                </button>
+                              }
+                            </div>
+
+                            @if (amrapLogger(); as log) {
+                              @if (log.entryId === entry.id && log.rowId === row.id) {
+                                <div class="amrap-box">
+                                  <div class="amrap-box__inputs">
+                                    <label class="mini-field">
+                                      <span>Weight</span>
+                                      <input
+                                        type="number"
+                                        class="input input--sm"
+                                        min="1"
+                                        step="2.5"
+                                        [ngModel]="log.weight"
+                                        (ngModelChange)="patchAmrapLogger('weight', +$event)"
+                                      />
+                                    </label>
+                                    <label class="mini-field">
+                                      <span>Reps</span>
+                                      <input
+                                        type="number"
+                                        class="input input--sm"
+                                        min="1"
+                                        max="50"
+                                        [ngModel]="log.reps"
+                                        (ngModelChange)="patchAmrapLogger('reps', +$event)"
+                                      />
+                                    </label>
+                                  </div>
+                                  <div class="amrap-box__footer">
+                                    <span class="epley-readout">
+                                      Epley 1RM: <strong>{{ amrapEpleyPreview() }}</strong>
+                                      @if (getStored1Rm(entry.exerciseName); as cur1Rm) {
+                                        <em>(cur {{ cur1Rm }})</em>
+                                      }
+                                    </span>
+                                    <button
+                                      type="button"
+                                      class="btn btn--primary btn--sm"
+                                      [disabled]="amrapEpleyPreview() <= 0"
+                                      (click)="submitAmrap1Rm()"
+                                    >
+                                      Update 1RM
+                                    </button>
+                                  </div>
+                                </div>
+                              }
+                            }
+                          }
+                        </div>
+
+                        @if (entry.notes) {
+                          <p class="ex-card__notes">{{ entry.notes }}</p>
+                        }
+                      </div>
+                    }
+                  }
+                </div>
+              </article>
+            }
+          </div>
+
+          <!-- Right Column: Weekly Type & Muscle Volume Summary -->
+          <aside class="volume-sidebar" aria-label="Weekly sets and days by type and muscle">
+            <div class="volume-header">
+              <h3>Weekly Volume</h3>
+              <span class="volume-total">{{ weeklyVolume().totalSets }} sets</span>
+            </div>
+
+            <div class="volume-section">
+              <h4>By Type</h4>
+              <div class="tally-list">
+                @for (item of weeklyVolume().byType; track item.name) {
+                  <div class="tally-row" tabindex="0">
+                    <span class="tally-name tally-name--cap">{{ item.name }}</span>
+                    <span class="tally-val">
+                      <strong
+                        class="vol-pill"
+                        [class.vol--low]="setsLevel(item.sets) === 'low'"
+                        [class.vol--ok]="setsLevel(item.sets) === 'ok'"
+                        [class.vol--high]="setsLevel(item.sets) === 'high'"
+                      >
+                        {{ item.sets }}
+                      </strong>
+                      <span
+                        class="tally-days vol-pill"
+                        [class.vol--low]="daysLevel(item.days) === 'low'"
+                        [class.vol--ok]="daysLevel(item.days) === 'ok'"
+                        [class.vol--high]="daysLevel(item.days) === 'high'"
+                      >
+                        {{ item.days }} {{ item.days === 1 ? 'day' : 'days' }}
+                      </span>
+                    </span>
+
+                    @if (item.contributions.length > 0) {
+                      <div class="tally-tooltip" role="tooltip">
+                        <div class="tally-tooltip__title">{{ item.name }} ({{ item.sets }} sets)</div>
+                        @for (c of item.contributions; track $index) {
+                          <div class="tally-tooltip__row">
+                            <span>D{{ c.dayNumber }} · {{ c.exerciseName }}</span>
+                            <strong>{{ c.sets }}</strong>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="volume-section">
+              <div class="volume-section__top">
+                <h4>By Muscle</h4>
+                <div class="sec-toggle" title="Secondary muscle set weighting">
+                  <button
+                    type="button"
+                    class="sec-btn"
+                    [class.sec-btn--active]="secondaryMuscleWeight() === 0.5"
+                    (click)="setSecondaryMuscleWeight(0.5)"
+                  >
+                    Sec 0.5×
+                  </button>
+                  <button
+                    type="button"
+                    class="sec-btn"
+                    [class.sec-btn--active]="secondaryMuscleWeight() === 1"
+                    (click)="setSecondaryMuscleWeight(1)"
+                  >
+                    1×
+                  </button>
+                </div>
+              </div>
+
+              @if (weeklyVolume().byMuscle.length === 0) {
+                <p class="empty-tally">No exercises programmed.</p>
+              } @else {
+                <div class="tally-list">
+                  @for (item of weeklyVolume().byMuscle; track item.name) {
+                    <div class="tally-row" tabindex="0">
+                      <span class="tally-name">{{ item.name }}</span>
+                      <span class="tally-val">
+                        <strong
+                          class="vol-pill"
+                          [class.vol--low]="setsLevel(item.sets) === 'low'"
+                          [class.vol--ok]="setsLevel(item.sets) === 'ok'"
+                          [class.vol--high]="setsLevel(item.sets) === 'high'"
+                        >
+                          {{ item.sets }}
+                        </strong>
+                        <span
+                          class="tally-days vol-pill"
+                          [class.vol--low]="daysLevel(item.days) === 'low'"
+                          [class.vol--ok]="daysLevel(item.days) === 'ok'"
+                          [class.vol--high]="daysLevel(item.days) === 'high'"
+                        >
+                          {{ item.days }} {{ item.days === 1 ? 'day' : 'days' }}
+                        </span>
+                      </span>
+
+                      @if (item.contributions.length > 0) {
+                        <div class="tally-tooltip" role="tooltip">
+                          <div class="tally-tooltip__title">{{ item.name }} ({{ item.sets }} sets)</div>
+                          @for (c of item.contributions; track $index) {
+                            <div class="tally-tooltip__row">
+                              <span>
+                                D{{ c.dayNumber }} · {{ c.exerciseName }}
+                                @if (c.role === 'secondary') {
+                                  <em>(sec)</em>
+                                }
+                              </span>
+                              <strong>{{ c.sets }}</strong>
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </aside>
+        </div>
+      </div>
+    }
+  </section>
+</div>
+
+<!-- Pop-in Modal for Add / Edit Exercise -->
+@if (activeForm(); as form) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <form
+      class="modal-dialog exercise-form"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="form.editingEntryId ? 'Edit Exercise' : 'Add Exercise'"
+      (click)="$event.stopPropagation()"
+      (ngSubmit)="saveForm()"
+    >
+      <div class="panel__header">
+        <div>
+          <h3 class="editor-title">
+            {{ form.editingEntryId ? 'Edit Exercise' : 'Add Exercise' }} · Day {{ form.dayNumber }}
+          </h3>
+          <p class="panel__subtitle">
+            Primary/Secondary follow the mesocycle curves above; Accessory stays constant (double
+            progression).
+          </p>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" (click)="closeForm()">Cancel</button>
+      </div>
+
+      <div class="top-fields">
+        <label class="field">
+          <span class="field__label">Exercise</span>
+          <select
+            class="input"
+            name="exerciseName"
+            [ngModel]="form.exerciseName"
+            (ngModelChange)="patchFormField('exerciseName', $event)"
+          >
+            @for (ex of exercises(); track ex.name) {
+              <option [value]="ex.name">{{ ex.name }}</option>
+            }
+          </select>
+        </label>
+
+        <div class="field">
+          <span class="field__label">Exercise Tier</span>
+          <div class="tier-picker" role="group" aria-label="Exercise tier">
+            @for (opt of tierOptions; track opt.value) {
+              <button
+                type="button"
+                class="tier-btn"
+                [class.tier-btn--active]="form.tier === opt.value"
+                [class.tier-btn--primary]="opt.value === 'primary'"
+                [class.tier-btn--secondary]="opt.value === 'secondary'"
+                [class.tier-btn--accessory]="opt.value === 'accessory'"
+                (click)="patchFormField('tier', opt.value)"
+              >
+                {{ opt.label }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      @if (form.tier === 'primary' || form.tier === 'secondary') {
+        <div class="tier-preview-note">
+          <strong>{{ form.tier === 'primary' ? 'Primary' : 'Secondary' }} Arc:</strong>
+          <span>{{ tierRepArcLabel(form.tier) }}</span>
+        </div>
+
+        <div class="modifier-grid">
+          <label class="mini-field">
+            <span>Non-AMRAP % Offset</span>
+            <input
+              type="number"
+              class="input input--sm"
+              name="modPctOffset"
+              min="-25"
+              max="25"
+              step="0.5"
+              [ngModel]="form.tierModifiers.percentOffset"
+              (ngModelChange)="patchTierModifier('percentOffset', +$event)"
+            />
+          </label>
+
+          <label class="mini-field">
+            <span>Non-AMRAP Set Offset</span>
+            <input
+              type="number"
+              class="input input--sm"
+              name="modSetOffset"
+              min="-5"
+              max="5"
+              step="1"
+              [ngModel]="form.tierModifiers.setOffset"
+              (ngModelChange)="patchTierModifier('setOffset', +$event)"
+            />
+          </label>
+
+          <span class="modifier-hint">
+            Applied to working sets only — AMRAP (<code>+</code>) sets keep the programmed %.
+          </span>
+        </div>
+      }
+
+      @if (form.tier === 'accessory') {
+        <div class="accessory-grid">
+          <label class="mini-field">
+            <span>Sets</span>
+            <input
+              type="number"
+              class="input input--sm"
+              name="accSets"
+              min="1"
+              max="10"
+              [ngModel]="form.accessoryConfig.sets"
+              (ngModelChange)="patchAccessoryField('sets', +$event)"
+            />
+          </label>
+          <label class="mini-field">
+            <span>Min Reps</span>
+            <input
+              type="number"
+              class="input input--sm"
+              name="accMinReps"
+              min="1"
+              max="50"
+              [ngModel]="form.accessoryConfig.minReps"
+              (ngModelChange)="patchAccessoryField('minReps', +$event)"
+            />
+          </label>
+          <label class="mini-field">
+            <span>Max Reps</span>
+            <input
+              type="number"
+              class="input input--sm"
+              name="accMaxReps"
+              min="1"
+              max="50"
+              [ngModel]="form.accessoryConfig.maxReps"
+              (ngModelChange)="patchAccessoryField('maxReps', +$event)"
+            />
+          </label>
+          <label class="mini-field">
+            <span>Target RPE</span>
+            <input
+              type="number"
+              class="input input--sm"
+              name="accRpe"
+              min="5"
+              max="10"
+              step="0.5"
+              [ngModel]="form.accessoryConfig.targetRpe"
+              (ngModelChange)="patchAccessoryField('targetRpe', +$event)"
+            />
+          </label>
+        </div>
+      }
+
+      @if (form.tier === 'custom') {
+        <div class="set-builder">
+          <div class="set-builder__header">
+            <span class="field__label">Custom Set Rows</span>
+            <button type="button" class="btn btn--ghost btn--sm" (click)="addCustomSetRow()">
+              + Add Set
+            </button>
+          </div>
+
+          <div class="set-rows">
+            @for (row of form.customSetRows; track row.id) {
+              <div class="set-row">
+                <label class="mini-field mini-field--narrow">
+                  <span>Sets</span>
+                  <input
+                    type="number"
+                    class="input input--sm"
+                    min="1"
+                    max="20"
+                    [name]="'sets-' + row.id"
+                    [ngModel]="row.setCount"
+                    (ngModelChange)="patchCustomSetRow(row.id, 'setCount', +$event)"
+                  />
+                </label>
+                <span class="times-sep">×</span>
+                <label class="mini-field mini-field--narrow">
+                  <span>Reps</span>
+                  <input
+                    type="number"
+                    class="input input--sm"
+                    min="1"
+                    max="50"
+                    [name]="'reps-' + row.id"
+                    [ngModel]="row.reps"
+                    (ngModelChange)="patchCustomSetRow(row.id, 'reps', +$event)"
+                  />
+                </label>
+                <label class="mini-field mini-field--mode">
+                  <span>Mode</span>
+                  <select
+                    class="input input--sm"
+                    [name]="'mode-' + row.id"
+                    [ngModel]="row.intensityMode"
+                    (ngModelChange)="patchCustomSetRow(row.id, 'intensityMode', $event)"
+                  >
+                    <option value="percentage">% 1RM</option>
+                    <option value="rpe">RPE</option>
+                  </select>
+                </label>
+                <label class="mini-field mini-field--val">
+                  <span>{{ row.intensityMode === 'percentage' ? '%' : 'RPE' }}</span>
+                  <input
+                    type="number"
+                    class="input input--sm"
+                    [name]="'val-' + row.id"
+                    step="0.5"
+                    [ngModel]="row.intensityValue"
+                    (ngModelChange)="patchCustomSetRow(row.id, 'intensityValue', +$event)"
+                  />
+                </label>
+                <button
+                  type="button"
+                  class="amrap-toggle"
+                  [class.amrap-toggle--on]="row.isAmrap"
+                  (click)="patchCustomSetRow(row.id, 'isAmrap', !row.isAmrap)"
+                >
+                  {{ row.isAmrap ? '★ AMRAP' : 'AMRAP' }}
+                </button>
+                <button
+                  type="button"
+                  class="icon-x"
+                  [disabled]="form.customSetRows.length <= 1"
+                  (click)="removeCustomSetRow(row.id)"
+                >
+                  ×
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <label class="field">
+        <span class="field__label">Notes (optional)</span>
+        <input
+          type="text"
+          class="input input--sm"
+          name="notes"
+          placeholder="e.g., Beltless, 2s pause"
+          [ngModel]="form.notes"
+          (ngModelChange)="patchFormField('notes', $event)"
+        />
+      </label>
+
+      <div class="form-footer">
+        <button type="button" class="btn btn--ghost" (click)="closeForm()">Cancel</button>
+        <button type="submit" class="btn btn--primary">
+          {{ form.editingEntryId ? 'Save Changes' : 'Add to Day ' + form.dayNumber }}
+        </button>
+      </div>
+    </form>
+  </div>
+}

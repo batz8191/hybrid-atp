@@ -1,0 +1,121 @@
+[
+  {
+    "name": "Deadlift",
+    "equipment": "barbell",
+    "types": ["lower", "pull"],
+    "primaryMuscles": ["Hamstrings", "Glutes", "Lower Back"],
+    "secondaryMuscles": ["Quads", "Lats", "Traps", "Forearms"]
+  },
+  {
+    "name": "Romanian Deadlift",
+    "equipment": "barbell",
+    "types": ["lower", "pull"],
+    "primaryMuscles": ["Hamstrings", "Glutes"],
+    "secondaryMuscles": ["Lower Back", "Forearms"]
+  },
+  {
+    "name": "Bench Press",
+    "equipment": "barbell",
+    "types": ["upper", "push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Triceps", "Anterior Deltoids"]
+  },
+  {
+    "name": "Close-Grip Bench Press",
+    "equipment": "barbell",
+    "types": ["upper", "push"],
+    "primaryMuscles": ["Triceps", "Chest"],
+    "secondaryMuscles": ["Anterior Deltoids"]
+  },
+  {
+    "name": "Back Squat",
+    "equipment": "barbell",
+    "types": ["lower", "push"],
+    "primaryMuscles": ["Quads", "Glutes"],
+    "secondaryMuscles": ["Hamstrings", "Lower Back", "Core"]
+  },
+  {
+    "name": "Front Squat",
+    "equipment": "barbell",
+    "types": ["lower", "push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes", "Upper Back", "Core"]
+  },
+  {
+    "name": "Log Press",
+    "equipment": "log",
+    "types": ["upper", "push"],
+    "primaryMuscles": ["Deltoids", "Triceps"],
+    "secondaryMuscles": ["Upper Chest", "Traps", "Core", "Quads"]
+  },
+  {
+    "name": "Overhead Press",
+    "equipment": "barbell",
+    "types": ["upper", "push"],
+    "primaryMuscles": ["Deltoids", "Triceps"],
+    "secondaryMuscles": ["Upper Chest", "Core"]
+  },
+  {
+    "name": "Barbell Row",
+    "equipment": "barbell",
+    "types": ["upper", "pull"],
+    "primaryMuscles": ["Lats", "Rhomboids", "Mid Traps"],
+    "secondaryMuscles": ["Biceps", "Rear Deltoids", "Lower Back"]
+  },
+  {
+    "name": "Sandbag Clean & Press",
+    "equipment": "sandbag",
+    "types": ["lower", "upper", "push", "pull"],
+    "primaryMuscles": ["Deltoids", "Upper Back", "Glutes"],
+    "secondaryMuscles": ["Triceps", "Hamstrings", "Core", "Forearms"]
+  },
+  {
+    "name": "Sandbag Carry",
+    "equipment": "sandbag",
+    "types": ["core", "lower"],
+    "primaryMuscles": ["Core", "Upper Back", "Glutes"],
+    "secondaryMuscles": ["Biceps", "Hamstrings", "Calves"]
+  },
+  {
+    "name": "Sandbag Squat",
+    "equipment": "sandbag",
+    "types": ["lower", "push"],
+    "primaryMuscles": ["Quads", "Glutes"],
+    "secondaryMuscles": ["Upper Back", "Core", "Biceps"]
+  },
+  {
+    "name": "Incline Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper", "push"],
+    "primaryMuscles": ["Upper Chest", "Anterior Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Pull-Up",
+    "equipment": "bodyweight",
+    "types": ["upper", "pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps", "Rhomboids", "Forearms"]
+  },
+  {
+    "name": "Farmer's Carry",
+    "equipment": "handles",
+    "types": ["core", "lower", "pull"],
+    "primaryMuscles": ["Forearms", "Traps", "Core"],
+    "secondaryMuscles": ["Glutes", "Quads", "Calves"]
+  },
+  {
+    "name": "Kettlebell Swing",
+    "equipment": "kettlebell",
+    "types": ["lower", "pull"],
+    "primaryMuscles": ["Glutes", "Hamstrings"],
+    "secondaryMuscles": ["Lower Back", "Core", "Forearms"]
+  },
+  {
+    "name": "Hanging Leg Raise",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs", "Hip Flexors"],
+    "secondaryMuscles": ["Obliques", "Forearms"]
+  }
+]

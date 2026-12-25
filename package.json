@@ -6,7 +6,6 @@
     "start": "ng serve",
     "build": "ng build",
     "build:gh-pages": "ng build --base-href /hybrid-atp/",
-    "deploy": "npm run build:gh-pages && node scripts/deploy-gh-pages.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

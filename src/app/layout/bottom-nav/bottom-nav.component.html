@@ -1,0 +1,57 @@
+<nav class="bottom-nav" aria-label="Primary navigation">
+  <div class="bottom-nav__inner">
+    @for (tab of tabs; track tab.path) {
+      <a
+        class="nav-tab"
+        [routerLink]="tab.path"
+        routerLinkActive="nav-tab--active"
+        [attr.aria-label]="tab.ariaLabel"
+      >
+        <span class="nav-tab__indicator" aria-hidden="true">
+          @switch (tab.icon) {
+            @case ('weekly-plan') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="17" rx="2.5"></rect>
+                <path d="M8 2v4M16 2v4M3 10h18"></path>
+                <path d="M8 14h3M13 14h3M8 17.5h3"></path>
+              </svg>
+            }
+            @case ('strength') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 6.5v11M17.5 6.5v11"></path>
+                <path d="M3.5 9v6M20.5 9v6"></path>
+                <path d="M6.5 12h11"></path>
+              </svg>
+            }
+            @case ('workout-tracker') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                <path d="M9 12l2 2 4-4M9 17h6"></path>
+              </svg>
+            }
+            @case ('atp') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 17l5.5-5.5 4 4L21 7"></path>
+                <path d="M15 7h6v6"></path>
+                <path d="M3 21h18"></path>
+              </svg>
+            }
+            @case ('tools') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L4 17a2 2 0 1 0 2.8 2.8l4.8-4.8a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.8-2.8 2.6-2.6z"></path>
+              </svg>
+            }
+            @case ('settings') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            }
+          }
+        </span>
+        <span class="nav-tab__label">{{ tab.label }}</span>
+      </a>
+    }
+  </div>
+</nav>
