@@ -1,0 +1,498 @@
+<div class="atp-page">
+  <!-- 1. Baseline & Plan Parameters -->
+  <section class="panel">
+    <div class="panel__header">
+      <div>
+        <h2 class="panel__title">Starting State &amp; Rules</h2>
+        <p class="panel__subtitle">
+          Initial PMC fitness/fatigue, 4-week recovery cycle, and TSB safety floor.
+        </p>
+      </div>
+      <button type="button" class="btn btn--ghost" (click)="resetSample()">Reset Sample</button>
+    </div>
+
+    <div class="config-grid">
+      <label class="field">
+        <span class="field__label">Start Date (Week 1 · Monday)</span>
+        <input
+          #startDateInput
+          type="date"
+          class="input"
+          min="2020-01-06"
+          step="7"
+          [ngModel]="config().startDate"
+          (ngModelChange)="onStartDateChange($event, startDateInput)"
+        />
+        @if (startDateAdjustedNote(); as note) {
+          <span class="field__hint">{{ note }}</span>
+        }
+      </label>
+
+      <label class="field">
+        <span class="field__label">Initial CTL (Fitness)</span>
+        <input
+          type="number"
+          class="input"
+          min="0"
+          max="250"
+          step="1"
+          [ngModel]="config().initialCtl"
+          (ngModelChange)="onInitialCtlChange($event)"
+        />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Initial ATL (Fatigue)</span>
+        <input
+          type="number"
+          class="input"
+          min="0"
+          max="300"
+          step="1"
+          [ngModel]="config().initialAtl"
+          (ngModelChange)="onInitialAtlChange($event)"
+        />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Initial TSB (CTL − ATL)</span>
+        <input
+          type="number"
+          class="input"
+          min="-120"
+          max="120"
+          step="1"
+          [ngModel]="config().initialTsb"
+          (ngModelChange)="onInitialTsbChange($event)"
+        />
+      </label>
+
+      <div class="field">
+        <label class="field__label" for="recovery-pct">Recovery Week % (Every 4th Wk)</label>
+        <div class="field__combo">
+          <input
+            id="recovery-pct"
+            type="number"
+            class="input"
+            min="20"
+            max="100"
+            step="5"
+            [ngModel]="config().recoveryWeekPercent"
+            (ngModelChange)="onRecoveryPercentChange($event)"
+          />
+          <div class="preset-chips">
+            @for (preset of recoveryPresets; track preset) {
+              <button
+                type="button"
+                class="chip"
+                [class.chip--active]="config().recoveryWeekPercent === preset"
+                (click)="onRecoveryPercentChange(preset)"
+              >
+                {{ preset }}%
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <label class="field">
+        <span class="field__label">TSB Lower Bound</span>
+        <input
+          type="number"
+          class="input"
+          min="-80"
+          max="0"
+          step="5"
+          [ngModel]="config().minTsb"
+          (ngModelChange)="onMinTsbChange($event)"
+        />
+      </label>
+    </div>
+  </section>
+
+  <!-- 2. Events Manager -->
+  <section class="panel">
+    <div class="panel__header">
+      <div>
+        <h2 class="panel__title">Target Events</h2>
+        <p class="panel__subtitle">
+          A &amp; B events drive weekly TSS and CTL targets; C events are tracked for the Weekly tab.
+        </p>
+      </div>
+      @if (!isFormOpen()) {
+        <button type="button" class="btn btn--primary" (click)="openAddEvent()">+ Add Event</button>
+      }
+    </div>
+
+    @if (isFormOpen()) {
+      <form class="event-form" (ngSubmit)="saveEvent()">
+        <div class="event-form__header">
+          <h3>{{ editingEventId() ? 'Edit Event' : 'New Event' }}</h3>
+          <button type="button" class="btn btn--ghost btn--sm" (click)="closeForm()">Cancel</button>
+        </div>
+
+        <div class="event-form__grid">
+          <label class="field field--span2">
+            <span class="field__label">Event Name</span>
+            <input
+              type="text"
+              class="input"
+              name="eventName"
+              placeholder="e.g., Fall Marathon, Hyrox Pro, 10K Tune-Up"
+              required
+              [ngModel]="form().name"
+              (ngModelChange)="patchForm('name', $event)"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Event Date</span>
+            <input
+              type="date"
+              class="input"
+              name="eventDate"
+              required
+              [ngModel]="form().date"
+              (ngModelChange)="patchForm('date', $event)"
+            />
+          </label>
+
+          <div class="field">
+            <span class="field__label">Priority</span>
+            <div class="priority-toggle" role="group" aria-label="Event priority">
+              @for (p of priorities; track p) {
+                <button
+                  type="button"
+                  class="priority-btn"
+                  [class.priority-btn--active]="form().priority === p"
+                  [class.priority-btn--a]="p === 'A'"
+                  [class.priority-btn--b]="p === 'B'"
+                  [class.priority-btn--c]="p === 'C'"
+                  (click)="patchForm('priority', p)"
+                >
+                  {{ p }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Expected Duration</span>
+            <div class="duration-inputs">
+              <div class="unit-input">
+                <input
+                  type="number"
+                  class="input"
+                  name="hours"
+                  min="0"
+                  max="48"
+                  [ngModel]="form().hours"
+                  (ngModelChange)="patchForm('hours', +$event)"
+                />
+                <span>hr</span>
+              </div>
+              <div class="unit-input">
+                <input
+                  type="number"
+                  class="input"
+                  name="minutes"
+                  min="0"
+                  max="59"
+                  [ngModel]="form().minutes"
+                  (ngModelChange)="patchForm('minutes', +$event)"
+                />
+                <span>min</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label class="field__label" for="event-rpe">Expected RPE (1–10)</label>
+              <span class="rpe-readout">{{ form().rpe }} · {{ formRpeLabel() }}</span>
+            </div>
+            <input
+              id="event-rpe"
+              type="range"
+              class="range-input"
+              name="rpe"
+              min="1"
+              max="10"
+              step="0.5"
+              [ngModel]="form().rpe"
+              (ngModelChange)="patchForm('rpe', +$event)"
+            />
+          </div>
+
+          <div class="field">
+            <span class="field__label">Approx. Event TSS</span>
+            <div class="computed-tss">
+              <strong>{{ formEstimatedTss() }}</strong>
+              <span>TSS (from RPE &amp; length)</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Target CTL</span>
+            @if (form().priority === 'C') {
+              <div class="c-note">Ignored for C events (deducted in Weekly Plan)</div>
+            } @else {
+              <input
+                type="number"
+                class="input"
+                name="targetCtl"
+                min="0"
+                max="250"
+                step="1"
+                [ngModel]="form().targetCtl"
+                (ngModelChange)="patchForm('targetCtl', +$event)"
+              />
+            }
+          </div>
+        </div>
+
+        <div class="event-form__actions">
+          <button
+            type="submit"
+            class="btn btn--primary"
+            [disabled]="!form().name.trim() || !form().date || formDurationMinutes() <= 0"
+          >
+            {{ editingEventId() ? 'Save Changes' : 'Add Event' }}
+          </button>
+        </div>
+      </form>
+    }
+
+    @if (plan().eventSummaries.length === 0) {
+      <div class="empty-state">
+        No events yet. Add an A or B priority event to generate your Annual Training Plan.
+      </div>
+    } @else {
+      <div class="event-list">
+        @for (item of plan().eventSummaries; track item.event.id) {
+          <article class="event-card" [class.event-card--muted]="item.event.priority === 'C' || item.status === 'before-start'">
+            <div class="event-card__left">
+              <span
+                class="priority-badge"
+                [class.priority-badge--a]="item.event.priority === 'A'"
+                [class.priority-badge--b]="item.event.priority === 'B'"
+                [class.priority-badge--c]="item.event.priority === 'C'"
+              >
+                {{ item.event.priority }}
+              </span>
+
+              <div class="event-card__info">
+                <div class="event-card__title-row">
+                  <h3 class="event-card__name">{{ item.event.name }}</h3>
+                  @if (item.weekNumber !== null) {
+                    <span class="week-pill">Wk {{ item.weekNumber }}</span>
+                  } @else {
+                    <span class="week-pill week-pill--warn">Before start</span>
+                  }
+                </div>
+
+                <div class="event-card__meta">
+                  <span>{{ formatShortDate(item.event.date) }}</span>
+                  <span>·</span>
+                  <span>{{ formatDuration(item.event.durationMinutes) }} &#64; RPE {{ item.event.rpe }} ({{ getRpeEffortLabel(item.event.rpe) }})</span>
+                  <span>·</span>
+                  <strong class="tss-highlight">~{{ item.expectedTss }} TSS</strong>
+                </div>
+
+                <div class="event-card__status">
+                  @switch (item.status) {
+                    @case ('scheduled') {
+                      <span class="status-pill status-pill--ok">
+                        Target CTL {{ item.requestedCtl }} → Planned {{ item.plannedCtl }}
+                      </span>
+                    }
+                    @case ('adjusted-tsb') {
+                      <span class="status-pill status-pill--warn">
+                        Target CTL {{ item.requestedCtl }} → Adjusted {{ item.plannedCtl }} (TSB ≥ {{ config().minTsb }})
+                      </span>
+                    }
+                    @case ('adjusted-decay') {
+                      <span class="status-pill status-pill--info">
+                        Target CTL {{ item.requestedCtl }} → Decay Floor {{ item.plannedCtl }}
+                      </span>
+                    }
+                    @case ('ignored-c') {
+                      <span class="status-pill status-pill--muted">
+                        C Event · Ignored in ATP curve (subtract ~{{ item.expectedTss }} TSS in Weekly Plan)
+                      </span>
+                    }
+                    @case ('before-start') {
+                      <span class="status-pill status-pill--muted">
+                        Before ATP start date — excluded from plan
+                      </span>
+                    }
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="event-card__actions">
+              <button type="button" class="btn btn--ghost btn--sm" (click)="openEditEvent(item.event)">
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn--danger btn--sm"
+                (click)="deleteEvent(item.event.id)"
+              >
+                Remove
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- 3. Computed ATP Summary & PMC Chart -->
+  @if (plan().weeks.length > 0) {
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <h2 class="panel__title">Projected PMC &amp; Weekly Load</h2>
+          <p class="panel__subtitle">
+            Tap or hover any week bar to inspect projected TSS, CTL, ATL, and TSB.
+          </p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi__label">Plan Horizon</span>
+          <strong class="kpi__value">{{ plan().weeks.length }} wks</strong>
+          <span class="kpi__sub">
+            {{ plan().mesocycleCount }} mesocycles · {{ plan().recoveryWeekCount }} rec
+          </span>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Peak Weekly TSS</span>
+          <strong class="kpi__value">{{ plan().peakWeeklyTss }}</strong>
+          <span class="kpi__sub">~{{ (plan().peakWeeklyTss / 7).toFixed(0) }} TSS/day</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Peak CTL</span>
+          <strong class="kpi__value kpi__value--ctl">{{ plan().peakCtl }}</strong>
+          <span class="kpi__sub">Start {{ config().initialCtl }}</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Lowest Daily TSB</span>
+          <strong
+            class="kpi__value"
+            [class.kpi__value--warn]="plan().lowestTsb <= config().minTsb + 2"
+          >
+            {{ plan().lowestTsb }}
+          </strong>
+          <span class="kpi__sub">Floor {{ config().minTsb }}</span>
+        </div>
+      </div>
+
+      @if (adjustedEvents().length > 0) {
+        <div class="adjustment-banner" role="status">
+          <strong>Target CTL adjusted to protect TSB ≥ {{ config().minTsb }}:</strong>
+          @for (adj of adjustedEvents(); track adj.event.id) {
+            <span>
+              {{ adj.event.name }} ({{ adj.requestedCtl }} → {{ adj.plannedCtl }} CTL)
+            </span>
+          }
+        </div>
+      }
+
+      <app-atp-chart [weeks]="plan().weeks" [minTsbFloor]="config().minTsb" />
+    </section>
+
+    <!-- 4. Weekly TSS Table -->
+    <section class="panel">
+      <div class="panel__header">
+        <div>
+          <h2 class="panel__title">Weekly TSS Schedule</h2>
+          <p class="panel__subtitle">
+            Every 4th week scales to {{ config().recoveryWeekPercent }}% of the prior week's TSS.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="atp-table">
+          <thead>
+            <tr>
+              <th>Meso / Wk</th>
+              <th>Dates</th>
+              <th class="num">Weekly TSS</th>
+              <th class="num">End CTL</th>
+              <th class="num">End ATL</th>
+              <th class="num">End TSB</th>
+              <th class="num">Min TSB</th>
+              <th>Events</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (wk of plan().weeks; track wk.weekNumber) {
+              <tr
+                [class.row--recovery]="wk.isRecoveryWeek"
+                [class.row--event]="wk.events.length > 0"
+              >
+                <td class="wk-cell">
+                  <span class="tag tag--meso">M{{ wk.mesocycleNumber }}</span>
+                  <strong>W{{ wk.weekNumber }}</strong>
+                  @if (wk.isRecoveryWeek) {
+                    <span class="tag tag--rec">Rec {{ config().recoveryWeekPercent }}%</span>
+                  }
+                </td>
+                <td class="dates-cell">{{ formatShortDateRange(wk.startDate, wk.endDate) }}</td>
+                <td class="num tss-cell">
+                  <strong>{{ wk.plannedWeeklyTss }}</strong>
+                  @if (wk.tsbCapped) {
+                    <span class="tag tag--cap" title="Capped to keep TSB above lower bound">TSB cap</span>
+                  }
+                </td>
+                <td class="num ctl-val">{{ wk.endCtl }}</td>
+                <td class="num atl-val">{{ wk.endAtl }}</td>
+                <td
+                  class="num"
+                  [class.tsb-pos]="wk.endTsb >= 0"
+                  [class.tsb-low]="wk.endTsb <= config().minTsb + 3"
+                >
+                  {{ wk.endTsb }}
+                </td>
+                <td
+                  class="num"
+                  [class.tsb-low]="wk.minDailyTsb <= config().minTsb + 2"
+                >
+                  {{ wk.minDailyTsb }}
+                </td>
+                <td class="events-cell">
+                  @for (ev of wk.events; track ev.event.id) {
+                    <div class="table-event">
+                      <span
+                        class="mini-badge"
+                        [class.mini-badge--a]="ev.event.priority === 'A'"
+                        [class.mini-badge--b]="ev.event.priority === 'B'"
+                        [class.mini-badge--c]="ev.event.priority === 'C'"
+                      >
+                        {{ ev.event.priority }}
+                      </span>
+                      <span class="table-event__name">{{ ev.event.name }}</span>
+                      <span class="table-event__tss">(~{{ ev.expectedTss }})</span>
+                    </div>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  } @else {
+    <section class="panel">
+      <div class="empty-state">
+        Add at least one <strong>A</strong> or <strong>B</strong> priority event on or after
+        <strong>{{ config().startDate }}</strong> to compute your weekly TSS schedule.
+      </div>
+    </section>
+  }
+</div>

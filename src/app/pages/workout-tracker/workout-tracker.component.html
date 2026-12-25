@@ -1,0 +1,388 @@
+<div class="tracker-page">
+  @if (statusBanner(); as msg) {
+    <div class="flash-banner" role="status">
+      <span>{{ msg }}</span>
+      <button type="button" class="flash-close" (click)="statusBanner.set(null)">×</button>
+    </div>
+  }
+
+  <!-- 1. Week & Strength Workout Selector -->
+  <section class="panel panel--compact">
+    <div class="cursor-stack">
+      <div class="cursor-row">
+        <span class="cursor-row__label">Mesocycle</span>
+        <div class="pill-group" role="tablist" aria-label="Mesocycle start date">
+          @for (m of mesocycleOptions(); track m.mesocycleNumber) {
+            <button
+              type="button"
+              role="tab"
+              class="seg-btn"
+              [class.seg-btn--active]="selectedMesocycle() === m.mesocycleNumber"
+              [title]="'Mesocycle ' + m.mesocycleNumber + ' · Starts ' + m.startDate"
+              (click)="selectMesocycle(m.mesocycleNumber)"
+            >
+              {{ m.label }}
+            </button>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm reset-btn"
+          (click)="resetCurrentWorkout()"
+        >
+          Reset Workout
+        </button>
+      </div>
+
+      <div class="cursor-row">
+        <span class="cursor-row__label">Week</span>
+        <div class="pill-group" role="tablist" aria-label="Week in mesocycle">
+          @for (wk of weekOptions(); track wk.weekNumber) {
+            <button
+              type="button"
+              role="tab"
+              class="seg-btn seg-btn--week"
+              [class.seg-btn--active]="selectedWeek() === wk.weekNumber"
+              [title]="'ATP Week ' + wk.atpWeekNumber + ' · Starts ' + wk.startDate"
+              (click)="selectWeek(wk.weekNumber)"
+            >
+              W{{ wk.weekNumber }} · {{ wk.label }}{{ wk.isDeload ? ' (Deload)' : '' }}
+            </button>
+          }
+        </div>
+
+        <span class="atp-wk-pill">ATP Wk {{ atpWeekNumber() }}</span>
+      </div>
+    </div>
+
+    <!-- 4 Strength Workouts for the Week -->
+    <div class="workout-tabs" role="tablist" aria-label="Strength workouts for the week">
+      @for (day of daySummaries(); track day.dayNumber) {
+        <button
+          type="button"
+          role="tab"
+          class="workout-tab"
+          [class.workout-tab--active]="selectedDay() === day.dayNumber"
+          [class.workout-tab--done]="day.isComplete"
+          (click)="selectDay(day.dayNumber)"
+        >
+          <strong>{{ day.label }}</strong>
+          <span class="workout-tab__meta">
+            {{ day.completedSets }} / {{ day.totalSets }} sets
+            @if (day.isComplete) {
+              · ✓
+            }
+          </span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- 2. Selected Workout: Boxed Exercises -->
+  @if (trackedExercises().length === 0) {
+    <section class="panel">
+      <div class="empty-state">
+        No exercises programmed for {{ selectedDayTemplate().label }}. Add exercises on the
+        <strong>Strength</strong> tab.
+      </div>
+    </section>
+  } @else {
+    <div class="exercises-stack">
+      @for (ex of trackedExercises(); track ex.entry.id) {
+        <article
+          class="exercise-box"
+          [class.exercise-box--done]="ex.allCompleted"
+          [class.exercise-box--primary]="ex.entry.tier === 'primary'"
+          [class.exercise-box--secondary]="ex.entry.tier === 'secondary'"
+          [class.exercise-box--accessory]="ex.entry.tier === 'accessory'"
+        >
+          <!-- Exercise Header -->
+          <header class="exercise-box__header">
+            <div class="exercise-box__title-group">
+              <div class="exercise-box__top-line">
+                <h3>{{ ex.entry.exerciseName }}</h3>
+                <span
+                  class="tier-tag"
+                  [class.tier-tag--primary]="ex.entry.tier === 'primary'"
+                  [class.tier-tag--secondary]="ex.entry.tier === 'secondary'"
+                  [class.tier-tag--accessory]="ex.entry.tier === 'accessory'"
+                >
+                  {{ ex.entry.tier }}
+                </span>
+                @if (ex.allCompleted) {
+                  <span class="done-badge">Completed ✓</span>
+                }
+              </div>
+              <div class="exercise-box__sub">
+                <span>{{ ex.equipment.name }}</span>
+                <span>·</span>
+                @if (ex.stored1Rm !== null) {
+                  <span>1RM: <strong>{{ ex.stored1Rm }} {{ weightUnit() }}</strong></span>
+                } @else {
+                  <span>No 1RM set</span>
+                }
+                @if (ex.entry.tier === 'accessory' && ex.entry.accessoryConfig) {
+                  <span>·</span>
+                  <span>
+                    Double Progression ({{ ex.entry.accessoryConfig.minReps }}–{{
+                      ex.entry.accessoryConfig.maxReps
+                    }}
+                    reps)
+                  </span>
+                }
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn--ghost btn--sm gear-btn"
+              title="Update 1RM for this exercise"
+              [attr.aria-expanded]="openSettingsEntryId() === ex.entry.id"
+              (click)="open1RmSettings(ex)"
+            >
+              ⚙ 1RM
+            </button>
+          </header>
+
+          <!-- Per-Exercise Quick 1RM Settings Drawer -->
+          @if (openSettingsEntryId() === ex.entry.id) {
+            <div class="quick-1rm-bar">
+              <label class="quick-1rm-field">
+                <span>Update {{ ex.entry.exerciseName }} 1RM ({{ weightUnit() }})</span>
+                <input
+                  type="number"
+                  class="input input--sm rm-input"
+                  min="1"
+                  step="2.5"
+                  [ngModel]="editing1RmValue()"
+                  (ngModelChange)="editing1RmValue.set(+$event)"
+                />
+              </label>
+              <button type="button" class="btn btn--primary btn--sm" (click)="saveManual1Rm(ex)">
+                Save 1RM
+              </button>
+              <button
+                type="button"
+                class="btn btn--ghost btn--sm"
+                (click)="openSettingsEntryId.set(null)"
+              >
+                Cancel
+              </button>
+            </div>
+          }
+
+          <!-- Plate-Minimizing Warmup Sequence -->
+          @if (ex.warmups.length > 0) {
+            <div class="warmup-section">
+              <button
+                type="button"
+                class="warmup-toggle"
+                (click)="toggleWarmupSection(ex.entry.id)"
+                [attr.aria-expanded]="isWarmupExpanded(ex.entry.id)"
+              >
+                <span class="chev" [class.chev--open]="isWarmupExpanded(ex.entry.id)">▸</span>
+                <strong>Warmup ({{ ex.warmups.length }} sets)</strong>
+                <span class="warmup-preview">
+                  {{ ex.warmups[0].weight }} → {{ ex.warmups[ex.warmups.length - 1].weight }}
+                  {{ weightUnit() }} ({{ ex.completedWarmups.length }}/{{ ex.warmups.length }} done)
+                </span>
+              </button>
+
+              @if (isWarmupExpanded(ex.entry.id)) {
+                <div class="warmup-list">
+                  @for (wu of ex.warmups; track wu.setNumber) {
+                    @let wuDone = ex.completedWarmups.includes(wu.setNumber);
+                    <div class="warmup-row" [class.warmup-row--done]="wuDone">
+                      <span class="wu-tag">W{{ wu.setNumber }}</span>
+                      <strong class="wu-wt">{{ wu.weight }} {{ weightUnit() }}</strong>
+                      <span class="wu-reps">× {{ wu.reps }}</span>
+                      <span class="wu-load">{{ wu.loading.summary }}</span>
+                      <button
+                        type="button"
+                        class="check-btn check-btn--sm"
+                        [class.check-btn--done]="wuDone"
+                        (click)="toggleWarmupSet(ex, wu.setNumber)"
+                      >
+                        {{ wuDone ? '✓' : 'Done' }}
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Individual Working Set Rows -->
+          <div class="sets-list">
+            @for (vm of ex.sets; track vm.spec.setIndex) {
+              <div
+                class="set-block"
+                [class.set-block--done]="vm.logged.completed"
+                [class.set-block--amrap]="vm.spec.isAmrap"
+              >
+                <div class="set-row">
+                  <div class="set-id">
+                    <strong>Set {{ vm.spec.setIndex + 1 }}</strong>
+                    @if (vm.spec.isAmrap) {
+                      <span class="amrap-badge">AMRAP</span>
+                    } @else if (vm.spec.intensityMode === 'percentage') {
+                      <span class="pct-badge">{{ vm.spec.intensityValue }}%</span>
+                    }
+                  </div>
+
+                  <label class="set-input-group">
+                    <span>Weight ({{ weightUnit() }})</span>
+                    <input
+                      type="number"
+                      class="input input--sm num-in"
+                      min="0"
+                      step="2.5"
+                      [ngModel]="vm.logged.weight"
+                      (ngModelChange)="onSetWeightChange(ex, vm.spec.setIndex, +$event)"
+                    />
+                  </label>
+
+                  <span class="x-sep">×</span>
+
+                  <label class="set-input-group set-input-group--sm">
+                    <span>Reps{{ vm.spec.isAmrap ? '+' : '' }}</span>
+                    <input
+                      type="number"
+                      class="input input--sm num-in"
+                      min="1"
+                      max="50"
+                      [ngModel]="vm.logged.reps"
+                      (ngModelChange)="onSetRepsChange(ex, vm.spec.setIndex, +$event)"
+                    />
+                  </label>
+
+                  <span class="x-sep">&#64;</span>
+
+                  <label class="set-input-group set-input-group--sm">
+                    <span>RPE</span>
+                    <input
+                      type="number"
+                      class="input input--sm num-in"
+                      min="5"
+                      max="10"
+                      step="0.5"
+                      [ngModel]="vm.logged.actualRpe"
+                      (ngModelChange)="onSetRpeChange(ex, vm.spec.setIndex, +$event)"
+                    />
+                  </label>
+
+                  <button
+                    type="button"
+                    class="check-btn"
+                    [class.check-btn--done]="vm.logged.completed"
+                    (click)="toggleSetComplete(ex, vm.spec.setIndex)"
+                  >
+                    {{ vm.logged.completed ? '✓ Done' : 'Complete' }}
+                  </button>
+                </div>
+
+                <!-- Equipment Loading Breakdown Below Each Set -->
+                <div class="loading-strip">
+                  @if (vm.loading.loadType === 'plates' && vm.loading.platesPerSide.length > 0) {
+                    <span class="loading-label">
+                      {{ vm.loading.sides === 2 ? 'Per side:' : 'Plates:' }}
+                    </span>
+                    <div class="plate-chips">
+                      @for (chip of vm.loading.platesPerSide; track chip.weight) {
+                        <span [class]="'plate-chip ' + getPlateColorClass(chip.weight)">
+                          {{ chip.count > 1 ? chip.count + 'x' + chip.weight : chip.weight }}
+                        </span>
+                      }
+                    </div>
+                    <span class="loading-meta">
+                      (bar {{ ex.equipment.baseWeight }} → {{ vm.loading.actualTotalWeight }}
+                      {{ weightUnit() }})
+                    </span>
+                  } @else {
+                    <span class="loading-label">{{ vm.loading.summary }}</span>
+                  }
+
+                  @if (vm.logged.rpeAdjusted && vm.logged.weightDelta) {
+                    <span
+                      class="adj-pill"
+                      [class.adj-pill--up]="vm.logged.weightDelta > 0"
+                      [class.adj-pill--down]="vm.logged.weightDelta < 0"
+                    >
+                      RPE adj {{ vm.logged.weightDelta > 0 ? '+' : '' }}{{ vm.logged.weightDelta }}
+                      {{ weightUnit() }}
+                    </span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- AMRAP New 1RM Apply Footer (Manual — Never Auto-Updated) -->
+          @if (ex.amrapSet && ex.amrapNew1Rm !== null) {
+            <footer class="action-footer action-footer--amrap">
+              <div class="action-footer__info">
+                <span class="action-label">
+                  AMRAP Epley 1RM ({{ ex.amrapSet.logged.weight }} × {{ ex.amrapSet.logged.reps }}
+                  &#64; RPE {{ ex.amrapSet.logged.actualRpe }}@if (ex.amrapRir > 0) {
+                    · +{{ ex.amrapRir }} RIR → {{ ex.amrapEffectiveReps }} reps
+                  })
+                </span>
+                <div class="action-values">
+                  <strong>{{ ex.amrapNew1Rm }} {{ weightUnit() }}</strong>
+                  @if (ex.amrapDelta !== null) {
+                    <span
+                      class="delta-pill"
+                      [class.delta-pill--up]="ex.amrapDelta > 0"
+                      [class.delta-pill--down]="ex.amrapDelta < 0"
+                    >
+                      {{ ex.amrapDelta > 0 ? '+' : '' }}{{ ex.amrapDelta }} {{ weightUnit() }} vs
+                      stored {{ ex.stored1Rm }}
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn--primary btn--sm"
+                [disabled]="ex.amrapApplied"
+                (click)="applyAmrap1Rm(ex)"
+              >
+                {{
+                  ex.amrapApplied
+                    ? '1RM Applied ✓'
+                    : 'Apply New 1RM (' + ex.amrapNew1Rm + ' ' + weightUnit() + ')'
+                }}
+              </button>
+            </footer>
+          }
+
+          <!-- Accessory Double-Progression Footer -->
+          @if (ex.doubleProgression; as dp) {
+            <footer
+              class="action-footer"
+              [class.action-footer--advance]="dp.action !== 'hold'"
+            >
+              <div class="action-footer__info">
+                <span class="action-label">Double Progression</span>
+                <p class="dp-msg">{{ dp.message }}</p>
+              </div>
+
+              @if (dp.action !== 'hold') {
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  [disabled]="ex.progressionSaved"
+                  (click)="saveDoubleProgression(ex)"
+                >
+                  {{ ex.progressionSaved ? 'Saved ✓' : 'Save Next Session' }}
+                </button>
+              }
+            </footer>
+          }
+        </article>
+      }
+    </div>
+  }
+</div>

@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
+import { routes } from './app.routes';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      providers: [provideRouter(routes)],
     }).compileComponents();
   });
 
@@ -14,16 +17,13 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'hybrid-athlete' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('hybrid-athlete');
-  });
-
-  it('should render title', () => {
+  it('should render all six bottom navigation tabs', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, hybrid-athlete');
+    const tabs = Array.from(compiled.querySelectorAll('.nav-tab__label')).map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(tabs).toEqual(['Weekly Plan', 'Tracker', 'Strength', 'ATP', 'Tools', 'Settings']);
   });
 });
