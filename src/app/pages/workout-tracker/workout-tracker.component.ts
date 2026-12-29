@@ -28,7 +28,9 @@ import {
 import {
   LoggedExerciseSession,
   LoggedSetEntry,
+  TrackerCursor,
   WorkoutTrackerService,
+  resolveNextIncompleteCursor,
 } from '../../core/tracker/workout-tracker.service';
 
 const TRACKER_CURSOR_KEY = 'hybrid-athlete.tracker-cursor.v1';
@@ -123,7 +125,7 @@ export class WorkoutTrackerComponent {
   protected readonly atpMesocycleCount = this.strengthState.atpMesocycleCount;
   protected readonly weightUnit = this.trainingSettings.weightUnit;
 
-  private readonly initialCursor = loadTrackerCursor();
+  private readonly initialCursor = this.resolveInitialCursor();
   protected readonly selectedMesocycle = signal<number>(this.initialCursor.meso);
   protected readonly selectedWeek = signal<1 | 2 | 3 | 4>(this.initialCursor.week);
   protected readonly selectedDay = signal<1 | 2 | 3 | 4>(this.initialCursor.day);
@@ -340,16 +342,17 @@ export class WorkoutTrackerComponent {
 
       let doubleProgression: DoubleProgressionOutcome | null = null;
       if (entry.tier === 'accessory' && entry.accessoryConfig && allCompleted) {
-        const currentWeight = sets[0]?.logged.weight ?? accState?.currentWeight ?? 0;
+        const targetWeight = sets[0]?.spec.baseWeight ?? accState?.currentWeight ?? 0;
         const currentTargetReps = accState?.currentTargetReps ?? entry.accessoryConfig.minReps;
         doubleProgression = evaluateDoubleProgression(
           entry.accessoryConfig,
-          currentWeight,
+          targetWeight,
           currentTargetReps,
           sets.map((s) => s.logged.reps),
           equipment,
           weightTypes,
           unit,
+          sets.map((s) => s.logged.weight),
         );
       }
 
@@ -583,6 +586,43 @@ export class WorkoutTrackerComponent {
     if (eq(5) || eq(1)) return 'plate-chip--red';
     if (eq(35)) return 'plate-chip--yellow';
     return '';
+  }
+
+  private resolveInitialCursor(): TrackerCursor {
+    const saved = loadTrackerCursor();
+    const prog = this.program();
+    const sessions = this.trackerService.sessions();
+
+    return resolveNextIncompleteCursor(saved, this.atpMesocycleCount(), (cursor) => {
+      const dayTemplate = prog.days.find((d) => d.dayNumber === cursor.day);
+      if (!dayTemplate) {
+        return { totalSets: 0, isComplete: false };
+      }
+      const key = this.trackerService.makeSessionKey(cursor.meso, cursor.week, cursor.day);
+      const dayLog = sessions[key];
+      let totalSets = 0;
+      let completedSets = 0;
+
+      for (const entry of dayTemplate.exercises) {
+        const rows = resolveExerciseSetRows(
+          entry,
+          prog.primaryProgression,
+          prog.secondaryProgression,
+          cursor.meso,
+          cursor.week,
+        );
+        totalSets += rows.reduce((s, r) => s + r.setCount, 0);
+        const exLog = dayLog?.exercises[entry.id];
+        if (exLog) {
+          completedSets += exLog.sets.filter((s) => s.completed).length;
+        }
+      }
+
+      return {
+        totalSets,
+        isComplete: totalSets > 0 && completedSets >= totalSets,
+      };
+    });
   }
 
   private formatShortDate(iso: string): string {

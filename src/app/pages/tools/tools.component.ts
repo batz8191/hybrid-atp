@@ -74,8 +74,8 @@ export class ToolsComponent {
   protected readonly subTabs: readonly ToolsSubTab[] = [
     { path: 'strength-levels', label: 'Strength Levels' },
     { path: 'strength-converter', label: 'Strength Converter' },
+    { path: 'training-load', label: 'Training Load' },
     { path: 'fit-analyzer', label: 'FIT Analyzer' },
     { path: 'threshold-calculator', label: 'Threshold Calculator' },
-    { path: 'zones', label: 'Zones' },
   ];
 }

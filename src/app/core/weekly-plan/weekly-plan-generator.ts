@@ -12,6 +12,7 @@ import {
   PlannedDay,
   PlannedWorkout,
   QualityFocus,
+  QualityModalityMode,
   WeeklySchedule,
   WorkoutZoneKey,
 } from './weekly-plan.models';
@@ -52,8 +53,12 @@ const DAY_META: readonly { dayName: DayName; shortName: string }[] = [
   { dayName: 'Sunday', shortName: 'Sun' },
 ];
 
-const BIKE_ENDURANCE_POOL_SHARE = 0.60;
-const RUN_ENDURANCE_POOL_SHARE = 0.40;
+/**
+ * Minimum share (25%) a modality must have before receiving main quality workouts
+ * (Threshold / VO2 Max / Tempo). Below this share, all quality workouts move to the
+ * dominant modality while the minor modality receives pure easy endurance work.
+ */
+export const MIN_QUALITY_MODALITY_SHARE = 0.25;
 
 const STRENGTH_SPECS: readonly StrengthSlotSpec[] = [
   { slotId: 'mon-deadlift', dayIndex: 0, title: 'Deadlift', baseMinutes: 50, recoveryMinutes: 35 },
@@ -107,23 +112,99 @@ function computeIntervalCount(targetZoneTss: number, singleIntervalTss: number):
 }
 
 function buildEnduranceSpecs(
-  tuesdayRunFocus: QualityFocus,
-  fridayBikeFocus: QualityFocus,
+  mode: QualityModalityMode,
+  quality1Zone: WorkoutZoneKey,
+  quality2Zone: WorkoutZoneKey,
+  bikeShare: number,
+  runShare: number,
+  minorEnduranceMinutes: number,
 ): readonly EnduranceSlotSpec[] {
-  const tueZone: WorkoutZoneKey = tuesdayRunFocus === 'VO2 Max' ? 'vo2max' : 'threshold';
-  const friZone: WorkoutZoneKey = fridayBikeFocus === 'VO2 Max' ? 'vo2max' : 'threshold';
+  if (mode === 'bike-only') {
+    // 6 bike sessions Mon–Sat (shares sum to 1.00); Tue & Fri carry Threshold/VO2, Sat carries Tempo
+    return [
+      { slotId: 'mon-easy-bike', dayIndex: 0, title: 'Easy Bike', modality: 'bike', zone: 'endurance', modalityShare: 0.12 },
+      { slotId: 'tue-hard-run', dayIndex: 1, title: 'Hard Bike', modality: 'bike', zone: quality1Zone, modalityShare: 0.13 },
+      { slotId: 'wed-long-ride', dayIndex: 2, title: 'Long Ride', modality: 'bike', zone: 'endurance', modalityShare: 0.18 },
+      { slotId: 'thu-medium-run', dayIndex: 3, title: 'Medium Ride', modality: 'bike', zone: 'endurance', modalityShare: 0.15 },
+      { slotId: 'fri-long-bike', dayIndex: 4, title: 'Long Bike', modality: 'bike', zone: quality2Zone, modalityShare: 0.14 },
+      { slotId: 'sat-long-ride', dayIndex: 5, title: 'Long Ride', modality: 'bike', zone: 'tempo', modalityShare: 0.28 },
+    ];
+  }
 
-  // Within Bike (sums to 1.00): Mon 15%, Wed 25%, Fri 20%, Sat 40% (primary long ride)
-  // Within Run  (sums to 1.00): Tue 15%, Wed 15%, Thu 25%, Sat 45% (primary long run)
+  if (mode === 'run-only') {
+    // 6 run sessions Mon–Sat (shares sum to 1.00); Tue & Fri carry Threshold/VO2, Sat carries Tempo
+    return [
+      { slotId: 'mon-easy-bike', dayIndex: 0, title: 'Easy Run', modality: 'run', zone: 'endurance', modalityShare: 0.12 },
+      { slotId: 'tue-hard-run', dayIndex: 1, title: 'Hard Run', modality: 'run', zone: quality1Zone, modalityShare: 0.13 },
+      { slotId: 'wed-short-run', dayIndex: 2, title: 'Short Run', modality: 'run', zone: 'endurance', modalityShare: 0.15 },
+      { slotId: 'thu-medium-run', dayIndex: 3, title: 'Medium Run', modality: 'run', zone: 'endurance', modalityShare: 0.18 },
+      { slotId: 'fri-long-bike', dayIndex: 4, title: 'Hard Run', modality: 'run', zone: quality2Zone, modalityShare: 0.14 },
+      { slotId: 'sat-long-run', dayIndex: 5, title: 'Long Run', modality: 'run', zone: 'tempo', modalityShare: 0.28 },
+    ];
+  }
+
+  if (mode === 'bike-focused') {
+    // All 3 quality workouts on Bike (Wed, Fri, Sat); minor Run volume is pure easy endurance
+    const bikeSpecs: EnduranceSlotSpec[] = [
+      { slotId: 'mon-easy-bike', dayIndex: 0, title: 'Easy Bike', modality: 'bike', zone: 'endurance', modalityShare: 0.15 },
+      { slotId: 'wed-long-ride', dayIndex: 2, title: 'Hard Ride', modality: 'bike', zone: quality1Zone, modalityShare: 0.25 },
+      { slotId: 'fri-long-bike', dayIndex: 4, title: 'Long Bike', modality: 'bike', zone: quality2Zone, modalityShare: 0.20 },
+      { slotId: 'sat-long-ride', dayIndex: 5, title: 'Long Ride', modality: 'bike', zone: 'tempo', modalityShare: 0.40 },
+    ];
+    const runSpecs: EnduranceSlotSpec[] =
+      minorEnduranceMinutes < 40
+        ? [{ slotId: 'sat-long-run', dayIndex: 5, title: 'Easy Run', modality: 'run', zone: 'endurance', modalityShare: 1.0 }]
+        : minorEnduranceMinutes < 75
+          ? [
+              { slotId: 'thu-medium-run', dayIndex: 3, title: 'Easy Run', modality: 'run', zone: 'endurance', modalityShare: 0.40 },
+              { slotId: 'sat-long-run', dayIndex: 5, title: 'Long Run', modality: 'run', zone: 'endurance', modalityShare: 0.60 },
+            ]
+          : [
+              { slotId: 'tue-hard-run', dayIndex: 1, title: 'Easy Run', modality: 'run', zone: 'endurance', modalityShare: 0.25 },
+              { slotId: 'thu-medium-run', dayIndex: 3, title: 'Medium Run', modality: 'run', zone: 'endurance', modalityShare: 0.30 },
+              { slotId: 'sat-long-run', dayIndex: 5, title: 'Long Run', modality: 'run', zone: 'endurance', modalityShare: 0.45 },
+            ];
+    return [...bikeSpecs, ...runSpecs].sort((a, b) => a.dayIndex - b.dayIndex);
+  }
+
+  if (mode === 'run-focused') {
+    // All 3 quality workouts on Run (Tue, Thu, Sat); minor Bike volume is pure easy endurance
+    const runSpecs: EnduranceSlotSpec[] = [
+      { slotId: 'tue-hard-run', dayIndex: 1, title: 'Hard Run', modality: 'run', zone: quality1Zone, modalityShare: 0.15 },
+      { slotId: 'wed-short-run', dayIndex: 2, title: 'Short Run', modality: 'run', zone: 'endurance', modalityShare: 0.15 },
+      { slotId: 'thu-medium-run', dayIndex: 3, title: 'Hard Run', modality: 'run', zone: quality2Zone, modalityShare: 0.25 },
+      { slotId: 'sat-long-run', dayIndex: 5, title: 'Long Run', modality: 'run', zone: 'tempo', modalityShare: 0.45 },
+    ];
+    const bikeSpecs: EnduranceSlotSpec[] =
+      minorEnduranceMinutes < 45
+        ? [{ slotId: 'sat-long-ride', dayIndex: 5, title: 'Easy Ride', modality: 'bike', zone: 'endurance', modalityShare: 1.0 }]
+        : minorEnduranceMinutes < 90
+          ? [
+              { slotId: 'mon-easy-bike', dayIndex: 0, title: 'Easy Bike', modality: 'bike', zone: 'endurance', modalityShare: 0.40 },
+              { slotId: 'sat-long-ride', dayIndex: 5, title: 'Long Ride', modality: 'bike', zone: 'endurance', modalityShare: 0.60 },
+            ]
+          : [
+              { slotId: 'mon-easy-bike', dayIndex: 0, title: 'Easy Bike', modality: 'bike', zone: 'endurance', modalityShare: 0.25 },
+              { slotId: 'fri-long-bike', dayIndex: 4, title: 'Easy Bike', modality: 'bike', zone: 'endurance', modalityShare: 0.30 },
+              { slotId: 'sat-long-ride', dayIndex: 5, title: 'Long Ride', modality: 'bike', zone: 'endurance', modalityShare: 0.45 },
+            ];
+    return [...bikeSpecs, ...runSpecs].sort((a, b) => a.dayIndex - b.dayIndex);
+  }
+
+  // Balanced Hybrid (both bike >= 25% and run >= 25%):
+  // Within Bike (sums to 1.00): Mon 15%, Wed 25%, Fri 20%, Sat 40%
+  // Within Run  (sums to 1.00): Tue 15%, Wed 15%, Thu 25%, Sat 45%
+  // Tempo goes on Saturday Long Ride when bike >= run, or Saturday Long Run when run > bike.
+  const tempoOnBike = bikeShare >= runShare;
   return [
     { slotId: 'mon-easy-bike', dayIndex: 0, title: 'Easy Bike', modality: 'bike', zone: 'endurance', modalityShare: 0.15 },
-    { slotId: 'tue-hard-run', dayIndex: 1, title: 'Hard Run', modality: 'run', zone: tueZone, modalityShare: 0.15 },
+    { slotId: 'tue-hard-run', dayIndex: 1, title: 'Hard Run', modality: 'run', zone: quality1Zone, modalityShare: 0.15 },
     { slotId: 'wed-long-ride', dayIndex: 2, title: 'Long Ride', modality: 'bike', zone: 'endurance', modalityShare: 0.25 },
     { slotId: 'wed-short-run', dayIndex: 2, title: 'Short Run', modality: 'run', zone: 'endurance', modalityShare: 0.15 },
     { slotId: 'thu-medium-run', dayIndex: 3, title: 'Medium Run', modality: 'run', zone: 'endurance', modalityShare: 0.25 },
-    { slotId: 'fri-long-bike', dayIndex: 4, title: 'Long Bike', modality: 'bike', zone: friZone, modalityShare: 0.20 },
-    { slotId: 'sat-long-ride', dayIndex: 5, title: 'Long Ride', modality: 'bike', zone: 'tempo', modalityShare: 0.40 },
-    { slotId: 'sat-long-run', dayIndex: 5, title: 'Long Run', modality: 'run', zone: 'endurance', modalityShare: 0.45 },
+    { slotId: 'fri-long-bike', dayIndex: 4, title: 'Long Bike', modality: 'bike', zone: quality2Zone, modalityShare: 0.20 },
+    { slotId: 'sat-long-ride', dayIndex: 5, title: 'Long Ride', modality: 'bike', zone: tempoOnBike ? 'tempo' : 'endurance', modalityShare: 0.40 },
+    { slotId: 'sat-long-run', dayIndex: 5, title: 'Long Run', modality: 'run', zone: tempoOnBike ? 'endurance' : 'tempo', modalityShare: 0.45 },
   ];
 }
 
@@ -326,55 +407,140 @@ export function generateWeeklyPlan(
   const vo2maxIntervals = computeIntervalCount(vo2maxTargetTss, vo2maxIntervalTss);
   const totalTempoIntervals = computeIntervalCount(tempoTargetTss, tempoIntervalTss);
 
-  const slotIntervals = new Map<WorkoutSlotId, SlotIntervalCfg>();
-  if (isOddWeek) {
-    slotIntervals.set('tue-hard-run', {
-      count: thresholdIntervals,
-      duration: intervalDurations.threshold,
-      recovery: intervalRecovery.threshold,
-      percent: zoneIntensities.threshold,
-      zone: 'threshold',
-    });
-    slotIntervals.set('fri-long-bike', {
-      count: vo2maxIntervals,
-      duration: intervalDurations.vo2max,
-      recovery: intervalRecovery.vo2max,
-      percent: zoneIntensities.vo2max,
-      zone: 'vo2max',
-    });
-  } else {
-    slotIntervals.set('tue-hard-run', {
-      count: vo2maxIntervals,
-      duration: intervalDurations.vo2max,
-      recovery: intervalRecovery.vo2max,
-      percent: zoneIntensities.vo2max,
-      zone: 'vo2max',
-    });
-    slotIntervals.set('fri-long-bike', {
-      count: thresholdIntervals,
-      duration: intervalDurations.threshold,
-      recovery: intervalRecovery.threshold,
-      percent: zoneIntensities.threshold,
-      zone: 'threshold',
-    });
-  }
-  // Saturday Long Ride carries the weekly Tempo work; Saturday Long Run is pure endurance
-  slotIntervals.set('sat-long-ride', {
+  // Normalized Bike / Run modality distribution
+  const rawBike = Math.max(0, Number(settings.modalityDistribution?.bike ?? 60) || 0);
+  const rawRun = Math.max(0, Number(settings.modalityDistribution?.run ?? 40) || 0);
+  const modSum = rawBike + rawRun;
+  const bikeShare = modSum > 0 ? rawBike / modSum : 0.6;
+  const runShare = modSum > 0 ? rawRun / modSum : 0.4;
+  const bikeSharePercent = Math.round(bikeShare * 100);
+  const runSharePercent = 100 - bikeSharePercent;
+
+  const qualityModalityMode: QualityModalityMode =
+    runShare === 0
+      ? 'bike-only'
+      : bikeShare === 0
+        ? 'run-only'
+        : runShare < MIN_QUALITY_MODALITY_SHARE
+          ? 'bike-focused'
+          : bikeShare < MIN_QUALITY_MODALITY_SHARE
+            ? 'run-focused'
+            : 'hybrid';
+
+  const quality1Zone: WorkoutZoneKey = isOddWeek ? 'threshold' : 'vo2max';
+  const quality2Zone: WorkoutZoneKey = isOddWeek ? 'vo2max' : 'threshold';
+  const q1Label = quality1Zone === 'threshold' ? 'Threshold' : 'VO2 Max';
+  const q2Label = quality2Zone === 'threshold' ? 'Threshold' : 'VO2 Max';
+  const parityLabel = isOddWeek ? 'Odd' : 'Even';
+
+  const qualityFocusSummary =
+    qualityModalityMode === 'bike-only'
+      ? `${parityLabel} · All Bike · Tue ${q1Label} · Fri ${q2Label}`
+      : qualityModalityMode === 'run-only'
+        ? `${parityLabel} · All Run · Tue ${q1Label} · Fri ${q2Label}`
+        : qualityModalityMode === 'bike-focused'
+          ? `${parityLabel} · Bike Quality · Wed ${q1Label} · Fri ${q2Label}`
+          : qualityModalityMode === 'run-focused'
+            ? `${parityLabel} · Run Quality · Tue ${q1Label} · Thu ${q2Label}`
+            : `${parityLabel} · Tue ${tuesdayRunFocus} · Fri ${fridayBikeFocus}`;
+
+  const thresholdCfg: SlotIntervalCfg = {
+    count: thresholdIntervals,
+    duration: intervalDurations.threshold,
+    recovery: intervalRecovery.threshold,
+    percent: zoneIntensities.threshold,
+    zone: 'threshold',
+  };
+  const vo2maxCfg: SlotIntervalCfg = {
+    count: vo2maxIntervals,
+    duration: intervalDurations.vo2max,
+    recovery: intervalRecovery.vo2max,
+    percent: zoneIntensities.vo2max,
+    zone: 'vo2max',
+  };
+  const tempoCfg: SlotIntervalCfg = {
     count: totalTempoIntervals,
     duration: intervalDurations.tempo,
     recovery: intervalRecovery.tempo,
     percent: zoneIntensities.tempo,
     zone: 'tempo',
-  });
+  };
+
+  const quality1Cfg = isOddWeek ? thresholdCfg : vo2maxCfg;
+  const quality2Cfg = isOddWeek ? vo2maxCfg : thresholdCfg;
+
+  const slotIntervals = new Map<WorkoutSlotId, SlotIntervalCfg>();
+  if (qualityModalityMode === 'bike-only') {
+    slotIntervals.set('tue-hard-run', quality1Cfg);
+    slotIntervals.set('fri-long-bike', quality2Cfg);
+    slotIntervals.set('sat-long-ride', tempoCfg);
+  } else if (qualityModalityMode === 'run-only') {
+    slotIntervals.set('tue-hard-run', quality1Cfg);
+    slotIntervals.set('fri-long-bike', quality2Cfg);
+    slotIntervals.set('sat-long-run', tempoCfg);
+  } else if (qualityModalityMode === 'bike-focused') {
+    slotIntervals.set('wed-long-ride', quality1Cfg);
+    slotIntervals.set('fri-long-bike', quality2Cfg);
+    slotIntervals.set('sat-long-ride', tempoCfg);
+  } else if (qualityModalityMode === 'run-focused') {
+    slotIntervals.set('tue-hard-run', quality1Cfg);
+    slotIntervals.set('thu-medium-run', quality2Cfg);
+    slotIntervals.set('sat-long-run', tempoCfg);
+  } else {
+    slotIntervals.set('tue-hard-run', quality1Cfg);
+    slotIntervals.set('fri-long-bike', quality2Cfg);
+    slotIntervals.set(bikeShare >= runShare ? 'sat-long-ride' : 'sat-long-run', tempoCfg);
+  }
 
   const actualIntervalTssTotal =
     thresholdIntervals * thresholdIntervalTss +
     vo2maxIntervals * vo2maxIntervalTss +
     totalTempoIntervals * tempoIntervalTss;
 
-  const endurancePoolTss = Math.max(0, trainingTssBudget - actualIntervalTssTotal);
-  const bikeEndurancePoolTss = endurancePoolTss * BIKE_ENDURANCE_POOL_SHARE;
-  const runEndurancePoolTss = endurancePoolTss * RUN_ENDURANCE_POOL_SHARE;
+  // Estimate minor modality endurance minutes so tiny minor shares consolidate into realistic sessions
+  const minorModalityTargetTss =
+    qualityModalityMode === 'bike-focused'
+      ? trainingTssBudget * runShare
+      : qualityModalityMode === 'run-focused'
+        ? trainingTssBudget * bikeShare
+        : 0;
+  const minorEnduranceMinutes = minutesForTssAtPercent(
+    minorModalityTargetTss,
+    zoneIntensities.endurance,
+  );
+
+  const enduranceSpecs = buildEnduranceSpecs(
+    qualityModalityMode,
+    quality1Zone,
+    quality2Zone,
+    bikeShare,
+    runShare,
+    minorEnduranceMinutes,
+  );
+
+  // Split total weekly TSS budget by Bike / Run %, then deduct each modality's scheduled interval TSS
+  let bikeIntervalTss = 0;
+  let runIntervalTss = 0;
+  for (const spec of enduranceSpecs) {
+    const cfg = slotIntervals.get(spec.slotId);
+    if (!cfg || cfg.count <= 0) continue;
+    const tss = tssForDurationAtPercent(cfg.count * cfg.duration, cfg.percent);
+    if (spec.modality === 'bike') {
+      bikeIntervalTss += tss;
+    } else {
+      runIntervalTss += tss;
+    }
+  }
+
+  const totalEndurancePoolTss = Math.max(0, trainingTssBudget - actualIntervalTssTotal);
+  let bikeEndurancePoolTss = Math.max(0, trainingTssBudget * bikeShare - bikeIntervalTss);
+  let runEndurancePoolTss = Math.max(0, trainingTssBudget * runShare - runIntervalTss);
+  const rawPoolSum = bikeEndurancePoolTss + runEndurancePoolTss;
+  if (rawPoolSum > totalEndurancePoolTss && rawPoolSum > 0) {
+    const scale = totalEndurancePoolTss / rawPoolSum;
+    bikeEndurancePoolTss *= scale;
+    runEndurancePoolTss *= scale;
+  }
 
   // Build strength workouts (Mon Deadlift, Tue Bench, Thu Squat, Fri Log Press)
   const strengthByDay = new Map<number, PlannedWorkout>();
@@ -404,7 +570,6 @@ export function generateWeeklyPlan(
     });
   }
 
-  const enduranceSpecs = buildEnduranceSpecs(tuesdayRunFocus, fridayBikeFocus);
   const enduranceByDay = new Map<number, PlannedWorkout[]>();
 
   // Stage 1: Schedule Mon–Fri (dayIndex 0..4); any cap overflow goes to Saturday FIRST
@@ -587,6 +752,10 @@ export function generateWeeklyPlan(
     endDate: sundayEnd,
     tuesdayRunFocus,
     fridayBikeFocus,
+    qualityModalityMode,
+    qualityFocusSummary,
+    bikeSharePercent,
+    runSharePercent,
     atpTargetTss,
     eventTssDeducted,
     trainingTssBudget,

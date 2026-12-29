@@ -62,6 +62,14 @@ export class WeeklyPlanComponent {
   protected readonly garmin = inject(GarminConnectService);
 
   protected readonly workoutCapDefs = WORKOUT_CAP_DEFINITIONS;
+  protected readonly modalityPresets: readonly { label: string; bike: number }[] = [
+    { label: 'Bike Only', bike: 100 },
+    { label: '80/20', bike: 80 },
+    { label: '60/40', bike: 60 },
+    { label: '50/50', bike: 50 },
+    { label: '20/80', bike: 20 },
+    { label: 'Run Only', bike: 0 },
+  ];
   protected readonly settings = this.settingsService.settings;
   protected readonly showConfigPanel = signal(false);
 
@@ -330,6 +338,35 @@ export class WeeklyPlanComponent {
     if (Number.isFinite(value) && value >= 0 && value <= 100) {
       this.settingsService.updateZoneDistribution({ [key]: Math.round(value) });
     }
+  }
+
+  protected setBikeShare(bikePercent: number): void {
+    if (Number.isFinite(bikePercent)) {
+      this.settingsService.setModalityDistribution(bikePercent);
+    }
+  }
+
+  protected setRunShare(runPercent: number): void {
+    if (Number.isFinite(runPercent)) {
+      this.settingsService.setModalityDistribution(100 - runPercent);
+    }
+  }
+
+  protected modalityModeHint(): string {
+    const { bike, run } = this.settings().modalityDistribution;
+    if (run === 0) {
+      return 'Cycling only — no run workouts; all quality workouts move to Bike.';
+    }
+    if (bike === 0) {
+      return 'Running only — no bike workouts; all quality workouts move to Run.';
+    }
+    if (run < 25) {
+      return 'Bike-focused — Run < 25%, so Tempo, Threshold, and VO2 Max all move to Bike.';
+    }
+    if (bike < 25) {
+      return 'Run-focused — Bike < 25%, so Tempo, Threshold, and VO2 Max all move to Run.';
+    }
+    return 'Hybrid — Threshold & VO2 Max alternate between Run and Bike; Tempo goes on the higher modality.';
   }
 
   protected resetDefaults(): void {

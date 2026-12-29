@@ -1,121 +1,4947 @@
-[
+{
+  "_comment": "Largely from yuhonas/free-exercise-db, with some custom exercises",
+  "exercises": [
   {
-    "name": "Deadlift",
-    "equipment": "barbell",
-    "types": ["lower", "pull"],
-    "primaryMuscles": ["Hamstrings", "Glutes", "Lower Back"],
-    "secondaryMuscles": ["Quads", "Lats", "Traps", "Forearms"]
+    "name": "3/4 Sit-Up",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
   },
   {
-    "name": "Romanian Deadlift",
-    "equipment": "barbell",
-    "types": ["lower", "pull"],
-    "primaryMuscles": ["Hamstrings", "Glutes"],
-    "secondaryMuscles": ["Lower Back", "Forearms"]
+    "name": "Ab Crunch Machine",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
   },
   {
-    "name": "Bench Press",
-    "equipment": "barbell",
-    "types": ["upper", "push"],
+    "name": "Ab Roller",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Advanced Kettlebell Windmill",
+    "equipment": "kettlebell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Deltoids"]
+  },
+  {
+    "name": "Air Bike",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Alternate Hammer Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Alternate Heel Touchers",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Alternate Incline Dumbbell Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Alternating Cable Shoulder Press",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Alternating Deltoid Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Alternating Floor Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
     "primaryMuscles": ["Chest"],
-    "secondaryMuscles": ["Triceps", "Anterior Deltoids"]
+    "secondaryMuscles": ["Abs","Deltoids","Triceps"]
   },
   {
-    "name": "Close-Grip Bench Press",
+    "name": "Alternating Hang Clean",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Biceps","Calves","Forearms","Glutes","Lower Back","Traps"]
+  },
+  {
+    "name": "Alternating Hanging Knee Raises",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Alternating Kettlebell Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Alternating Kettlebell Row",
+    "equipment": "kettlebell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Alternating Renegade Row",
+    "equipment": "kettlebell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Abs","Biceps","Chest","Lats","Triceps"]
+  },
+  {
+    "name": "Anti-Gravity Press",
     "equipment": "barbell",
-    "types": ["upper", "push"],
-    "primaryMuscles": ["Triceps", "Chest"],
-    "secondaryMuscles": ["Anterior Deltoids"]
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Upper Back","Traps","Triceps"]
+  },
+  {
+    "name": "Arnold Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Around The Worlds",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Atlas Stone Trainer",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Biceps","Forearms","Glutes","Hamstrings","Quads"]
+  },
+  {
+    "name": "Atlas Stones",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Abs","Adductors","Biceps","Calves","Forearms","Glutes","Hamstrings","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Axle Deadlift",
+    "equipment": "axle",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Back Flyes - With Bands",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Upper Back","Triceps"]
   },
   {
     "name": "Back Squat",
     "equipment": "barbell",
-    "types": ["lower", "push"],
-    "primaryMuscles": ["Quads", "Glutes"],
-    "secondaryMuscles": ["Hamstrings", "Lower Back", "Core"]
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads","Glutes"],
+    "secondaryMuscles": ["Hamstrings","Erector Spinae","Core"]
   },
   {
-    "name": "Front Squat",
-    "equipment": "barbell",
-    "types": ["lower", "push"],
+    "name": "Backward Drag",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
     "primaryMuscles": ["Quads"],
-    "secondaryMuscles": ["Glutes", "Upper Back", "Core"]
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Hamstrings","Lower Back"]
   },
   {
-    "name": "Log Press",
-    "equipment": "log",
-    "types": ["upper", "push"],
-    "primaryMuscles": ["Deltoids", "Triceps"],
-    "secondaryMuscles": ["Upper Chest", "Traps", "Core", "Quads"]
+    "name": "Balance Board",
+    "equipment": "bodyweight",
+    "types": ["lower"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": ["Hamstrings","Quads"]
   },
   {
-    "name": "Overhead Press",
+    "name": "Ball Leg Curl",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes"]
+  },
+  {
+    "name": "Band Assisted Pull-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Abs","Forearms","Upper Back"]
+  },
+  {
+    "name": "Band Good Morning",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back"]
+  },
+  {
+    "name": "Band Good Morning (Pull Through)",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back"]
+  },
+  {
+    "name": "Band Hip Adductions",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Adductors"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Band Pull Apart",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Upper Back","Traps"]
+  },
+  {
+    "name": "Band Skull Crusher",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Barbell Ab Rollout",
     "equipment": "barbell",
-    "types": ["upper", "push"],
-    "primaryMuscles": ["Deltoids", "Triceps"],
-    "secondaryMuscles": ["Upper Chest", "Core"]
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Lower Back","Deltoids"]
+  },
+  {
+    "name": "Barbell Ab Rollout - On Knees",
+    "equipment": "barbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Lower Back","Deltoids"]
+  },
+  {
+    "name": "Barbell Bench Press - Medium Grip",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Barbell Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Barbell Curls Lying Against An Incline",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Barbell Full Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Barbell Glute Bridge",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Calves","Hamstrings"]
+  },
+  {
+    "name": "Barbell Guillotine Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Barbell Hack Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Forearms","Hamstrings"]
+  },
+  {
+    "name": "Barbell Hip Thrust",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Calves","Hamstrings"]
+  },
+  {
+    "name": "Barbell Incline Bench Press - Medium Grip",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Barbell Incline Shoulder Raise",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Chest"]
+  },
+  {
+    "name": "Barbell Lunge",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Barbell Rear Delt Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Biceps","Lats","Upper Back"]
+  },
+  {
+    "name": "Barbell Rollout from Bench",
+    "equipment": "barbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Lats","Deltoids"]
   },
   {
     "name": "Barbell Row",
     "equipment": "barbell",
-    "types": ["upper", "pull"],
-    "primaryMuscles": ["Lats", "Rhomboids", "Mid Traps"],
-    "secondaryMuscles": ["Biceps", "Rear Deltoids", "Lower Back"]
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats","Rhomboids","Mid Traps"],
+    "secondaryMuscles": ["Biceps","Rear Deltoids","Erector Spinae"]
   },
   {
-    "name": "Sandbag Clean & Press",
-    "equipment": "sandbag",
-    "types": ["lower", "upper", "push", "pull"],
-    "primaryMuscles": ["Deltoids", "Upper Back", "Glutes"],
-    "secondaryMuscles": ["Triceps", "Hamstrings", "Core", "Forearms"]
+    "name": "Barbell Seated Calf Raise",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
   },
   {
-    "name": "Sandbag Carry",
-    "equipment": "sandbag",
-    "types": ["core", "lower"],
-    "primaryMuscles": ["Core", "Upper Back", "Glutes"],
-    "secondaryMuscles": ["Biceps", "Hamstrings", "Calves"]
+    "name": "Barbell Shoulder Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Chest","Triceps"]
   },
   {
-    "name": "Sandbag Squat",
-    "equipment": "sandbag",
-    "types": ["lower", "push"],
-    "primaryMuscles": ["Quads", "Glutes"],
-    "secondaryMuscles": ["Upper Back", "Core", "Biceps"]
+    "name": "Barbell Shrug",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": []
   },
   {
-    "name": "Incline Dumbbell Press",
+    "name": "Barbell Shrug Behind The Back",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Forearms","Upper Back"]
+  },
+  {
+    "name": "Barbell Side Bend",
+    "equipment": "barbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Lower Back"]
+  },
+  {
+    "name": "Barbell Side Split Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Barbell Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Barbell Squat To A Bench",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Barbell Step Ups",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Barbell Walking Lunge",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Battling Ropes",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Chest","Forearms"]
+  },
+  {
+    "name": "Bear Crawl Sled Drags",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Bench Dips",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Triceps","Anterior Deltoids"]
+  },
+  {
+    "name": "Bench Press - Powerlifting",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Forearms","Lats","Deltoids"]
+  },
+  {
+    "name": "Bench Press - With Bands",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Bench Press with Chains",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Lats","Deltoids"]
+  },
+  {
+    "name": "Bent Over Barbell Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Deltoids"]
+  },
+  {
+    "name": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
     "equipment": "dumbbell",
-    "types": ["upper", "push"],
-    "primaryMuscles": ["Upper Chest", "Anterior Deltoids"],
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Bent Over Low-Pulley Side Lateral",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Lower Back","Upper Back","Traps"]
+  },
+  {
+    "name": "Bent Over One-Arm Long Bar Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Lower Back","Traps"]
+  },
+  {
+    "name": "Bent Over Two-Arm Long Bar Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Bent Over Two-Dumbbell Row",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Deltoids"]
+  },
+  {
+    "name": "Bent Over Two-Dumbbell Row With Palms In",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Bent Press",
+    "equipment": "kettlebell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Lower Back","Quads","Deltoids","Triceps"]
+  },
+  {
+    "name": "Bent-Arm Barbell Pullover",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Chest","Deltoids","Triceps"]
+  },
+  {
+    "name": "Bent-Arm Dumbbell Pullover",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Lats","Deltoids","Triceps"]
+  },
+  {
+    "name": "Bent-Knee Hip Raise",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Biceps Curl",
+    "equipment": "Single Cable",
+    "types": ["pull","upper"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Board Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Forearms","Lats","Deltoids"]
+  },
+  {
+    "name": "Body Tricep Press",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Body-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Abs","Forearms"]
+  },
+  {
+    "name": "Bodyweight Flyes",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Abs","Deltoids","Triceps"]
+  },
+  {
+    "name": "Bodyweight Mid Row",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Bodyweight Squat",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Bodyweight Walking Lunge",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Bosu Ball Cable Crunch With Side Bends",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Bottoms Up",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Bottoms-Up Clean From The Hang Position",
+    "equipment": "kettlebell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": ["Biceps","Deltoids"]
+  },
+  {
+    "name": "Box Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Adductors","Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Box Squat with Bands",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abductors","Adductors","Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Box Squat with Chains",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abductors","Adductors","Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Bradford/Rocky Presses",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
     "secondaryMuscles": ["Triceps"]
   },
   {
-    "name": "Pull-Up",
+    "name": "Butt Lift (Bridge)",
     "equipment": "bodyweight",
-    "types": ["upper", "pull"],
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings"]
+  },
+  {
+    "name": "Butt-Ups",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Butterfly",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Chest Press",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Cable Crossover",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Cable Crunch",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Deadlifts",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Cable Hammer Curls - Rope Attachment",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Hip Adduction",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Adductors"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Incline Pushdown",
+    "equipment": "cable",
+    "types": ["upper","pull"],
     "primaryMuscles": ["Lats"],
-    "secondaryMuscles": ["Biceps", "Rhomboids", "Forearms"]
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Incline Triceps Extension",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Internal Rotation",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Iron Cross",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Judo Flip",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Lying Triceps Extension",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable One Arm Tricep Extension",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Preacher Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Cable Rear Delt Fly",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Reverse Crunch",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Rope Overhead Triceps Extension",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Rope Rear-Delt Rows",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "Cable Russian Twists",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Seated Crunch",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Seated Lateral Raise",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Upper Back","Traps"]
+  },
+  {
+    "name": "Cable Shoulder Press",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Cable Shrugs",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cable Wrist Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Calf Press",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Calf Press On The Leg Press Machine",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Calf Raise",
+    "equipment": "Safety Squat Bar",
+    "types": ["lower"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Calf Raise On A Dumbbell",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Calf Raises - With Bands",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Calf-Machine Shoulder Shrug",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Car Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Lower Back","Traps"]
+  },
+  {
+    "name": "Car Drivers",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Chain Handle Extension",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Chain Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Chair Squat",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Chin-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Forearms","Upper Back"]
+  },
+  {
+    "name": "Circus Bell",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Lower Back","Traps","Triceps"]
+  },
+  {
+    "name": "Clean",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Lower Back","Quads","Deltoids","Traps"]
+  },
+  {
+    "name": "Clean and Jerk",
+    "equipment": "barbell",
+    "types": ["lower","upper","push","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Abs","Glutes","Hamstrings","Lower Back","Quads","Traps","Triceps"]
+  },
+  {
+    "name": "Clean and Press",
+    "equipment": "barbell",
+    "types": ["lower","upper","push","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Abs","Calves","Glutes","Hamstrings","Lower Back","Upper Back","Quads","Traps","Triceps"]
+  },
+  {
+    "name": "Clean Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Forearms","Glutes","Lower Back","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Clean from Blocks",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Deltoids","Traps"]
+  },
+  {
+    "name": "Clean Pull",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Lower Back","Traps"]
+  },
+  {
+    "name": "Clean Shrug",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Forearms","Deltoids"]
+  },
+  {
+    "name": "Clock Push-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Close-Grip Barbell Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Close-Grip Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps","Chest"],
+    "secondaryMuscles": ["Anterior Deltoids"]
+  },
+  {
+    "name": "Close-Grip Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Close-Grip EZ Bar Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Close-Grip EZ-Bar Curl with Band",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Close-Grip EZ-Bar Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Close-Grip Front Lat Pulldown",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Close-Grip Push-Up off of a Dumbbell",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Abs","Chest","Deltoids"]
+  },
+  {
+    "name": "Close-Grip Standing Barbell Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Cocoons",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Conan's Wheel",
+    "equipment": "bodyweight",
+    "types": ["lower","core"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Biceps","Calves","Forearms","Lower Back","Deltoids","Traps"]
+  },
+  {
+    "name": "Concentration Curls",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Cross Body Hammer Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Cross Over - With Bands",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Biceps","Deltoids"]
+  },
+  {
+    "name": "Cross-Body Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Crucifix",
+    "equipment": "bodyweight",
+    "types": ["upper"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Crunch",
+    "equipment": "Single Cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Obliques"]
+  },
+  {
+    "name": "Crunch - Hands Overhead",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Crunch - Legs On Exercise Ball",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Crunches",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Cuban Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Traps"]
+  },
+  {
+    "name": "Dead Bug",
+    "equipment": "Band",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Hip Flexors","Obliques"]
+  },
+  {
+    "name": "Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings","Glutes","Erector Spinae"],
+    "secondaryMuscles": ["Quads","Lats","Traps","Forearms"]
+  },
+  {
+    "name": "Deadlift with Bands",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Deadlift with Chains",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Decline Barbell Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Decline Close-Grip Bench To Skull Crusher",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Decline Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Decline Dumbbell Bench Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Decline Dumbbell Flyes",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Decline Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Decline EZ Bar Triceps Extension",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Decline Oblique Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Decline Push-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Decline Reverse Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Decline Smith Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Deficit Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Dip Machine",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Dips - Chest Version",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Dips - Triceps Version",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Donkey Calf Raises",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Double Kettlebell Alternating Hang Clean",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Biceps","Calves","Forearms","Glutes","Lower Back","Quads","Traps"]
+  },
+  {
+    "name": "Double Kettlebell Jerk",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Quads","Triceps"]
+  },
+  {
+    "name": "Double Kettlebell Push Press",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Quads","Triceps"]
+  },
+  {
+    "name": "Double Kettlebell Snatch",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Quads"]
+  },
+  {
+    "name": "Double Kettlebell Windmill",
+    "equipment": "kettlebell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Deltoids","Triceps"]
+  },
+  {
+    "name": "Downward Facing Balance",
+    "equipment": "bodyweight",
+    "types": ["lower"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Abs","Hamstrings"]
+  },
+  {
+    "name": "Drag Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Dumbbell Alternate Bicep Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Dumbbell Bench Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Dumbbell Bench Press with Neutral Grip",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Dumbbell Bicep Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Dumbbell Clean",
+    "equipment": "dumbbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Lower Back","Quads","Deltoids","Traps"]
+  },
+  {
+    "name": "Dumbbell Floor Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Dumbbell Flyes",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell Incline Row",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Forearms","Lats","Deltoids"]
+  },
+  {
+    "name": "Dumbbell Incline Shoulder Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Dumbbell Lunges",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Dumbbell Lying One-Arm Rear Lateral Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Upper Back"]
+  },
+  {
+    "name": "Dumbbell Lying Pronation",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell Lying Rear Lateral Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell Lying Supination",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell One-Arm Shoulder Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Dumbbell One-Arm Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell One-Arm Upright Row",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Biceps","Traps"]
+  },
+  {
+    "name": "Dumbbell Prone Incline Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Biceps"]
+  },
+  {
+    "name": "Dumbbell Rear Lunge",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Dumbbell Row",
+    "equipment": "dumbbell",
+    "types": ["pull","upper"],
+    "primaryMuscles": ["Lats","Upper Back"],
+    "secondaryMuscles": ["Biceps","Deltoids","Chest"]
+  },
+  {
+    "name": "Dumbbell Scaption",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Traps"]
+  },
+  {
+    "name": "Dumbbell Seated One-Leg Calf Raise",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell Shoulder Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Dumbbell Shrug",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell Side Bend",
+    "equipment": "dumbbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Dumbbell Squat",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Dumbbell Squat To A Bench",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Dumbbell Step Ups",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Dumbbell Tricep Extension -Pronated Grip",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Elbow to Knee",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Elevated Back Lunge",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Elevated Cable Rows",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Upper Back","Traps"]
+  },
+  {
+    "name": "Exercise Ball Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Exercise Ball Pull-In",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Extended Range One-Arm Kettlebell Floor Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "External Rotation",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "External Rotation with Band",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "External Rotation with Cable",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "EZ-Bar Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "EZ-Bar Skullcrusher",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Face Pull",
+    "equipment": "Single Cable",
+    "types": ["pull","upper"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
   },
   {
     "name": "Farmer's Carry",
     "equipment": "handles",
-    "types": ["core", "lower", "pull"],
-    "primaryMuscles": ["Forearms", "Traps", "Core"],
-    "secondaryMuscles": ["Glutes", "Quads", "Calves"]
+    "types": ["core","lower","pull"],
+    "primaryMuscles": ["Forearms","Traps","Core"],
+    "secondaryMuscles": ["Glutes","Quads","Calves"]
+  },
+  {
+    "name": "Farmer's Walk",
+    "equipment": "handles",
+    "types": ["lower","core","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": ["Abs","Glutes","Hamstrings","Lower Back","Quads","Traps"]
+  },
+  {
+    "name": "Finger Curls",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Flat Bench Cable Flyes",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Flat Bench Leg Pull-In",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Flat Bench Lying Leg Raise",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Flexor Incline Dumbbell Curls",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Floor Glute-Ham Raise",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes"]
+  },
+  {
+    "name": "Floor Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Floor Press with Chains",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Flutter Kicks",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings"]
+  },
+  {
+    "name": "Forward Drag with Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Quads","Deltoids","Triceps"]
+  },
+  {
+    "name": "Frankenstein Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Freehand Jump Squat",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Frog Sit-Ups",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Front Barbell Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Front Barbell Squat To A Bench",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Front Cable Raise",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Front Dumbbell Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Front Incline Dumbbell Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Front Plate Raise",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Front Raise And Pullover",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Lats","Deltoids","Triceps"]
+  },
+  {
+    "name": "Front Squat",
+    "equipment": "Safety Squat Bar",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes","Upper Back","Core"]
+  },
+  {
+    "name": "Front Squat (Clean Grip)",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Front Squats With Two Kettlebells",
+    "equipment": "kettlebell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes"]
+  },
+  {
+    "name": "Front Two-Dumbbell Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Full Range-Of-Motion Lat Pulldown",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Gironda Sternum Chins",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "Glute Ham Raise",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes"]
+  },
+  {
+    "name": "Glute Kickback",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings"]
+  },
+  {
+    "name": "Goblet Squat",
+    "equipment": "kettlebell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Deltoids"]
+  },
+  {
+    "name": "Good Morning",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Abs","Glutes","Lower Back"]
+  },
+  {
+    "name": "Good Morning off Pins",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Abs","Glutes","Lower Back"]
+  },
+  {
+    "name": "Gorilla Chin/Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Hack Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Hammer Curl",
+    "equipment": "dumbbell",
+    "types": ["pull","upper"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Hammer Curls",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Hammer Grip Incline DB Bench Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Handstand Push-Ups",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Hang Clean",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Hamstrings","Lower Back","Deltoids","Traps"]
+  },
+  {
+    "name": "Hang Clean - Below the Knees",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Hamstrings","Lower Back","Deltoids","Traps"]
+  },
+  {
+    "name": "Hang Snatch",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Abs","Calves","Forearms","Glutes","Lower Back","Quads","Deltoids","Traps"]
+  },
+  {
+    "name": "Hang Snatch - Below Knees",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Abs","Calves","Forearms","Glutes","Lower Back","Quads","Deltoids","Traps"]
+  },
+  {
+    "name": "Hanging Bar Good Morning",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Abs","Glutes","Lower Back"]
+  },
+  {
+    "name": "Hanging Leg Raise",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs","Hip Flexors"],
+    "secondaryMuscles": ["Obliques","Forearms"]
+  },
+  {
+    "name": "Hanging Pike",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Heaving Snatch Balance",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Forearms","Glutes","Hamstrings","Deltoids","Triceps"]
+  },
+  {
+    "name": "High Cable Curls",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Hip Extension with Bands",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings"]
+  },
+  {
+    "name": "Hip Flexion with Band",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Hip Lift with Band",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Calves","Hamstrings"]
+  },
+  {
+    "name": "Hyperextensions (Back Extensions)",
+    "equipment": "bodyweight",
+    "types": ["lower","core","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Hyperextensions With No Hyperextension Bench",
+    "equipment": "bodyweight",
+    "types": ["lower","core","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Incline Barbell Triceps Extension",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Incline Bench Pull",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Lats","Deltoids"]
+  },
+  {
+    "name": "Incline Cable Chest Press",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Incline Cable Flye",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Incline Dumbbell Bench With Palms Facing In",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Incline Dumbbell Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Incline Dumbbell Flyes",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Incline Dumbbell Flyes - With A Twist",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Incline Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Upper Chest","Anterior Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Incline Hammer Curls",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Incline Inner Biceps Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Incline Push-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Incline Push-Up Close-Grip",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Incline Push-Up Medium",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Abs","Deltoids","Triceps"]
+  },
+  {
+    "name": "Incline Push-Up Reverse Grip",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Abs","Deltoids","Triceps"]
+  },
+  {
+    "name": "Incline Push-Up Wide",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Abs","Deltoids","Triceps"]
+  },
+  {
+    "name": "Internal Rotation with Band",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Inverted Row",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Lats"]
+  },
+  {
+    "name": "Inverted Row with Straps",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Iron Cross",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Chest","Glutes","Hamstrings","Lower Back","Quads","Traps"]
+  },
+  {
+    "name": "Isometric Neck Exercise - Front And Back",
+    "equipment": "bodyweight",
+    "types": ["upper"],
+    "primaryMuscles": ["Neck"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Isometric Neck Exercise - Sides",
+    "equipment": "bodyweight",
+    "types": ["upper"],
+    "primaryMuscles": ["Neck"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Isometric Wipers",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Abs","Deltoids","Triceps"]
+  },
+  {
+    "name": "Jackknife Sit-Up",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Janda Sit-Up",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Jefferson Squats",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back","Traps"]
+  },
+  {
+    "name": "Jerk Balance",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Quads","Triceps"]
+  },
+  {
+    "name": "Jerk Dip Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Calves"]
+  },
+  {
+    "name": "JM Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Keg Load",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Abs","Biceps","Calves","Forearms","Glutes","Hamstrings","Upper Back","Quads","Deltoids","Traps"]
+  },
+  {
+    "name": "Kettlebell Arnold Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Kettlebell Dead Clean",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes","Lower Back","Quads","Traps"]
+  },
+  {
+    "name": "Kettlebell Figure 8",
+    "equipment": "kettlebell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Hamstrings","Deltoids"]
+  },
+  {
+    "name": "Kettlebell Halo",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Traps","Upper Back","Abs","Triceps"]
+  },
+  {
+    "name": "Kettlebell Halo with Overhead Extension",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids","Triceps"],
+    "secondaryMuscles": ["Traps","Upper Back","Abs"]
+  },
+  {
+    "name": "Kettlebell Hang Clean",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes","Lower Back","Deltoids","Traps"]
+  },
+  {
+    "name": "Kettlebell One-Legged Deadlift",
+    "equipment": "kettlebell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back"]
+  },
+  {
+    "name": "Kettlebell Overhead Triceps Extension",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Deltoids","Abs"]
+  },
+  {
+    "name": "Kettlebell Pass Between The Legs",
+    "equipment": "kettlebell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Deltoids"]
+  },
+  {
+    "name": "Kettlebell Pirate Ships",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Abs"]
+  },
+  {
+    "name": "Kettlebell Pistol Squat",
+    "equipment": "kettlebell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Deltoids"]
+  },
+  {
+    "name": "Kettlebell Seated Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Kettlebell Seesaw Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Kettlebell Sumo High Pull",
+    "equipment": "kettlebell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Adductors","Glutes","Hamstrings","Quads","Deltoids"]
   },
   {
     "name": "Kettlebell Swing",
     "equipment": "kettlebell",
-    "types": ["lower", "pull"],
-    "primaryMuscles": ["Glutes", "Hamstrings"],
-    "secondaryMuscles": ["Lower Back", "Core", "Forearms"]
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Glutes","Hamstrings"],
+    "secondaryMuscles": ["Erector Spinae","Core","Forearms"]
   },
   {
-    "name": "Hanging Leg Raise",
+    "name": "Kettlebell Thruster",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Quads","Triceps"]
+  },
+  {
+    "name": "Kettlebell Turkish Get-Up (Lunge style)",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Abs","Hamstrings","Quads","Triceps"]
+  },
+  {
+    "name": "Kettlebell Turkish Get-Up (Squat style)",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Abs","Calves","Hamstrings","Quads","Triceps"]
+  },
+  {
+    "name": "Kettlebell Windmill",
+    "equipment": "kettlebell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Deltoids","Triceps"]
+  },
+  {
+    "name": "Kipping Muscle Up",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Abs","Biceps","Forearms","Upper Back","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Knee/Hip Raise On Parallel Bars",
     "equipment": "bodyweight",
     "types": ["core"],
-    "primaryMuscles": ["Abs", "Hip Flexors"],
-    "secondaryMuscles": ["Obliques", "Forearms"]
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Kneeling Cable Crunch With Alternating Oblique Twists",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Kneeling Cable Triceps Extension",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Kneeling High Pulley Row",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "Kneeling Jump Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Calves","Hamstrings","Quads"]
+  },
+  {
+    "name": "Kneeling Single-Arm High Pulley Row",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "Kneeling Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Abs","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Landmine 180's",
+    "equipment": "barbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Glutes","Lower Back","Deltoids"]
+  },
+  {
+    "name": "Landmine Linear Jammer",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Abs","Calves","Chest","Hamstrings","Quads","Triceps"]
+  },
+  {
+    "name": "Lat Pulldown",
+    "equipment": "cable",
+    "types": ["pull","upper"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Deltoids","Traps","Upper Back"]
+  },
+  {
+    "name": "Lateral Raise",
+    "equipment": "dumbbell",
+    "types": ["push","upper"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Upper Back"]
+  },
+  {
+    "name": "Lateral Raise - With Bands",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lateral Raise Cable",
+    "equipment": "Single Cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Upper Back"]
+  },
+  {
+    "name": "Leg Curl",
+    "equipment": "Single Cable",
+    "types": ["lower"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Hip Flexors"]
+  },
+  {
+    "name": "Leg Extension",
+    "equipment": "Single Cable",
+    "types": ["lower"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Leg Extensions",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Leg Lift",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings"]
+  },
+  {
+    "name": "Leg Press",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Leg Pull-In",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Leg-Over Floor Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Leverage Chest Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Leverage Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Leverage Decline Chest Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Leverage High Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Lats"]
+  },
+  {
+    "name": "Leverage Incline Chest Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Leverage Iso Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "Leverage Shoulder Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Leverage Shrug",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Log Clean And Press",
+    "equipment": "log",
+    "types": ["lower","pull","push","upper"],
+    "primaryMuscles": ["Anterior Deltoids","Deltoids","Glutes","Hamstrings","Quads","Upper Back","Traps","Triceps"],
+    "secondaryMuscles": ["Biceps","Calves","Lats","Obliques","Chest","Abs","Forearms"]
+  },
+  {
+    "name": "Log Lift",
+    "equipment": "log",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Abs","Chest","Glutes","Hamstrings","Lower Back","Upper Back","Quads","Traps","Triceps"]
+  },
+  {
+    "name": "Log Press",
+    "equipment": "log",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids","Triceps"],
+    "secondaryMuscles": ["Upper Chest","Traps","Core","Quads"]
+  },
+  {
+    "name": "London Bridges",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Forearms","Upper Back"]
+  },
+  {
+    "name": "Low Cable Crossover",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Low Cable Triceps Extension",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Low Pulley Row To Neck",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Biceps","Upper Back","Traps"]
+  },
+  {
+    "name": "Lunge Pass Through",
+    "equipment": "kettlebell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes","Quads"]
+  },
+  {
+    "name": "Lunge Sprint",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Lying Cable Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Cambered Barbell Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Traps"]
+  },
+  {
+    "name": "Lying Close-Grip Bar Curl On High Pulley",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Close-Grip Barbell Triceps Extension Behind The Head",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Close-Grip Barbell Triceps Press To Chin",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Dumbbell Tricep Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Lying Face Down Plate Neck Resistance",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Neck"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Face Up Plate Neck Resistance",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Neck"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying High Bench Barbell Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Leg Curls",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Machine Squat",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Lying One-Arm Lateral Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Rear Delt Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying Supine Dumbbell Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Lying T-Bar Row",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Lying Triceps Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Machine Bench Press",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Machine Bicep Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Machine Preacher Curls",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Machine Shoulder (Military) Press",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Machine Triceps Extension",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Middle Back Shrug",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Mixed Grip Chin",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Monster Walk",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Abductors"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Muscle Snatch",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back","Quads","Deltoids","Triceps"]
+  },
+  {
+    "name": "Muscle Up",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Abs","Biceps","Forearms","Upper Back","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Narrow Stance Hack Squats",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Narrow Stance Leg Press",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Narrow Stance Squats",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Natural Glute Ham Raise",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes","Lower Back"]
+  },
+  {
+    "name": "Neck Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Oblique Crunches",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Oblique Crunches - On The Floor",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Olympic Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "One Arm Chin-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Forearms","Lats"]
+  },
+  {
+    "name": "One Arm Dumbbell Bench Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "One Arm Dumbbell Preacher Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "One Arm Floor Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "One Arm Lat Pulldown",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "One Arm Pronated Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "One Arm Supinated Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "One Leg Barbell Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "One-Arm Dumbbell Row",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Deltoids"]
+  },
+  {
+    "name": "One-Arm Flat Bench Dumbbell Flye",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "One-Arm High-Pulley Cable Side Bends",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "One-Arm Incline Lateral Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "One-Arm Kettlebell Clean",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back","Deltoids","Traps"]
+  },
+  {
+    "name": "One-Arm Kettlebell Clean and Jerk",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "One-Arm Kettlebell Floor Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "One-Arm Kettlebell Jerk",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Quads","Triceps"]
+  },
+  {
+    "name": "One-Arm Kettlebell Military Press To The Side",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "One-Arm Kettlebell Para Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "One-Arm Kettlebell Push Press",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Quads","Triceps"]
+  },
+  {
+    "name": "One-Arm Kettlebell Row",
+    "equipment": "kettlebell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "One-Arm Kettlebell Snatch",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back","Traps","Triceps"]
+  },
+  {
+    "name": "One-Arm Kettlebell Split Jerk",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Quads","Triceps"]
+  },
+  {
+    "name": "One-Arm Kettlebell Split Snatch",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Hamstrings","Quads"]
+  },
+  {
+    "name": "One-Arm Kettlebell Swings",
+    "equipment": "kettlebell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes","Lower Back","Deltoids"]
+  },
+  {
+    "name": "One-Arm Long Bar Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "One-Arm Medicine Ball Slam",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Lats","Deltoids"]
+  },
+  {
+    "name": "One-Arm Open Palm Kettlebell Clean",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Forearms","Glutes","Lower Back","Quads","Deltoids"]
+  },
+  {
+    "name": "One-Arm Overhead Kettlebell Squats",
+    "equipment": "kettlebell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Deltoids"]
+  },
+  {
+    "name": "One-Arm Side Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Calves","Glutes","Hamstrings","Lower Back","Traps"]
+  },
+  {
+    "name": "One-Arm Side Laterals",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "One-Legged Cable Kickback",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings"]
+  },
+  {
+    "name": "Open Palm Kettlebell Clean",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back","Quads","Deltoids"]
+  },
+  {
+    "name": "Otis-Up",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Chest","Deltoids","Triceps"]
+  },
+  {
+    "name": "Overhead Cable Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Overhead Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids","Triceps"],
+    "secondaryMuscles": ["Upper Chest","Core"]
+  },
+  {
+    "name": "Overhead Squat",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Calves","Glutes","Hamstrings","Lower Back","Deltoids","Triceps"]
+  },
+  {
+    "name": "Pallof Press",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Chest","Deltoids","Triceps"]
+  },
+  {
+    "name": "Pallof Press With Rotation",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Chest","Deltoids","Triceps"]
+  },
+  {
+    "name": "Palms-Down Dumbbell Wrist Curl Over A Bench",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Palms-Down Wrist Curl Over A Bench",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Palms-Up Barbell Wrist Curl Over A Bench",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Palms-Up Dumbbell Wrist Curl Over A Bench",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Parallel Bar Dip",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Physioball Hip Bridge",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings"]
+  },
+  {
+    "name": "Pin Presses",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Forearms","Lats","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Plank",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Plate Pinch",
+    "equipment": "bodyweight",
+    "types": ["upper"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Plate Twist",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Platform Hamstring Slides",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes"]
+  },
+  {
+    "name": "Plie Dumbbell Squat",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Plyo Kettlebell Pushups",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Power Clean",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Lower Back","Upper Back","Quads","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Power Clean from Blocks",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Quads"]
+  },
+  {
+    "name": "Power Jerk",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Calves","Glutes","Hamstrings","Deltoids","Triceps"]
+  },
+  {
+    "name": "Power Partials",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Power Snatch",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes","Lower Back","Quads","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Power Snatch from Blocks",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Hamstrings","Lower Back","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Power Stairs",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Adductors","Calves","Glutes","Lower Back","Quads","Deltoids","Traps"]
+  },
+  {
+    "name": "Preacher Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Preacher Hammer Dumbbell Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Press Sit-Up",
+    "equipment": "barbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Chest","Deltoids","Triceps"]
+  },
+  {
+    "name": "Prone Manual Hamstring",
+    "equipment": "bodyweight",
+    "types": ["lower"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Pull Through",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Pull-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Rhomboids","Forearms"]
+  },
+  {
+    "name": "Pullups",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "Push Press",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Quads","Triceps"]
+  },
+  {
+    "name": "Push Press - Behind the Neck",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Quads","Triceps"]
+  },
+  {
+    "name": "Push Up to Side Plank",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Abs","Deltoids","Triceps"]
+  },
+  {
+    "name": "Push-Up Wide",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Abs","Deltoids","Triceps"]
+  },
+  {
+    "name": "Push-Ups - Close Triceps Position",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Push-Ups With Feet Elevated",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Push-Ups With Feet On An Exercise Ball",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Pushups",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Pushups (Close and Wide Hand Positions)",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Rack Delivery",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Forearms","Traps"]
+  },
+  {
+    "name": "Rack Pull with Bands",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Quads","Traps"]
+  },
+  {
+    "name": "Rack Pulls",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Traps"]
+  },
+  {
+    "name": "Reverse Band Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Forearms","Lats","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Reverse Band Box Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abductors","Adductors","Calves","Forearms","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Reverse Band Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Abductors","Adductors","Calves","Glutes","Hamstrings","Quads"]
+  },
+  {
+    "name": "Reverse Band Power Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Adductors","Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Reverse Band Sumo Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Abductors","Adductors","Calves","Forearms","Glutes","Lower Back","Quads","Traps"]
+  },
+  {
+    "name": "Reverse Barbell Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Reverse Barbell Preacher Curls",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Reverse Cable Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Reverse Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Reverse Fly",
+    "equipment": "cable",
+    "types": ["pull","upper"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Upper Back"]
+  },
+  {
+    "name": "Reverse Flyes",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Reverse Flyes With External Rotation",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Reverse Grip Bent-Over Rows",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Deltoids"]
+  },
+  {
+    "name": "Reverse Grip Triceps Pushdown",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Reverse Hyperextension",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes"]
+  },
+  {
+    "name": "Reverse Machine Flyes",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Reverse Plate Curls",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Reverse Triceps Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Rickshaw Carry",
+    "equipment": "handles",
+    "types": ["lower","core","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": ["Abs","Calves","Glutes","Hamstrings","Lower Back","Quads","Traps"]
+  },
+  {
+    "name": "Rickshaw Deadlift",
+    "equipment": "handles",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Forearms","Glutes","Hamstrings","Lower Back","Traps"]
+  },
+  {
+    "name": "Ring Dips",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Rocking Standing Calf Raise",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Rocky Pull-Ups/Pulldowns",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Romanian Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings","Glutes"],
+    "secondaryMuscles": ["Erector Spinae","Forearms"]
+  },
+  {
+    "name": "Romanian Deadlift from Deficit",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Forearms","Glutes","Lower Back","Traps"]
+  },
+  {
+    "name": "Rope Climb",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Forearms","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Rope Crunch",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Rope Straight-Arm Pulldown",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Russian Twist",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Lower Back"]
+  },
+  {
+    "name": "Sandbag Carry",
+    "equipment": "sandbag",
+    "types": ["core","lower"],
+    "primaryMuscles": ["Core","Upper Back","Glutes"],
+    "secondaryMuscles": ["Biceps","Hamstrings","Calves"]
+  },
+  {
+    "name": "Sandbag Clean & Press",
+    "equipment": "sandbag",
+    "types": ["lower","upper","push","pull"],
+    "primaryMuscles": ["Deltoids","Upper Back","Glutes"],
+    "secondaryMuscles": ["Triceps","Hamstrings","Core","Forearms"]
+  },
+  {
+    "name": "Sandbag Load",
+    "equipment": "sandbag",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abs","Biceps","Calves","Forearms","Glutes","Hamstrings","Lower Back","Upper Back","Deltoids","Traps"]
+  },
+  {
+    "name": "Sandbag Squat",
+    "equipment": "sandbag",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads","Glutes"],
+    "secondaryMuscles": ["Upper Back","Core","Biceps"]
+  },
+  {
+    "name": "Scapular Pull-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Lats","Upper Back"]
+  },
+  {
+    "name": "Seated Band Hamstring Curl",
+    "equipment": "bodyweight",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Barbell Military Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Seated Barbell Twist",
+    "equipment": "barbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Bent-Over One-Arm Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Bent-Over Rear Delt Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Bent-Over Two-Arm Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Cable Rows",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Deltoids"]
+  },
+  {
+    "name": "Seated Cable Shoulder Press",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Seated Calf Raise",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Close-Grip Concentration Barbell Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Dumbbell Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Dumbbell Inner Biceps Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Dumbbell Palms-Down Wrist Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Dumbbell Palms-Up Wrist Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Seated Flat Bench Leg Pull-In",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Good Mornings",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Glutes"]
+  },
+  {
+    "name": "Seated Head Harness Neck Resistance",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Neck"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Leg Curl",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Leg Tucks",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated One-arm Cable Pulley Rows",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Traps"]
+  },
+  {
+    "name": "Seated One-Arm Dumbbell Palms-Down Wrist Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated One-Arm Dumbbell Palms-Up Wrist Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Palm-Up Barbell Wrist Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Palms-Down Barbell Wrist Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Row",
+    "equipment": "cable",
+    "types": ["pull","upper"],
+    "primaryMuscles": ["Lats","Upper Back"],
+    "secondaryMuscles": ["Biceps","Deltoids","Lower Back","Chest"]
+  },
+  {
+    "name": "Seated Side Lateral Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Triceps Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Seated Two-Arm Palms-Up Low-Pulley Wrist Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "See-Saw Press (Alternating Side Press)",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Abs","Triceps"]
+  },
+  {
+    "name": "Shotgun Row",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "Shoulder Press - With Bands",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Side Bridge",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Side Jackknife",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Side Lateral Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Side Laterals to Front Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Traps"]
+  },
+  {
+    "name": "Side To Side Chins",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Forearms","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Single Dumbbell Raise",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Forearms","Traps"]
+  },
+  {
+    "name": "Single Leg Glute Bridge",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings"]
+  },
+  {
+    "name": "Single-Arm Cable Crossover",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Single-Arm Linear Jammer",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Chest","Triceps"]
+  },
+  {
+    "name": "Single-Arm Push-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Single-Leg High Box Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Single-Leg Leg Extension",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Sit-Up",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Sled Drag - Harness",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Sled Overhead Backward Walk",
+    "equipment": "bodyweight",
+    "types": ["lower","upper","core","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Upper Back","Quads"]
+  },
+  {
+    "name": "Sled Overhead Triceps Extension",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Sled Push",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Chest","Glutes","Hamstrings","Triceps"]
+  },
+  {
+    "name": "Sled Reverse Flye",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Sled Row",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Smith Incline Shoulder Raise",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Chest"]
+  },
+  {
+    "name": "Smith Machine Behind the Back Shrug",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Smith Machine Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Smith Machine Bent Over Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats","Deltoids"]
+  },
+  {
+    "name": "Smith Machine Calf Raise",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Smith Machine Close-Grip Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Smith Machine Decline Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Smith Machine Hang Power Clean",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back","Quads","Deltoids","Traps"]
+  },
+  {
+    "name": "Smith Machine Hip Raise",
+    "equipment": "barbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Smith Machine Incline Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Smith Machine Leg Press",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Smith Machine One-Arm Upright Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Biceps","Traps"]
+  },
+  {
+    "name": "Smith Machine Overhead Shoulder Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Smith Machine Pistol Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Smith Machine Reverse Calf Raises",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Smith Machine Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Smith Machine Stiff-Legged Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back"]
+  },
+  {
+    "name": "Smith Machine Upright Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Smith Single-Leg Split Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Snatch",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Biceps","Glutes","Hamstrings","Lower Back","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Snatch Balance",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Deltoids","Triceps"]
+  },
+  {
+    "name": "Snatch Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Forearms","Glutes","Lower Back","Quads","Traps"]
+  },
+  {
+    "name": "Snatch from Blocks",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Hamstrings","Lower Back","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Snatch Pull",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Glutes","Lower Back","Quads","Traps"]
+  },
+  {
+    "name": "Snatch Shrug",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Forearms","Deltoids"]
+  },
+  {
+    "name": "Speed Band Overhead Triceps",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Speed Box Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Speed Squats",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Spell Caster",
+    "equipment": "dumbbell",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Glutes","Deltoids"]
+  },
+  {
+    "name": "Spider Crawl",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Chest","Deltoids","Triceps"]
+  },
+  {
+    "name": "Spider Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Split Clean",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Hamstrings","Lower Back","Deltoids","Traps"]
+  },
+  {
+    "name": "Split Jerk",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Deltoids","Triceps"]
+  },
+  {
+    "name": "Split Snatch",
+    "equipment": "barbell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Calves","Forearms","Glutes","Lower Back","Quads","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Split Squat with Dumbbells",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Squat Jerk",
+    "equipment": "barbell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Deltoids","Triceps"]
+  },
+  {
+    "name": "Squat with Bands",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Adductors","Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Squat with Chains",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Adductors","Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Squat with Plate Movers",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abductors","Adductors","Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Squats - With Bands",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Standing Alternating Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Standing Barbell Calf Raise",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Barbell Press Behind Neck",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Standing Bent-Over One-Arm Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Standing Bent-Over Two-Arm Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Biceps Cable Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Bradford Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Standing Cable Chest Press",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Standing Cable Lift",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Standing Cable Wood Chop",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Standing Calf Raises",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Concentration Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Standing Dumbbell Calf Raise",
+    "equipment": "dumbbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Calves"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Standing Dumbbell Reverse Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Standing Dumbbell Straight-Arm Front Delt Raise Above Head",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Dumbbell Upright Row",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Biceps","Deltoids"]
+  },
+  {
+    "name": "Standing Front Barbell Raise Over Head",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Inner-Biceps Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Leg Curl",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Low-Pulley Deltoid Raise",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Standing Low-Pulley One-Arm Triceps Extension",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Standing Military Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Standing Olympic Plate Hand Squeeze",
+    "equipment": "bodyweight",
+    "types": ["upper"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": ["Biceps"]
+  },
+  {
+    "name": "Standing One-Arm Cable Curl",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing One-Arm Dumbbell Curl Over Incline Bench",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing One-Arm Dumbbell Triceps Extension",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Standing Overhead Barbell Triceps Extension",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Standing Palm-In One-Arm Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Standing Palms-In Dumbbell Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Standing Palms-Up Barbell Behind The Back Wrist Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Rope Crunch",
+    "equipment": "cable",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Standing Towel Triceps Extension",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Step-up with Knee Raise",
+    "equipment": "bodyweight",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Glutes"],
+    "secondaryMuscles": ["Hamstrings","Quads"]
+  },
+  {
+    "name": "Stiff Leg Barbell Good Morning",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Stiff-Legged Barbell Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back"]
+  },
+  {
+    "name": "Stiff-Legged Dumbbell Deadlift",
+    "equipment": "dumbbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Glutes","Lower Back"]
+  },
+  {
+    "name": "Straight Bar Bench Mid Rows",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Straight Raises on Incline Bench",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Traps"]
+  },
+  {
+    "name": "Straight-Arm Dumbbell Pullover",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Lats","Deltoids","Triceps"]
+  },
+  {
+    "name": "Straight-Arm Pulldown",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Suitcase Carry",
+    "equipment": "handles",
+    "types": ["lower","core"],
+    "primaryMuscles": ["Lower Back","Obliques","Abs"],
+    "secondaryMuscles": ["Traps","Upper Back","Quads","Glutes","Calves"]
+  },
+  {
+    "name": "Sumo Deadlift",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Adductors","Forearms","Glutes","Lower Back","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Sumo Deadlift with Bands",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Adductors","Forearms","Glutes","Lower Back","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Sumo Deadlift with Chains",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Abductors","Adductors","Forearms","Glutes","Lower Back","Upper Back","Quads","Traps"]
+  },
+  {
+    "name": "Suspended Fallout",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": ["Chest","Lower Back","Deltoids"]
+  },
+  {
+    "name": "Suspended Push-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Suspended Reverse Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Suspended Row",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Suspended Split Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Abductors","Adductors","Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Svend Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Forearms","Deltoids","Triceps"]
+  },
+  {
+    "name": "T-Bar Row with Handle",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Tate Press",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Thigh Abductor",
+    "equipment": "cable",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Abductors"],
+    "secondaryMuscles": ["Glutes"]
+  },
+  {
+    "name": "Thigh Adductor",
+    "equipment": "cable",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Adductors"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Tire Flip",
+    "equipment": "bodyweight",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Chest","Forearms","Glutes","Hamstrings","Lower Back","Deltoids","Traps","Triceps"]
+  },
+  {
+    "name": "Trap Bar Deadlift",
+    "equipment": "handles",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Glutes","Hamstrings"]
+  },
+  {
+    "name": "Tricep Dumbbell Kickback",
+    "equipment": "dumbbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Triceps Extension",
+    "equipment": "Single Cable",
+    "types": ["push","upper"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Triceps Overhead Extension with Rope",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Triceps Pushdown",
+    "equipment": "Single Cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Triceps Pushdown - Rope Attachment",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Triceps Pushdown - V-Bar Attachment",
+    "equipment": "cable",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Tuck Crunch",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Two-Arm Dumbbell Preacher Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Two-Arm Kettlebell Clean",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back","Traps"]
+  },
+  {
+    "name": "Two-Arm Kettlebell Jerk",
+    "equipment": "kettlebell",
+    "types": ["lower","upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Calves","Quads","Triceps"]
+  },
+  {
+    "name": "Two-Arm Kettlebell Military Press",
+    "equipment": "kettlebell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Triceps"]
+  },
+  {
+    "name": "Two-Arm Kettlebell Row",
+    "equipment": "kettlebell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Upper Back"],
+    "secondaryMuscles": ["Biceps","Lats"]
+  },
+  {
+    "name": "Underhand Cable Pulldowns",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Upright Barbell Row",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Deltoids"],
+    "secondaryMuscles": ["Traps"]
+  },
+  {
+    "name": "Upright Cable Row",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Upright Row - With Bands",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Traps"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "V-Bar Pulldown",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "V-Bar Pullup",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Weighted Ball Hyperextension",
+    "equipment": "bodyweight",
+    "types": ["lower","core","pull"],
+    "primaryMuscles": ["Lower Back"],
+    "secondaryMuscles": ["Glutes","Hamstrings","Upper Back"]
+  },
+  {
+    "name": "Weighted Ball Side Bend",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Weighted Bench Dip",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Triceps"],
+    "secondaryMuscles": ["Chest","Deltoids"]
+  },
+  {
+    "name": "Weighted Crunches",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Weighted Jump Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Weighted Pull Ups",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back"]
+  },
+  {
+    "name": "Weighted Sissy Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Weighted Sit-Ups - With Bands",
+    "equipment": "bodyweight",
+    "types": ["core"],
+    "primaryMuscles": ["Abs"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Weighted Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Wide Stance Barbell Squat",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings","Lower Back"]
+  },
+  {
+    "name": "Wide Stance Stiff Legs",
+    "equipment": "barbell",
+    "types": ["lower","pull"],
+    "primaryMuscles": ["Hamstrings"],
+    "secondaryMuscles": ["Adductors","Glutes","Lower Back"]
+  },
+  {
+    "name": "Wide-Grip Barbell Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Wide-Grip Decline Barbell Bench Press",
+    "equipment": "barbell",
+    "types": ["upper","push"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Wide-Grip Decline Barbell Pullover",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Chest"],
+    "secondaryMuscles": ["Deltoids","Triceps"]
+  },
+  {
+    "name": "Wide-Grip Lat Pulldown",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Wide-Grip Pulldown Behind The Neck",
+    "equipment": "cable",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Wide-Grip Rear Pull-Up",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Lats"],
+    "secondaryMuscles": ["Biceps","Upper Back","Deltoids"]
+  },
+  {
+    "name": "Wide-Grip Standing Barbell Curl",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Wrist Roller",
+    "equipment": "bodyweight",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": ["Deltoids"]
+  },
+  {
+    "name": "Wrist Rotations with Straight Bar",
+    "equipment": "barbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Forearms"],
+    "secondaryMuscles": []
+  },
+  {
+    "name": "Yoke Walk",
+    "equipment": "Trap Bar",
+    "types": ["lower","core"],
+    "primaryMuscles": ["Glutes","Hip Flexors","Obliques","Abs"],
+    "secondaryMuscles": ["Calves","Hamstrings","Traps","Quads","Upper Back"]
+  },
+  {
+    "name": "Zercher Squats",
+    "equipment": "barbell",
+    "types": ["lower","push"],
+    "primaryMuscles": ["Quads"],
+    "secondaryMuscles": ["Calves","Glutes","Hamstrings"]
+  },
+  {
+    "name": "Zottman Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
+  },
+  {
+    "name": "Zottman Preacher Curl",
+    "equipment": "dumbbell",
+    "types": ["upper","pull"],
+    "primaryMuscles": ["Biceps"],
+    "secondaryMuscles": ["Forearms"]
   }
-]
+  ]
+}

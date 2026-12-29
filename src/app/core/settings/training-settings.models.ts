@@ -69,6 +69,13 @@ export interface ZoneDistributionPercents {
   vo2max: number; // default 3%
 }
 
+export interface ModalityDistributionPercents {
+  /** Target Bike % of weekly endurance TSS (default 60%) */
+  bike: number;
+  /** Target Run % of weekly endurance TSS (default 40%) */
+  run: number;
+}
+
 export interface StrengthFatigueDecayPercents {
   /** Per-set fatigue decay % for 1–3 reps (default 0.5%) */
   reps1To3: number;
@@ -125,6 +132,7 @@ export interface TrainingSettings {
   intervalRecovery: IntervalRecoveryMinutes;
   warmupMinutes: number;
   zoneDistribution: ZoneDistributionPercents;
+  modalityDistribution: ModalityDistributionPercents;
   strengthFatigueDecay: StrengthFatigueDecayPercents;
 }
 
@@ -154,6 +162,11 @@ export const DEFAULT_ZONE_DISTRIBUTION: ZoneDistributionPercents = {
   tempo: 13,
   threshold: 4,
   vo2max: 3,
+};
+
+export const DEFAULT_MODALITY_DISTRIBUTION: ModalityDistributionPercents = {
+  bike: 60,
+  run: 40,
 };
 
 export const DEFAULT_STRENGTH_FATIGUE_DECAY: StrengthFatigueDecayPercents = {
@@ -194,6 +207,7 @@ export function createDefaultTrainingSettings(): TrainingSettings {
     intervalRecovery: { ...DEFAULT_INTERVAL_RECOVERY },
     warmupMinutes: DEFAULT_WARMUP_MINUTES,
     zoneDistribution: { ...DEFAULT_ZONE_DISTRIBUTION },
+    modalityDistribution: { ...DEFAULT_MODALITY_DISTRIBUTION },
     strengthFatigueDecay: { ...DEFAULT_STRENGTH_FATIGUE_DECAY },
   };
 }

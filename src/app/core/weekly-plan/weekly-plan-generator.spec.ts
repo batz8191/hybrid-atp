@@ -184,4 +184,143 @@ describe('Weekly Plan Generator', () => {
     expect(schedule.days[5].events.length).toBe(1);
     expect(schedule.days[5].events[0].event.name).toBe('10K Tune-Up Race');
   });
+
+  it('schedules cycling-only (100% bike / 0% run) with zero run workouts and all quality workouts on bike', () => {
+    const bikeOnlySettings = createDefaultTrainingSettings();
+    bikeOnlySettings.modalityDistribution = { bike: 100, run: 0 };
+
+    const schedule = generateWeeklyPlan(
+      {
+        weekNumber: 1,
+        startDate: '2026-12-28',
+        endDate: '2027-01-03',
+        isRecoveryWeek: false,
+        plannedWeeklyTss: 600,
+        events: [],
+        eventTssTotal: 0,
+      },
+      bikeOnlySettings,
+    );
+
+    const allWorkouts = schedule.days.flatMap((d) => d.workouts);
+    const runWorkouts = allWorkouts.filter((w) => w.modality === 'run');
+    const bikeWorkouts = allWorkouts.filter((w) => w.modality === 'bike');
+
+    expect(schedule.qualityModalityMode).toBe('bike-only');
+    expect(runWorkouts.length).toBe(0);
+    expect(bikeWorkouts.some((w) => w.zone === 'threshold')).toBeTrue();
+    expect(bikeWorkouts.some((w) => w.zone === 'vo2max')).toBeTrue();
+    expect(bikeWorkouts.some((w) => w.zone === 'tempo')).toBeTrue();
+  });
+
+  it('schedules running-only (0% bike / 100% run) with zero bike workouts and all quality workouts on run', () => {
+    const runOnlySettings = createDefaultTrainingSettings();
+    runOnlySettings.modalityDistribution = { bike: 0, run: 100 };
+
+    const schedule = generateWeeklyPlan(
+      {
+        weekNumber: 2,
+        startDate: '2027-01-04',
+        endDate: '2027-01-10',
+        isRecoveryWeek: false,
+        plannedWeeklyTss: 600,
+        events: [],
+        eventTssTotal: 0,
+      },
+      runOnlySettings,
+    );
+
+    const allWorkouts = schedule.days.flatMap((d) => d.workouts);
+    const bikeWorkouts = allWorkouts.filter((w) => w.modality === 'bike');
+    const runWorkouts = allWorkouts.filter((w) => w.modality === 'run');
+
+    expect(schedule.qualityModalityMode).toBe('run-only');
+    expect(bikeWorkouts.length).toBe(0);
+    expect(runWorkouts.some((w) => w.zone === 'threshold')).toBeTrue();
+    expect(runWorkouts.some((w) => w.zone === 'vo2max')).toBeTrue();
+    expect(runWorkouts.some((w) => w.zone === 'tempo')).toBeTrue();
+  });
+
+  it('assigns all main quality workouts to bike when run share is below 25% (e.g. 85/15) while keeping easy runs', () => {
+    const settings = createDefaultTrainingSettings();
+    settings.modalityDistribution = { bike: 85, run: 15 };
+
+    const schedule = generateWeeklyPlan(
+      {
+        weekNumber: 1,
+        startDate: '2026-12-28',
+        endDate: '2027-01-03',
+        isRecoveryWeek: false,
+        plannedWeeklyTss: 600,
+        events: [],
+        eventTssTotal: 0,
+      },
+      settings,
+    );
+
+    const allWorkouts = schedule.days.flatMap((d) => d.workouts);
+    const bikeWorkouts = allWorkouts.filter((w) => w.modality === 'bike');
+    const runWorkouts = allWorkouts.filter((w) => w.modality === 'run');
+
+    expect(schedule.qualityModalityMode).toBe('bike-focused');
+    expect(bikeWorkouts.some((w) => w.zone === 'threshold')).toBeTrue();
+    expect(bikeWorkouts.some((w) => w.zone === 'vo2max')).toBeTrue();
+    expect(bikeWorkouts.some((w) => w.zone === 'tempo')).toBeTrue();
+    expect(runWorkouts.length).toBeGreaterThan(0);
+    expect(runWorkouts.every((w) => w.zone === 'endurance')).toBeTrue();
+  });
+
+  it('assigns all main quality workouts to run when bike share is below 25% (e.g. 15/85) while keeping easy rides', () => {
+    const settings = createDefaultTrainingSettings();
+    settings.modalityDistribution = { bike: 15, run: 85 };
+
+    const schedule = generateWeeklyPlan(
+      {
+        weekNumber: 1,
+        startDate: '2026-12-28',
+        endDate: '2027-01-03',
+        isRecoveryWeek: false,
+        plannedWeeklyTss: 600,
+        events: [],
+        eventTssTotal: 0,
+      },
+      settings,
+    );
+
+    const allWorkouts = schedule.days.flatMap((d) => d.workouts);
+    const bikeWorkouts = allWorkouts.filter((w) => w.modality === 'bike');
+    const runWorkouts = allWorkouts.filter((w) => w.modality === 'run');
+
+    expect(schedule.qualityModalityMode).toBe('run-focused');
+    expect(runWorkouts.some((w) => w.zone === 'threshold')).toBeTrue();
+    expect(runWorkouts.some((w) => w.zone === 'vo2max')).toBeTrue();
+    expect(runWorkouts.some((w) => w.zone === 'tempo')).toBeTrue();
+    expect(bikeWorkouts.length).toBeGreaterThan(0);
+    expect(bikeWorkouts.every((w) => w.zone === 'endurance')).toBeTrue();
+  });
+
+  it('puts Saturday Tempo on Long Run in hybrid mode when run share exceeds bike share (e.g. 35/65)', () => {
+    const settings = createDefaultTrainingSettings();
+    settings.modalityDistribution = { bike: 35, run: 65 };
+
+    const schedule = generateWeeklyPlan(
+      {
+        weekNumber: 1,
+        startDate: '2026-12-28',
+        endDate: '2027-01-03',
+        isRecoveryWeek: false,
+        plannedWeeklyTss: 600,
+        events: [],
+        eventTssTotal: 0,
+      },
+      settings,
+    );
+
+    const satRide = schedule.days[5].workouts.find((w) => w.modality === 'bike')!;
+    const satRun = schedule.days[5].workouts.find((w) => w.modality === 'run')!;
+
+    expect(schedule.qualityModalityMode).toBe('hybrid');
+    expect(satRide.zone).toBe('endurance');
+    expect(satRun.zone).toBe('tempo');
+  });
 });

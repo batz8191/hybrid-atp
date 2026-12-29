@@ -50,9 +50,7 @@
 
       <div class="toolbar__right">
         <span class="pill pill--cycle">
-          {{ schedule().isOddWeek ? 'Odd' : 'Even' }} · Tue
-          <strong>{{ schedule().tuesdayRunFocus }}</strong> · Fri
-          <strong>{{ schedule().fridayBikeFocus }}</strong>
+          {{ schedule().qualityFocusSummary }}
         </span>
         @if (schedule().isRecoveryWeek) {
           <span class="pill pill--recovery">Recovery</span>
@@ -136,6 +134,12 @@
       <div class="metric-chip">
         <span>Strength</span>
         <strong class="val--strength">{{ formatDuration(schedule().totalStrengthMinutes) }}</strong>
+      </div>
+      <div class="metric-chip">
+        <span>Bike / Run</span>
+        <strong>
+          {{ schedule().bikeSharePercent }}/{{ schedule().runSharePercent }}%
+        </strong>
       </div>
       <div class="metric-chip metric-chip--zones">
         <span>Zones</span>
@@ -328,6 +332,73 @@
               </label>
             </div>
           </div>
+        </div>
+
+        <div class="config-group">
+          <div class="modality-drawer-head">
+            <h4>Bike / Run Distribution (% Endurance TSS)</h4>
+            <div class="preset-row" role="group" aria-label="Bike and run split presets">
+              @for (preset of modalityPresets; track preset.label) {
+                <button
+                  type="button"
+                  class="preset-chip"
+                  [class.preset-chip--active]="settings().modalityDistribution.bike === preset.bike"
+                  (click)="setBikeShare(preset.bike)"
+                >
+                  {{ preset.label }}
+                </button>
+              }
+            </div>
+          </div>
+          <div class="modality-drawer-controls">
+            <label class="mini-field">
+              <span>Bike %</span>
+              <input
+                type="number"
+                class="input input--sm"
+                min="0"
+                max="100"
+                step="1"
+                [ngModel]="settings().modalityDistribution.bike"
+                (ngModelChange)="setBikeShare(+$event)"
+              />
+            </label>
+            <div class="modality-slider-wrap">
+              <div class="split-bar" aria-hidden="true">
+                <div
+                  class="split-bar__bike"
+                  [style.width.%]="settings().modalityDistribution.bike"
+                ></div>
+                <div
+                  class="split-bar__run"
+                  [style.width.%]="settings().modalityDistribution.run"
+                ></div>
+              </div>
+              <input
+                type="range"
+                class="modality-range"
+                min="0"
+                max="100"
+                step="5"
+                aria-label="Bike percentage of endurance TSS"
+                [ngModel]="settings().modalityDistribution.bike"
+                (ngModelChange)="setBikeShare(+$event)"
+              />
+            </div>
+            <label class="mini-field">
+              <span>Run %</span>
+              <input
+                type="number"
+                class="input input--sm"
+                min="0"
+                max="100"
+                step="1"
+                [ngModel]="settings().modalityDistribution.run"
+                (ngModelChange)="setRunShare(+$event)"
+              />
+            </label>
+          </div>
+          <p class="modality-hint">{{ modalityModeHint() }}</p>
         </div>
 
         <div class="config-group">

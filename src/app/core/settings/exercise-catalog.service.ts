@@ -38,8 +38,11 @@ function sortExercises(list: ExerciseDefinition[]): ExerciseDefinition[] {
 }
 
 function cloneDefaults(): ExerciseDefinition[] {
+  const rawList = Array.isArray(defaultExercisesData)
+    ? (defaultExercisesData as ExerciseDefinition[])
+    : ((defaultExercisesData as { exercises?: ExerciseDefinition[] }).exercises ?? []);
   return sortExercises(
-    (defaultExercisesData as ExerciseDefinition[]).map((ex) => ({
+    rawList.map((ex) => ({
       ...ex,
       types: [...ex.types],
       primaryMuscles: [...ex.primaryMuscles],

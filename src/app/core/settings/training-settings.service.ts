@@ -7,6 +7,7 @@ import {
   EnduranceMaxes,
   IntervalDurationsMinutes,
   IntervalRecoveryMinutes,
+  ModalityDistributionPercents,
   StrengthFatigueDecayPercents,
   TrainingSettings,
   UiScale,
@@ -51,6 +52,10 @@ function loadTrainingSettings(): TrainingSettings {
       intervalRecovery: { ...defaults.intervalRecovery, ...(parsed.intervalRecovery ?? {}) },
       warmupMinutes: parsed.warmupMinutes ?? defaults.warmupMinutes,
       zoneDistribution: { ...defaults.zoneDistribution, ...(parsed.zoneDistribution ?? {}) },
+      modalityDistribution: {
+        ...defaults.modalityDistribution,
+        ...(parsed.modalityDistribution ?? {}),
+      },
       strengthFatigueDecay: {
         ...defaults.strengthFatigueDecay,
         ...(parsed.strengthFatigueDecay ?? {}),
@@ -80,6 +85,7 @@ export class TrainingSettingsService {
   readonly intervalDurations = computed(() => this.settings().intervalDurations);
   readonly intervalRecovery = computed(() => this.settings().intervalRecovery);
   readonly zoneDistribution = computed(() => this.settings().zoneDistribution);
+  readonly modalityDistribution = computed(() => this.settings().modalityDistribution);
   readonly strengthFatigueDecay = computed(() => this.settings().strengthFatigueDecay);
 
   constructor() {
@@ -187,6 +193,23 @@ export class TrainingSettingsService {
       ...curr,
       zoneDistribution: { ...curr.zoneDistribution, ...patch },
     }));
+  }
+
+  setModalityDistribution(bikePercent: number): void {
+    const bike = Math.min(100, Math.max(0, Math.round(bikePercent)));
+    const run = 100 - bike;
+    this.settings.update((curr) => ({
+      ...curr,
+      modalityDistribution: { bike, run },
+    }));
+  }
+
+  updateModalityDistribution(patch: Partial<ModalityDistributionPercents>): void {
+    if (patch.bike !== undefined && Number.isFinite(patch.bike)) {
+      this.setModalityDistribution(patch.bike);
+    } else if (patch.run !== undefined && Number.isFinite(patch.run)) {
+      this.setModalityDistribution(100 - patch.run);
+    }
   }
 
   updateStrengthFatigueDecay(patch: Partial<StrengthFatigueDecayPercents>): void {

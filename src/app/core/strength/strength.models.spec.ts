@@ -4,8 +4,10 @@ import {
   calculateMultiSetPercent,
   calculateWeightFromPercent,
   computeWeeklyVolumeSummary,
+  estimateRpeFromPercent,
   estimateWeightFromRpe,
   formatSetPercentages,
+  formatWeekRpeHint,
   getFatigueDecayPercentForReps,
   inverseEpleyPercent,
   parseSetPercentages,
@@ -268,5 +270,24 @@ describe('Strength Models, Epley & Mesocycle Progression', () => {
     const lats = summary.byMuscle.find((m) => m.name === 'Lats')!;
     expect(lats.sets).toBe(7);
     expect(lats.days).toBe(2);
+  });
+
+  it('derives dynamic mesocycle week RPE hints from configured set percentages and fatigue decay', () => {
+    // Round-trip inverse Epley single set
+    expect(estimateRpeFromPercent(5, inverseEpleyPercent(5, 8))).toBe(8);
+    expect(estimateRpeFromPercent(5, inverseEpleyPercent(5, 9.5))).toBe(9.5);
+
+    // Default mesocycle weeks (5 reps, 3 sets) resolve to exact target RPEs
+    const mesos = buildTierMesocycles(1, 5, 5, 3);
+    const weeks = mesos[0].weeks;
+    expect(formatWeekRpeHint(5, weeks[0].setSpecs)).toBe('RPE 6.5');
+    expect(formatWeekRpeHint(5, weeks[1].setSpecs)).toBe('RPE 7.5');
+    expect(formatWeekRpeHint(5, weeks[2].setSpecs)).toBe('RPE 8');
+    expect(formatWeekRpeHint(5, weeks[3].setSpecs)).toBe('9.5+ / 6');
+
+    // Editing percentages dynamically updates implied RPE
+    expect(formatWeekRpeHint(5, parseSetPercentages('82, 82, 82'))).toBe('RPE 9.5');
+    expect(formatWeekRpeHint(5, parseSetPercentages('81.1+, 74, 74'))).toBe('8+ / 4.5');
+    expect(formatWeekRpeHint(5, parseSetPercentages('75, 80, 84.5'))).toBe('RPE 5–9.5');
   });
 });

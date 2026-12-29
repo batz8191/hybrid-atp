@@ -71,9 +71,15 @@ export const routes: Routes = [
       },
       {
         path: 'zones',
-        title: 'Zones · Tools · Hybrid Athlete',
+        redirectTo: '/settings/zones',
+      },
+      {
+        path: 'training-load',
+        title: 'Training Load · Tools · Hybrid Athlete',
         loadComponent: () =>
-          import('./pages/tools/zones/tools-zones.component').then((m) => m.ToolsZonesComponent),
+          import('./pages/tools/training-load/tools-training-load.component').then(
+            (m) => m.ToolsTrainingLoadComponent,
+          ),
       },
     ],
   },

@@ -156,7 +156,7 @@
                       <tr>
                         <td class="wk-label">
                           <strong>W{{ wk.weekNumber }}</strong>
-                          <span>{{ getWeekHint(wk.weekNumber) }}</span>
+                          <span>{{ getWeekHint(meso.reps, wk) }}</span>
                         </td>
                         <td class="sets-count-cell">
                           <span class="sets-count">{{ wk.setSpecs.length }}</span>
@@ -228,36 +228,42 @@
     @if (isScheduleOpen()) {
       <div class="zippy-body">
         <!-- Meso / Week Cursor Bar -->
-        <div class="cursor-groups">
-          <div class="pill-group" role="tablist" aria-label="Select mesocycle">
-            @for (m of mesocycleNumbers(); track m) {
-              <button
-                type="button"
-                role="tab"
-                class="seg-btn"
-                [class.seg-btn--active]="selectedMesocycle() === m"
-                (click)="selectMesocycle(m)"
-              >
-                Meso {{ m }}
-              </button>
-            }
+        <div class="cursor-stack">
+          <div class="cursor-row">
+            <span class="cursor-row__label">Mesocycle</span>
+            <div class="pill-group" role="tablist" aria-label="Select mesocycle">
+              @for (m of mesocycleNumbers(); track m) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="seg-btn"
+                  [class.seg-btn--active]="selectedMesocycle() === m"
+                  (click)="selectMesocycle(m)"
+                >
+                  Meso {{ m }}
+                </button>
+              }
+            </div>
           </div>
 
-          <div class="pill-group" role="tablist" aria-label="Select week in mesocycle">
-            @for (wk of weekInMesoNumbers; track wk) {
-              <button
-                type="button"
-                role="tab"
-                class="seg-btn seg-btn--week"
-                [class.seg-btn--active]="selectedWeekInMeso() === wk"
-                (click)="selectWeekInMeso(wk)"
-              >
-                W{{ wk }}{{ wk === 4 ? ' Deload' : '' }}
-              </button>
-            }
-          </div>
+          <div class="cursor-row">
+            <span class="cursor-row__label">Week</span>
+            <div class="pill-group" role="tablist" aria-label="Select week in mesocycle">
+              @for (wk of weekInMesoNumbers; track wk) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="seg-btn seg-btn--week"
+                  [class.seg-btn--active]="selectedWeekInMeso() === wk"
+                  (click)="selectWeekInMeso(wk)"
+                >
+                  W{{ wk }}{{ wk === 4 ? ' Deload' : '' }}
+                </button>
+              }
+            </div>
 
-          <span class="atp-wk-pill">ATP Week {{ atpWeekNumber() }}</span>
+            <span class="atp-wk-pill">ATP Week {{ atpWeekNumber() }}</span>
+          </div>
         </div>
 
         <!-- Stored 1RM Manager Drawer -->
@@ -272,15 +278,13 @@
             </div>
 
             <div class="onerm-add-row">
-              <select
-                class="input input--sm"
-                [ngModel]="newOneRmExercise()"
-                (ngModelChange)="newOneRmExercise.set($event)"
-              >
-                @for (ex of exercises(); track ex.name) {
-                  <option [value]="ex.name">{{ ex.name }}</option>
-                }
-              </select>
+              <app-exercise-picker
+                [exercises]="exercises()"
+                [value]="newOneRmExercise()"
+                [compact]="true"
+                placeholder="Type to search exercises..."
+                (valueChange)="newOneRmExercise.set($event)"
+              />
               <input
                 type="number"
                 class="input input--sm onerm-weight-input"
@@ -694,19 +698,15 @@
       </div>
 
       <div class="top-fields">
-        <label class="field">
+        <div class="field">
           <span class="field__label">Exercise</span>
-          <select
-            class="input"
-            name="exerciseName"
-            [ngModel]="form.exerciseName"
-            (ngModelChange)="patchFormField('exerciseName', $event)"
-          >
-            @for (ex of exercises(); track ex.name) {
-              <option [value]="ex.name">{{ ex.name }}</option>
-            }
-          </select>
-        </label>
+          <app-exercise-picker
+            [exercises]="exercises()"
+            [value]="form.exerciseName"
+            placeholder="Type to filter exercises..."
+            (valueChange)="patchFormField('exerciseName', $event)"
+          />
+        </div>
 
         <div class="field">
           <span class="field__label">Exercise Tier</span>
@@ -919,7 +919,7 @@
 
       <div class="form-footer">
         <button type="button" class="btn btn--ghost" (click)="closeForm()">Cancel</button>
-        <button type="submit" class="btn btn--primary">
+        <button type="submit" class="btn btn--primary" [disabled]="!form.exerciseName">
           {{ form.editingEntryId ? 'Save Changes' : 'Add to Day ' + form.dayNumber }}
         </button>
       </div>

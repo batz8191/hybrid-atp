@@ -1,4 +1,14 @@
-import { createSampleFitBuffer, parseFitFile } from './fit-parser';
+import {
+  computeFitIntervals,
+  createSampleFitBuffer,
+  createSampleRunFitBuffer,
+  formatElapsedTime,
+  isRunLikeSport,
+  parseFitFile,
+  parseTimeRangesInput,
+  parseTimeToSeconds,
+  speedMsToPaceSeconds,
+} from './fit-parser';
 import {
   calculateDots,
   calculateFtpWPerKg,
@@ -94,5 +104,81 @@ describe('Tools Calculators & FIT Parser', () => {
     expect(classifyVdot(420, 'mi').tierLabel).toBe('Intermediate');
     expect(classifyVdot(360, 'mi').tierLabel).toBe('Advanced / Serious Amateur');
     expect(classifyVdot(300, 'mi').tierLabel).toBe('Elite');
+  });
+
+  it('parses FIT time ranges and partitions the workout into warmup, work, recovery, and cooldown intervals', () => {
+    expect(parseTimeToSeconds('0:00')).toBe(0);
+    expect(parseTimeToSeconds('10:01')).toBe(601);
+    expect(parseTimeToSeconds('1:05:30')).toBe(3930);
+    expect(formatElapsedTime(600)).toBe('10:00');
+    expect(formatElapsedTime(3930)).toBe('1:05:30');
+
+    const parsed = parseTimeRangesInput('10:01-20:01, 30:05-40:05');
+    expect(parsed.errors.length).toBe(0);
+    expect(parsed.ranges).toEqual([
+      { startSeconds: 601, endSeconds: 1201, label: undefined },
+      { startSeconds: 1805, endSeconds: 2405, label: undefined },
+    ]);
+
+    const res = parseFitFile(createSampleFitBuffer(), 'sample.fit', 260, 169);
+    const partitioned = computeFitIntervals(
+      res,
+      parsed.ranges.map((r, i) => ({ ...r, id: `r-${i}` })),
+    );
+
+    // Expect Warmup (0:00-10:00), Interval 1 (10:01-20:01), Recovery 1 (20:02-30:04), Interval 2 (30:05-40:05), Cooldown (40:06-45:00)
+    expect(partitioned.map((iv) => iv.label)).toEqual([
+      'Warmup',
+      'Interval 1',
+      'Recovery 1',
+      'Interval 2',
+      'Cooldown',
+    ]);
+    expect(partitioned[0].startSeconds).toBe(0);
+    expect(partitioned[0].endSeconds).toBe(600);
+    expect(partitioned[0].kind).toBe('gap');
+    expect(partitioned[1].startSeconds).toBe(601);
+    expect(partitioned[1].endSeconds).toBe(1201);
+    expect(partitioned[1].kind).toBe('work');
+    expect(partitioned[2].startSeconds).toBe(1202);
+    expect(partitioned[2].endSeconds).toBe(1804);
+    expect(partitioned[3].startSeconds).toBe(1805);
+    expect(partitioned[3].endSeconds).toBe(2405);
+    expect(partitioned[4].startSeconds).toBe(2406);
+    expect(partitioned[4].endSeconds).toBe(2700);
+
+    // Verify exact power averages on sample 2x10m ride (10:00-20:00 @~255W, 25:00-35:00 @~260W)
+    const sampleSplits = computeFitIntervals(res, [
+      { id: 'w1', startSeconds: 600, endSeconds: 1200, label: 'Threshold 1' },
+      { id: 'w2', startSeconds: 1500, endSeconds: 2100, label: 'Threshold 2' },
+    ]);
+    expect(sampleSplits.length).toBe(5);
+    expect(sampleSplits[0].avgPower).toBe(185); // Warmup
+    expect(sampleSplits[1].avgPower!).toBeGreaterThanOrEqual(250); // Threshold 1
+    expect(sampleSplits[2].avgPower).toBe(160); // Recovery
+    expect(sampleSplits[3].avgPower!).toBeGreaterThanOrEqual(255); // Threshold 2
+    expect(sampleSplits[4].avgPower).toBe(155); // Cooldown
+  });
+
+  it('computes overall and per-interval running pace from FIT speed and distance records', () => {
+    const runRes = parseFitFile(createSampleRunFitBuffer(), 'run.fit', 260, 169);
+    expect(isRunLikeSport(runRes.sport)).toBeTrue();
+    expect(runRes.avgSpeedMs).not.toBeNull();
+    expect(runRes.maxSpeedMs).not.toBeNull();
+
+    const overallPaceMi = speedMsToPaceSeconds(runRes.avgSpeedMs, 'mi')!;
+    expect(overallPaceMi).toBeGreaterThan(420);
+    expect(overallPaceMi).toBeLessThan(540);
+
+    const runSplits = computeFitIntervals(runRes, [
+      { id: 'r1', startSeconds: 600, endSeconds: 1200, label: 'Threshold 1' },
+      { id: 'r2', startSeconds: 1500, endSeconds: 2100, label: 'Threshold 2' },
+    ]);
+    expect(runSplits.length).toBe(5);
+    // Warmup ~8:30/mi (510s), Threshold 1 ~7:00/mi (420s), Recovery ~9:00/mi (540s), Threshold 2 ~6:55/mi (415s)
+    expect(speedMsToPaceSeconds(runSplits[0].avgSpeedMs, 'mi')!).toBeCloseTo(510, -1);
+    expect(speedMsToPaceSeconds(runSplits[1].avgSpeedMs, 'mi')!).toBeCloseTo(420, -1);
+    expect(speedMsToPaceSeconds(runSplits[2].avgSpeedMs, 'mi')!).toBeCloseTo(540, -1);
+    expect(speedMsToPaceSeconds(runSplits[3].avgSpeedMs, 'mi')!).toBeCloseTo(415, -1);
   });
 });

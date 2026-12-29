@@ -14,6 +14,13 @@ export type WorkoutModality = 'strength' | 'bike' | 'run';
 
 export type QualityFocus = 'Threshold' | 'VO2 Max';
 
+export type QualityModalityMode =
+  | 'hybrid'
+  | 'bike-only'
+  | 'run-only'
+  | 'bike-focused'
+  | 'run-focused';
+
 export type WorkoutZoneKey = 'endurance' | 'tempo' | 'threshold' | 'vo2max';
 
 export interface IntervalPrescription {
@@ -84,6 +91,10 @@ export interface WeeklySchedule {
   endDate: string;
   tuesdayRunFocus: QualityFocus;
   fridayBikeFocus: QualityFocus;
+  qualityModalityMode: QualityModalityMode;
+  qualityFocusSummary: string;
+  bikeSharePercent: number;
+  runSharePercent: number;
   atpTargetTss: number;
   eventTssDeducted: number;
   trainingTssBudget: number;

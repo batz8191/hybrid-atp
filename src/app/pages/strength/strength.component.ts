@@ -16,10 +16,13 @@ import {
   computeWeeklyVolumeSummary,
   estimateWeightFromRpe,
   formatSetPercentages,
+  formatWeekRpeHint,
   parseSetPercentages,
   resolveExerciseSetRows,
 } from '../../core/strength/strength.models';
+import { TrainingSettingsService } from '../../core/settings/training-settings.service';
 import { StrengthStateService } from '../../core/strength/strength-state.service';
+import { ExercisePickerComponent } from '../../shared/components/exercise-picker/exercise-picker.component';
 
 const SELECTED_MESO_WEEK_KEY = 'hybrid-athlete.strength-cursor.v1';
 
@@ -65,7 +68,7 @@ function makeSetRowId(): string {
 @Component({
   selector: 'app-strength',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, ExercisePickerComponent],
   templateUrl: './strength.component.html',
   styleUrl: './strength.component.scss',
   host: {
@@ -74,6 +77,7 @@ function makeSetRowId(): string {
 })
 export class StrengthComponent {
   private readonly strengthState = inject(StrengthStateService);
+  private readonly trainingSettings = inject(TrainingSettingsService);
 
   protected readonly exercises = this.strengthState.exercises;
   protected readonly program = this.strengthState.program;
@@ -281,31 +285,20 @@ export class StrengthComponent {
     return formatSetPercentages(wk.setSpecs);
   }
 
-  protected getWeekHint(weekNumber: 1 | 2 | 3 | 4): string {
-    switch (weekNumber) {
-      case 1:
-        return 'RPE 6.5';
-      case 2:
-        return 'RPE 7.5';
-      case 3:
-        return 'RPE 8';
-      case 4:
-        return '9.5+ / 6';
-    }
+  protected getWeekHint(reps: number, wk: MesocycleWeekConfig): string {
+    return formatWeekRpeHint(reps, wk.setSpecs, this.trainingSettings.strengthFatigueDecay());
   }
 
   // --- 4-Day Workout Exercise Editor ---
   protected openAddExercise(dayNumber: 1 | 2 | 3 | 4): void {
     this.isScheduleOpen.set(true);
     this.amrapLogger.set(null);
-    const defaultExercise = this.exercises()[0]?.name ?? '';
-    const defaultModifiers = this.defaultModifiersForExercise(defaultExercise);
     this.activeForm.set({
       dayNumber,
       editingEntryId: null,
-      exerciseName: defaultExercise,
+      exerciseName: '',
       tier: 'primary',
-      tierModifiers: defaultModifiers,
+      tierModifiers: { percentOffset: 0, setOffset: 0 },
       accessoryConfig: { sets: 3, minReps: 8, maxReps: 12, targetRpe: 8 },
       customSetRows: [
         {

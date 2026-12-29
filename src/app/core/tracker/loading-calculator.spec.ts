@@ -11,6 +11,7 @@ import {
   findEquipment,
   generateWarmupSequence,
 } from './loading-calculator';
+import { resolveNextIncompleteCursor } from './workout-tracker.service';
 
 describe('Workout Tracker Loading, Warmup, RPE Autoregulation & Double Progression', () => {
   const equipmentList = createDefaultEquipment();
@@ -82,5 +83,102 @@ describe('Workout Tracker Loading, Warmup, RPE Autoregulation & Double Progressi
     expect(wtBump.action).toBe('increase-weight');
     expect(wtBump.nextWeight).toBeGreaterThan(135);
     expect(wtBump.nextTargetReps).toBe(8);
+
+    // Weight adjusted DOWN on any set -> must hold even if all reps hit target or maxReps
+    const dropSetHold = evaluateDoubleProgression(
+      cfg,
+      135,
+      8,
+      [8, 8, 8],
+      barbell,
+      weightTypes,
+      'lb',
+      [135, 130, 130],
+    );
+    expect(dropSetHold.action).toBe('hold');
+    expect(dropSetHold.nextWeight).toBe(135);
+    expect(dropSetHold.nextTargetReps).toBe(8);
+
+    const dropAtMaxHold = evaluateDoubleProgression(
+      cfg,
+      135,
+      12,
+      [12, 12, 12],
+      barbell,
+      weightTypes,
+      'lb',
+      [125, 125, 125],
+    );
+    expect(dropAtMaxHold.action).toBe('hold');
+    expect(dropAtMaxHold.nextWeight).toBe(135);
+    expect(dropAtMaxHold.nextTargetReps).toBe(12);
+
+    // Going HEAVIER on all sets -> allowed and advances using the heavier achieved weight
+    const heavierRepBump = evaluateDoubleProgression(
+      cfg,
+      135,
+      8,
+      [8, 8, 8],
+      barbell,
+      weightTypes,
+      'lb',
+      [145, 145, 145],
+    );
+    expect(heavierRepBump.action).toBe('increase-reps');
+    expect(heavierRepBump.nextWeight).toBe(145);
+    expect(heavierRepBump.nextTargetReps).toBe(9);
+
+    // Mixed target + heavier sets -> still advances at target weight (min achieved >= target)
+    const mixedHeavier = evaluateDoubleProgression(
+      cfg,
+      135,
+      8,
+      [8, 8, 8],
+      barbell,
+      weightTypes,
+      'lb',
+      [145, 135, 135],
+    );
+    expect(mixedHeavier.action).toBe('increase-reps');
+    expect(mixedHeavier.nextWeight).toBe(135);
+    expect(mixedHeavier.nextTargetReps).toBe(9);
+  });
+
+  it('auto-selects the next incomplete workout day (rolling across weeks and mesocycles)', () => {
+    const done = new Set(['m1-w1-d1']);
+    const inspect = (c: { meso: number; week: number; day: number }) => ({
+      totalSets: 12,
+      isComplete: done.has(`m${c.meso}-w${c.week}-d${c.day}`),
+    });
+
+    // Day 1 complete -> advances to Day 2
+    expect(resolveNextIncompleteCursor({ meso: 1, week: 1, day: 1 }, 3, inspect)).toEqual({
+      meso: 1,
+      week: 1,
+      day: 2,
+    });
+
+    // Day 2 incomplete -> stays on Day 2
+    expect(resolveNextIncompleteCursor({ meso: 1, week: 1, day: 2 }, 3, inspect)).toEqual({
+      meso: 1,
+      week: 1,
+      day: 2,
+    });
+
+    // Day 4 complete -> rolls over to Week 2, Day 1
+    done.add('m1-w1-d4');
+    expect(resolveNextIncompleteCursor({ meso: 1, week: 1, day: 4 }, 3, inspect)).toEqual({
+      meso: 1,
+      week: 2,
+      day: 1,
+    });
+
+    // Meso 1 Week 4 Day 4 complete -> rolls over to Meso 2 Week 1 Day 1
+    done.add('m1-w4-d4');
+    expect(resolveNextIncompleteCursor({ meso: 1, week: 4, day: 4 }, 3, inspect)).toEqual({
+      meso: 2,
+      week: 1,
+      day: 1,
+    });
   });
 });

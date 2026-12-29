@@ -10,13 +10,17 @@ import {
   ZoneIntensityPercents,
 } from '../../../core/settings/training-settings.models';
 import { TrainingSettingsService } from '../../../core/settings/training-settings.service';
+import { ZonesReferenceComponent } from './zones-reference.component';
 
 @Component({
   selector: 'app-settings-zones',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, ZonesReferenceComponent],
   template: `
-    <section class="panel">
+    <div class="zones-settings-page">
+      <app-zones-reference />
+
+      <section class="panel">
       <div class="panel__header">
         <div>
           <h2 class="panel__title">Endurance Zones, Intervals &amp; Workout Caps</h2>
@@ -183,11 +187,83 @@ import { TrainingSettingsService } from '../../../core/settings/training-setting
       </div>
 
       <div class="group-card">
+        <div class="modality-head">
+          <div>
+            <h3>Bike / Run Distribution (% Endurance TSS)</h3>
+            <p class="group-sub">{{ modalityModeHint() }}</p>
+          </div>
+          <div class="preset-row" role="group" aria-label="Bike and run split presets">
+            @for (preset of modalityPresets; track preset.label) {
+              <button
+                type="button"
+                class="preset-chip"
+                [class.preset-chip--active]="settings().modalityDistribution.bike === preset.bike"
+                (click)="setBikeShare(preset.bike)"
+              >
+                {{ preset.label }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="modality-controls">
+          <label class="field modality-num">
+            <span class="field__label">Bike %</span>
+            <input
+              type="number"
+              class="input input--sm"
+              min="0"
+              max="100"
+              step="1"
+              [ngModel]="settings().modalityDistribution.bike"
+              (ngModelChange)="setBikeShare(+$event)"
+            />
+          </label>
+
+          <div class="modality-slider-wrap">
+            <div class="split-bar" aria-hidden="true">
+              <div
+                class="split-bar__bike"
+                [style.width.%]="settings().modalityDistribution.bike"
+              ></div>
+              <div
+                class="split-bar__run"
+                [style.width.%]="settings().modalityDistribution.run"
+              ></div>
+            </div>
+            <input
+              type="range"
+              class="modality-range"
+              min="0"
+              max="100"
+              step="5"
+              aria-label="Bike percentage of endurance TSS"
+              [ngModel]="settings().modalityDistribution.bike"
+              (ngModelChange)="setBikeShare(+$event)"
+            />
+          </div>
+
+          <label class="field modality-num">
+            <span class="field__label">Run %</span>
+            <input
+              type="number"
+              class="input input--sm"
+              min="0"
+              max="100"
+              step="1"
+              [ngModel]="settings().modalityDistribution.run"
+              (ngModelChange)="setRunShare(+$event)"
+            />
+          </label>
+        </div>
+      </div>
+
+      <div class="group-card">
         <div>
           <h3>Strength Set Fatigue Decay (δ% per Set)</h3>
           <p class="group-sub">
             Scales default straight-set percentages on Weeks 1–3 by
-            <code>(1 − δ)<sup>sets − 1</sup> × Epley %</code> so the final set lands on target RPE
+            <code>(1 − &delta;)<sup>sets − 1</sup> × Epley %</code> so the final set lands on target RPE
             (Week 4 AMRAP and backoffs are un-decayed).
           </p>
         </div>
@@ -196,7 +272,7 @@ import { TrainingSettingsService } from '../../../core/settings/training-setting
             <thead>
               <tr>
                 <th>Rep Range</th>
-                <th>Delta (δ %)</th>
+                <th>Delta (&delta; %)</th>
                 <th>3 Sets Multiplier</th>
                 <th>4 Sets Multiplier</th>
               </tr>
@@ -249,9 +325,16 @@ import { TrainingSettingsService } from '../../../core/settings/training-setting
         </div>
       </div>
     </section>
+    </div>
   `,
   styles: [
     `
+      .zones-settings-page {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
       .groups-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -354,6 +437,81 @@ import { TrainingSettingsService } from '../../../core/settings/training-setting
         color: var(--text-secondary);
         font-weight: 600;
       }
+
+      .modality-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .preset-chip {
+        min-height: 1.75rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-app);
+        color: var(--text-secondary);
+        font-size: 0.7rem;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover {
+          border-color: var(--border-strong);
+          color: var(--text-primary);
+        }
+
+        &--active {
+          background: var(--accent-primary-soft);
+          border-color: var(--accent-primary);
+          color: var(--accent-primary);
+        }
+      }
+
+      .modality-controls {
+        display: grid;
+        grid-template-columns: 5.5rem 1fr 5.5rem;
+        align-items: end;
+        gap: 10px;
+      }
+
+      .modality-slider-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-bottom: 4px;
+      }
+
+      .split-bar {
+        display: flex;
+        height: 8px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--bg-app);
+      }
+
+      .split-bar__bike {
+        background: var(--accent-primary);
+        transition: width 140ms ease;
+      }
+
+      .split-bar__run {
+        background: var(--accent-endurance);
+        transition: width 140ms ease;
+      }
+
+      .modality-range {
+        width: 100%;
+        accent-color: var(--accent-primary);
+        cursor: pointer;
+      }
     `,
   ],
 })
@@ -362,6 +520,14 @@ export class SettingsZonesComponent {
 
   protected readonly settings = this.settingsService.settings;
   protected readonly workoutCapDefs = WORKOUT_CAP_DEFINITIONS;
+  protected readonly modalityPresets: readonly { label: string; bike: number }[] = [
+    { label: 'Bike Only', bike: 100 },
+    { label: '80/20', bike: 80 },
+    { label: '60/40', bike: 60 },
+    { label: '50/50', bike: 50 },
+    { label: '20/80', bike: 20 },
+    { label: 'Run Only', bike: 0 },
+  ];
   protected readonly fatigueDecayRows: readonly {
     key: keyof StrengthFatigueDecayPercents;
     label: string;
@@ -394,6 +560,35 @@ export class SettingsZonesComponent {
     if (Number.isFinite(value) && value >= 0 && value <= 100) {
       this.settingsService.updateZoneDistribution({ [key]: Math.round(value) });
     }
+  }
+
+  protected setBikeShare(bikePercent: number): void {
+    if (Number.isFinite(bikePercent)) {
+      this.settingsService.setModalityDistribution(bikePercent);
+    }
+  }
+
+  protected setRunShare(runPercent: number): void {
+    if (Number.isFinite(runPercent)) {
+      this.settingsService.setModalityDistribution(100 - runPercent);
+    }
+  }
+
+  protected modalityModeHint(): string {
+    const { bike, run } = this.settings().modalityDistribution;
+    if (run === 0) {
+      return 'Cycling only — all run workouts removed and all quality workouts (Tempo, Threshold, VO2 Max) assigned to Bike.';
+    }
+    if (bike === 0) {
+      return 'Running only — all bike workouts removed and all quality workouts (Tempo, Threshold, VO2 Max) assigned to Run.';
+    }
+    if (run < 25) {
+      return 'Bike-focused — Run is under 25%, so Tempo, Threshold, and VO2 Max all move to Bike (Run stays easy endurance).';
+    }
+    if (bike < 25) {
+      return 'Run-focused — Bike is under 25%, so Tempo, Threshold, and VO2 Max all move to Run (Bike stays easy endurance).';
+    }
+    return 'Hybrid split — Threshold & VO2 Max alternate between Run and Bike; Tempo goes on the higher modality.';
   }
 
   protected updateIntervalDuration(key: keyof IntervalDurationsMinutes, value: number): void {

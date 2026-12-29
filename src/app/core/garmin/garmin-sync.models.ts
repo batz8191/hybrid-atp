@@ -89,12 +89,19 @@ export function buildGarminProxyActivitiesUrl(
   proxyUrl: string,
   startDate: string,
   endDate: string,
+  options?: { start?: number; limit?: number },
 ): string {
   const trimmed = proxyUrl.trim().replace(/\/+$/, '');
   const endpoint = trimmed.toLowerCase().endsWith(GARMIN_ACTIVITIES_PATH)
     ? trimmed
     : `${trimmed}${GARMIN_ACTIVITIES_PATH}`;
   const params = new URLSearchParams({ startDate, endDate });
+  if (options?.start !== undefined) {
+    params.set('start', String(options.start));
+  }
+  if (options?.limit !== undefined) {
+    params.set('limit', String(options.limit));
+  }
   const sep = endpoint.includes('?') ? '&' : '?';
   return `${endpoint}${sep}${params.toString()}`;
 }

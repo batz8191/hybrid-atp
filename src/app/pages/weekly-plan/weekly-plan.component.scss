@@ -306,6 +306,86 @@
   font-size: 0.78rem;
 }
 
+.modality-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.preset-chip {
+  min-height: 1.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-app);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  &--active {
+    background: var(--accent-primary-soft);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+}
+
+.modality-drawer-controls {
+  display: grid;
+  grid-template-columns: 4.8rem 1fr 4.8rem;
+  align-items: end;
+  gap: 8px;
+}
+
+.modality-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 4px;
+}
+
+.split-bar {
+  display: flex;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+.split-bar__bike {
+  background: var(--accent-primary);
+  transition: width 140ms ease;
+}
+
+.split-bar__run {
+  background: var(--accent-endurance);
+  transition: width 140ms ease;
+}
+
+.modality-range {
+  width: 100%;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.modality-hint {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
 /* Compressed Horizontal Mon -> Sun Board */
 .week-board-scroll {
   width: 100%;

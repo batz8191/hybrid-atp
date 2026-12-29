@@ -420,52 +420,79 @@ export interface DoubleProgressionOutcome {
 
 /**
  * Evaluates a completed double-progression accessory exercise:
- * - All sets hit >= maxReps -> bump to next loadable weight and reset target reps to minReps.
- * - All sets hit >= currentTargetReps (and < maxReps) -> bump target reps by +1 at same weight.
- * - Otherwise -> hold current weight & target reps.
+ * - Every set must be completed at >= targetWeight (going heavier is allowed, lighter holds).
+ * - All sets >= targetWeight AND >= maxReps -> bump to next loadable weight above the
+ *   achieved working weight and reset target reps to minReps.
+ * - All sets >= targetWeight AND >= currentTargetReps (and < maxReps) -> bump target reps
+ *   by +1 at the achieved working weight.
+ * - Otherwise -> hold current target weight & target reps.
  */
 export function evaluateDoubleProgression(
   config: DoubleProgressionConfig,
-  currentWeight: number,
+  targetWeight: number,
   currentTargetReps: number,
   completedSetReps: readonly number[],
   equipment: EquipmentItem,
   weightTypes: WeightTypesConfig,
   unit: WeightUnit,
+  completedSetWeights?: readonly number[],
 ): DoubleProgressionOutcome {
+  const weights =
+    completedSetWeights && completedSetWeights.length > 0
+      ? completedSetWeights
+      : completedSetReps.map(() => targetWeight);
+
+  const effectiveTargetWeight = targetWeight > 0 ? targetWeight : (weights[0] ?? 0);
+  const hasEnoughSets =
+    completedSetReps.length >= config.sets && weights.length >= config.sets;
+  const allMetTargetWeight =
+    hasEnoughSets && weights.every((w) => w + 1e-6 >= effectiveTargetWeight);
+
+  if (hasEnoughSets && !allMetTargetWeight) {
+    return {
+      action: 'hold',
+      nextWeight: effectiveTargetWeight,
+      nextTargetReps: currentTargetReps,
+      message: `At least one set was below target weight (${effectiveTargetWeight} ${unit}). Hold ${effectiveTargetWeight} ${unit} × ${currentTargetReps} until all ${config.sets} sets are completed at ${effectiveTargetWeight} ${unit}+.`,
+    };
+  }
+
+  const achievedWeight =
+    weights.length > 0
+      ? Math.max(effectiveTargetWeight, Math.min(...weights))
+      : effectiveTargetWeight;
+
   const allHitMax =
-    completedSetReps.length >= config.sets &&
-    completedSetReps.every((r) => r >= config.maxReps);
+    allMetTargetWeight && completedSetReps.every((r) => r >= config.maxReps);
 
   if (allHitMax) {
-    const nextWeight = getNextWeightStep(currentWeight, equipment, weightTypes, unit);
+    const nextWeight = getNextWeightStep(achievedWeight, equipment, weightTypes, unit);
     return {
       action: 'increase-weight',
       nextWeight,
       nextTargetReps: config.minReps,
-      message: `All ${config.sets} sets hit ${config.maxReps}+ reps! Next session: ${nextWeight} ${unit} × ${config.minReps}`,
+      message: `All ${config.sets} sets hit ${config.maxReps}+ reps at ${achievedWeight} ${unit}+! Next session: ${nextWeight} ${unit} × ${config.minReps}`,
     };
   }
 
   const allHitCurrent =
-    completedSetReps.length >= config.sets &&
-    completedSetReps.every((r) => r >= currentTargetReps);
+    allMetTargetWeight && completedSetReps.every((r) => r >= currentTargetReps);
 
   if (allHitCurrent && currentTargetReps < config.maxReps) {
     const nextReps = Math.min(config.maxReps, currentTargetReps + 1);
     return {
       action: 'increase-reps',
-      nextWeight: currentWeight,
+      nextWeight: achievedWeight,
       nextTargetReps: nextReps,
-      message: `Target (${currentTargetReps} reps) hit on all sets! Next session: ${currentWeight} ${unit} × ${nextReps}`,
+      message: `Target (${achievedWeight} ${unit} × ${currentTargetReps}) hit on all sets! Next session: ${achievedWeight} ${unit} × ${nextReps}`,
     };
   }
 
   return {
     action: 'hold',
-    nextWeight: currentWeight,
+    nextWeight: effectiveTargetWeight,
     nextTargetReps: currentTargetReps,
-    message: `Keep ${currentWeight} ${unit} × ${currentTargetReps} next session until all ${config.sets} sets hit target.`,
+    message: `Keep ${effectiveTargetWeight} ${unit} × ${currentTargetReps} next session until all ${config.sets} sets hit target.`,
   };
 }
 

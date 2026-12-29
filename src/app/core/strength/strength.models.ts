@@ -248,6 +248,77 @@ export function calculateMultiSetPercent(
 }
 
 /**
+ * Inverse of `inverseEpleyPercent`: given reps and %1RM, computes implied single-set RPE.
+ *   RPE = 10 + reps - 30 * (100 / percent - 1)
+ */
+export function estimateRpeFromPercent(reps: number, percent: number): number {
+  if (!Number.isFinite(reps) || !Number.isFinite(percent) || reps <= 0 || percent <= 0) {
+    return 0;
+  }
+  return round1(10 + reps - 30 * (100 / percent - 1));
+}
+
+function formatRpeToken(rpe: number): string {
+  if (!Number.isFinite(rpe)) return '—';
+  if (rpe > 10.05) return '>10';
+  if (rpe < 4) return '<4';
+  const r = round1(rpe);
+  return Number.isInteger(r) ? String(r) : r.toFixed(1);
+}
+
+/**
+ * Formats the implied RPE label shown under W1–W4 in the mesocycle editor
+ * directly from the week's reps and configured set percentages:
+ * - Uniform straight sets (no AMRAP): accounts for multi-set fatigue decay (1 - δ)^(sets - 1)
+ *   so the displayed RPE matches the target final-set RPE (e.g. "RPE 6.5", "RPE 8").
+ * - Weeks containing AMRAP (+) sets: shows un-decayed AMRAP RPE with `+`, plus backoff/other
+ *   set RPE if present (e.g. "9.5+ / 6").
+ * - Varying non-AMRAP sets: shows range from min to max set RPE (e.g. "RPE 6–8.5").
+ */
+export function formatWeekRpeHint(
+  reps: number,
+  setSpecs: readonly MesocycleSetSpec[],
+  fatigueDecay: StrengthFatigueDecayPercents = DEFAULT_STRENGTH_FATIGUE_DECAY,
+): string {
+  if (!Number.isFinite(reps) || reps <= 0 || setSpecs.length === 0) {
+    return '—';
+  }
+
+  const amrapSets = setSpecs.filter((s) => s.isAmrap);
+  const regularSets = setSpecs.filter((s) => !s.isAmrap);
+
+  if (amrapSets.length > 0) {
+    const topAmrapPct = Math.max(...amrapSets.map((s) => s.percent));
+    const amrapLabel = `${formatRpeToken(estimateRpeFromPercent(reps, topAmrapPct))}+`;
+    if (regularSets.length === 0) {
+      return `RPE ${amrapLabel}`;
+    }
+    const minRegPct = Math.min(...regularSets.map((s) => s.percent));
+    const maxRegPct = Math.max(...regularSets.map((s) => s.percent));
+    const minRegLabel = formatRpeToken(estimateRpeFromPercent(reps, minRegPct));
+    const maxRegLabel = formatRpeToken(estimateRpeFromPercent(reps, maxRegPct));
+    const regLabel = minRegLabel === maxRegLabel ? minRegLabel : `${minRegLabel}–${maxRegLabel}`;
+    return `${amrapLabel} / ${regLabel}`;
+  }
+
+  const firstPct = setSpecs[0].percent;
+  const allEqual = setSpecs.every((s) => Math.abs(s.percent - firstPct) < 0.05);
+
+  if (allEqual) {
+    const delta = Math.min(20, getFatigueDecayPercentForReps(reps, fatigueDecay)) / 100;
+    const decayFactor = Math.pow(1 - delta, Math.max(0, setSpecs.length - 1));
+    const effectiveFinalPct = decayFactor > 0 ? firstPct / decayFactor : firstPct;
+    return `RPE ${formatRpeToken(estimateRpeFromPercent(reps, effectiveFinalPct))}`;
+  }
+
+  const minPct = Math.min(...setSpecs.map((s) => s.percent));
+  const maxPct = Math.max(...setSpecs.map((s) => s.percent));
+  const minLabel = formatRpeToken(estimateRpeFromPercent(reps, minPct));
+  const maxLabel = formatRpeToken(estimateRpeFromPercent(reps, maxPct));
+  return minLabel === maxLabel ? `RPE ${minLabel}` : `RPE ${minLabel}–${maxLabel}`;
+}
+
+/**
  * Pre-fills a single 4-week mesocycle using Inverse Epley with multi-set fatigue decay:
  *   Week 1 -> RPE 6.5 (decayed by (1 - δ)^(sets - 1) so final set hits RPE 6.5)
  *   Week 2 -> RPE 7.5 (decayed by (1 - δ)^(sets - 1) so final set hits RPE 7.5)
